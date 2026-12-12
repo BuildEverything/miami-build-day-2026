@@ -18,14 +18,24 @@ async function run(browser, name, opts) {
   await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-2-tavily.png` });
   await t(2200);                                                           // sources, facts, ranked + routed stops
   await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-3-graph.png` });
-  await page.locator('.tv').scrollIntoViewIfNeeded(); await t(1500);
-  await page.locator('#modes [data-mode=bike]').click().catch(() => {}); await t(1400);
-  await page.locator('#modes [data-mode=drive]').click().catch(() => {}); await t(1400);
-  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-4-drive.png` });
-  await page.locator('#modes [data-mode=walk]').click().catch(() => {}); await t(800);
+  await page.locator('#pop [data-act=park]').click().catch(() => {}); await t(2600);              // Find parking
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-4-parking.png` });
+  await page.locator('#pop [data-act=dir]').click().catch(() => {}); await t(2200);               // Directions from you
+  await page.locator('#pop [data-act=next]').click().catch(() => {}); await t(2600);              // Next stops (routes)
+  await page.locator('#pop [data-mode=walk]').click().catch(() => {}); await t(1400);
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-4b-next.png` });
+  await page.locator('#tsw').click().catch(() => {}); await t(1600); await page.locator('#tsw').click().catch(() => {}); await t(1400);   // Tavily off/on
   for (let i = 0; i < 3; i++) { await page.locator('#zoom [data-zoom="0.5"]').click(); await t(900); }   // zoom out pass
   await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-5-zoomout.png` });
   for (let i = 0; i < 3; i++) { await page.locator('#zoom [data-zoom="2"]').click(); await t(900); }     // zoom back in
+  await page.locator('#lists [data-list]').nth(1).click().catch(() => {}); await t(2200);          // List skill -> pins
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-5b-list.png` });
+  await page.locator('#lists [data-list]').nth(1).click().catch(() => {}); await t(600);
+  await page.locator('#top .row', { hasText: 'Bayfront Park' }).first().click().catch(() => {}); await t(3400);
+  await page.locator('#pop [data-plan]').click().catch(() => {}); await t(1800);                   // Research skill
+  await page.locator('#pop .plan').hover().catch(() => {}); await page.mouse.wheel(0, 300); await t(1200);
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-5c-research.png` });
+  await page.locator('#pop [data-act=park]').click().catch(() => {}); await t(2200);                    // route to parking
   await page.locator('#out [data-r]').first().click().catch(() => {}); await t(3600);   // follow a suggestion
   const box = await page.locator('#c').boundingBox();                    // tap a dot near the map centre
   await page.mouse.click(box.x + box.width * .4, box.y + box.height * .45); await t(3400);

@@ -46,7 +46,7 @@
     let s = W[g] + (ICONIC.test(p.cat) ? .35 : 0);
     if ((chainCount.get(norm(p.name)) ?? 1) >= 3) s *= .35;
     if (p.name.length < 4 || /^\d/.test(p.name)) s *= .5;
-    if (/festival|parade|new year|eve|event|tour|party|inc|llc|corp/i.test(p.name)) s *= .4;
+    if (/festival|parade|new year|beveb|event|tour|party|incb|llc|corp/i.test(p.name)) s *= .4;
     return s * (1 - .35 * d / MILE);
   }
 
@@ -108,10 +108,17 @@
     ['government', /government|city_hall|court|embassy|dmv/], ['community', /community|social|charity|non_profit|volunteer/], ['restroom', /restroom|toilet/], ['civic', /public|civic/],
     ['office', /office|coworking|business|b2b|professional/],
   ];
-  const iconCache = new Map();
-  const iconOf = (cat) => { cat = String(cat || ''); if (iconCache.has(cat)) return iconCache.get(cat);
-    let id = 'place'; for (const [i, re] of ICON_RULES) if (re.test(cat)) { id = i; break; }
+  const iconCache = new Map(); let MAP = null;
+  // The Pro 6 icon chat's Overture taxonomy -> icon mapping (2,302 exact + 1,486 ordered rules); interim regex rules as fallback.
+  const setIconMap = (m) => { MAP = m; iconCache.clear(); };
+  const byMap = (cat) => { if (!MAP) return null; if (MAP.exact[cat]) return MAP.exact[cat];
+    for (const r of MAP.rules) if (r.match === 'prefix' ? cat.startsWith(r.value) : r.match === 'suffix' ? cat.endsWith(r.value) : cat.includes(r.value)) return r.icon;
+    return MAP.group_fallback[groupOf(cat)] ?? null; };
+  const iconOfCat = (cat) => { cat = String(cat || ''); if (iconCache.has(cat)) return iconCache.get(cat);
+    let id = byMap(cat); if (!id) { id = 'place'; for (const [i, re] of ICON_RULES) if (re.test(cat)) { id = i; break; } }
     iconCache.set(cat, id); return id; };
+  // Overture sometimes files a campus building under a venue category (Miami Dade College ... as music_venue): the name wins for schools.
+  const iconOf = (cat, name) => name && /\b(college|university|school|academy)\b/i.test(name) && !/school_|_school|education|university|college/.test(String(cat)) ? 'university' : iconOfCat(cat);
 
-  root.VG = { iconOf, ICON_RULES, W, GROUPS, groupOf, assoc, assocGroups, significance, topSignificant, rankRelated, chainCounts, km, norm, MILE };
+  root.VG = { iconOf, setIconMap, ICON_RULES, W, GROUPS, groupOf, assoc, assocGroups, significance, topSignificant, rankRelated, chainCounts, km, norm, MILE };
 })(typeof window !== 'undefined' ? window : globalThis);

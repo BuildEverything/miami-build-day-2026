@@ -78,7 +78,7 @@ details{margin-top:14px;font-size:14px;color:var(--mut)}
 #pop .sec{border-top:1px solid var(--k-line);padding-top:10px;margin-top:10px}
 .tvb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;background:var(--k-s2);cursor:pointer;font-weight:500}
 .tvb:hover,.tvb:focus-visible{outline:1px solid #4f8cff88}.tvb small{margin-left:auto;color:var(--k-sub);font-size:12px}.tvb[data-busy] .tvi{animation:p .6s infinite alternate}
-.t3{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.t3 li{display:flex;gap:2px;animation:in .3s both}.t3 em{font-style:normal;font-weight:600;color:#8fb3ff;margin-right:4px}.t3 a,.pk a{color:var(--k-sub);font-size:12px}
+.t3{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.t3 li{display:block;animation:in .3s both}.t3 em{font-style:normal;font-weight:600;color:#8fb3ff;margin-right:4px}.t3 a,.pk a{color:var(--k-sub);font-size:12px}
 #pop details{margin-top:8px;font-size:12px;color:var(--k-sub)}#pop details a{color:var(--k-mut)}#pop details ol{padding-left:18px;margin:6px 0}
 .pk{display:grid;gap:6px}.pk b.pi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#3a4450;color:var(--k-fg);font:700 12px Inter,sans-serif;margin-right:8px}
 .pk .row2{display:flex;align-items:center}.pk p{margin:0;display:flex;font-size:13px;color:#cfd6dd}
@@ -86,7 +86,18 @@ details{margin-top:14px;font-size:14px;color:var(--mut)}
 .acts button[aria-pressed=true]{background:var(--k-acc);color:#0b1215;border-color:var(--k-acc)}.acts button:disabled{opacity:.4;cursor:not-allowed}
 .tsw{display:inline-flex;align-items:center;gap:6px;font:600 12px Figtree,sans-serif;color:var(--ink);background:#0e1116;border:1px solid #4f8cff66;border-radius:999px;padding:3px 9px 3px 4px;cursor:pointer;margin-left:6px}.tsw[aria-pressed=false]{opacity:.6;border-color:var(--line)}
 .dl{font:800 11px Figtree,sans-serif;color:#7ee2a8;margin-left:6px}.dl.dn{color:#ff8a8a}
-@media(max-width:760px){#pop{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46%;padding:12px 14px 10px}}
+@media(max-width:760px){#pop{position:static;width:auto;max-height:none;margin:12px 0 0;box-shadow:none}.t3 li{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.sk{display:inline-flex;align-items:center;font:600 10.5px Inter,sans-serif;color:#8fb3ff;margin-right:6px;flex:none;white-space:nowrap;vertical-align:1px}.sk .tvi{margin-right:4px}
+.ov{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--k-sub);margin:-4px 0 10px}.ov a{color:var(--k-mut)}.ovl{font-weight:600;color:var(--k-mut)}
+.lay{display:grid;gap:7px}.lay p{margin:0;display:block;font-size:13px}.lay a{color:var(--k-sub);font-size:12px}.cmp{display:block;color:#7ee2a8;font-size:11.5px}
+.plan{margin-top:8px;font-size:12.5px;color:#cfd6dd;max-height:260px;overflow:auto;background:#20262c;border-radius:10px;padding:10px}
+#lists{display:grid;gap:8px}#lists .try button[aria-pressed=true]{background:#4f8cff;color:#0e1116}
+.im{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 8px;margin:0 0 10px;font-size:12.5px;color:var(--k-mut)}.im i{height:8px;border-radius:4px;background:#20262c;overflow:hidden}.im i b{display:block;height:100%;background:linear-gradient(90deg,#4f8cff,#5cd3e6)}.im strong{color:var(--k-fg)}.im small{grid-column:1/-1;color:var(--k-sub);font-size:11.5px;display:flex;align-items:center}
+.hap{display:grid;gap:4px;margin:0 0 10px;font-size:13px}.hap p{margin:0}.hap time{color:#7ee2a8;font-weight:600;margin-right:4px}.hap a{color:var(--k-fg);text-decoration:none}.hap a:hover{text-decoration:underline}
+.acts.big button{font-size:13.5px;min-height:40px;padding:8px 14px}.pbtn{display:inline-flex;align-items:center;gap:8px;font-weight:600!important}.psign{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;background:#1f6feb;color:#fff;font:800 16px Inter,sans-serif;border:2px solid #fff}
+.ex{margin:6px 0 0;font-size:12.5px;color:var(--k-acc)}
+.sfrow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.sfi{display:inline-flex;align-items:center;gap:5px;font:500 11.5px Inter,sans-serif;color:var(--k-sub);background:#20262c;border:1px solid var(--k-line);border-radius:999px;padding:4px 9px 4px 6px;cursor:pointer;min-height:30px}.sfi[data-on=true]{color:var(--k-fg);border-color:#5cd3e655}.sfi[data-on=false] span{filter:grayscale(1);opacity:.55}.sfi .tvi{margin:0 0 0 2px;width:13px;height:13px;font-size:9px}
+.tipcard{font-size:12.5px;color:#cfd6dd;background:#20262c;border:1px solid var(--k-line);border-radius:10px;padding:8px 10px;margin:-2px 0 10px;animation:in .2s both}
 @keyframes in{from{opacity:0;transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.step b,.tq i,.tsrc li,.tflow div{animation:none}}
 @media(max-width:760px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:52dvh auto;height:auto}#wrap{order:-1;height:52dvh;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}aside{border:0}h1{font-size:26px}}
@@ -102,6 +113,7 @@ details{margin-top:14px;font-size:14px;color:var(--mut)}
   <div id="out"></div>
   <h3 id="toph">Top 10 within 1 mile</h3>
   <div id="top"></div>
+  <h3>Ask Tavily for a list <span class="mut">· List skill</span></h3><div id="lists"></div>
   <details id="tracebox"><summary>Tavily call trace</summary><div id="trace"></div></details>
   <p class="note" id="foot">Places © Overture Maps Foundation (CDLA-Permissive-2.0), release 2026-11-18.0.</p>
 </aside>
@@ -117,8 +129,8 @@ const { km, norm } = VG;
 const clean = t => String(t).replace(/^.{0,40}?\/?PRNewswire\/?\s*-+\s*/i, '').replace(/^Back to All Events\s*/i, '');
 const COL = {food:'#ffb400', nightlife:'#ff5fa2', arts:'#00c2a8', outdoors:'#3ccf6e', sports:'#4da3ff', lodging:'#b48cff', shopping:'#8fb8ff', transit:'#c9d1db', education:'#f08c4a', religion:'#d4b483', health:'#7c8794', civic:'#7c8794', finance:'#5b6573', auto:'#5b6573', services:'#5b6573'};
 let ICONS = {cols: 12, ids: {}}; const sprite = new Image(); sprite.src = 'icons.png'; sprite.onload = () => draw();
-const ipos = cat => { const i = ICONS.ids[VG.iconOf(cat)] ?? 0; return `-${(i % 12)*24}px -${Math.floor(i/12)*24}px`; };
-const chip = (p, n) => `<span class="n" style="--c:${COL[p.g]}"><i style="background-position:${ipos(p.cat)}"></i>${n != null ? `<em>${n}</em>` : ''}</span>`;
+const ipos = (cat, name) => { const i = ICONS.ids[VG.iconOf(cat, name)] ?? 0; return `-${(i % 12)*24}px -${Math.floor(i/12)*24}px`; };
+const chip = (p, n) => `<span class="n" style="--c:${COL[p.g]}"><i style="background-position:${ipos(p.cat, p.name)}"></i>${n != null ? `<em>${n}</em>` : ''}</span>`;
 const LEG = ['arts','food','nightlife','outdoors','sports','lodging','shopping'];
 $('#legend').innerHTML = LEG.map(g => `<span style="--c:${COL[g]}">${g}</span>`).join('');
 
@@ -131,21 +143,25 @@ const xy = (lon, lat, v = view) => [cv.width/2 + (lon - v.lon)*v.z*dpr(), cv.hei
 const ll = (sx, sy) => { const r = cv.getBoundingClientRect(); return {lon: view.lon + (sx - r.left - r.width/2)/view.z, lat: view.lat - (sy - r.top - r.height/2)/view.z*K}; };
 
 // Base layer: divisions, faint dots, and the association dot grid. Rendered when the view settles.
+let LW = 0, LH = 0; const LCACHE = new Map();
 function renderLayer() {
-  layer = layer && layer.width === cv.width && layer.height === cv.height ? layer : Object.assign(document.createElement('canvas'), {width: cv.width, height: cv.height});
-  const g = layer.getContext('2d'), d = dpr();
-  g.clearRect(0, 0, cv.width, cv.height);
+  // Padded layer (1.6x the view each way) so pans and zoom-outs show data at once; cached by view key so zooming back is instant.
+  const k0 = key(), hit = LCACHE.get(k0);
+  if (hit) { ({layer, layerView, grid, LW, LH} = hit); layerKey = k0; return; }
+  LW = Math.round(cv.width*1.6); LH = Math.round(cv.height*1.6);
+  layer = Object.assign(document.createElement('canvas'), {width: LW, height: LH});
+  const g = layer.getContext('2d'), d = dpr(), lxy = (lon, lat) => [LW/2 + (lon - view.lon)*view.z*d, LH/2 - (lat - view.lat)*view.z/K*d];
   g.lineWidth = d; g.strokeStyle = '#263040';
   for (const f of G.divisions.features) {
     const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
-    for (const poly of polys) for (const ring of poly) { g.beginPath(); ring.forEach(([lo, la], i) => { const [x, y] = xy(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
+    for (const poly of polys) for (const ring of poly) { g.beginPath(); ring.forEach(([lo, la], i) => { const [x, y] = lxy(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
   }
-  const cell = 18*d, cols = Math.ceil(cv.width/cell), rows = Math.ceil(cv.height/cell);
+  const cell = 18*d, cols = Math.ceil(LW/cell), rows = Math.ceil(LH/cell);
   const sum = new Float32Array(cols*rows), best = new Array(cols*rows), bw = new Float32Array(cols*rows), cnt = new Uint16Array(cols*rows), pick = new Array(cols*rows), pw = new Float32Array(cols*rows);
   const s = Math.max(1, Math.min(2.5, view.z/9000))*d;
   g.globalAlpha = .28;
   for (const p of P) {
-    const [x, y] = xy(p.lon, p.lat); if (x < 0 || y < 0 || x >= cv.width || y >= cv.height) continue;
+    const [x, y] = lxy(p.lon, p.lat); if (x < 0 || y < 0 || x >= LW || y >= LH) continue;
     g.fillStyle = COL[p.g]; g.fillRect(x, y, s, s);
     const w = venue ? VG.assoc(venue.cat, p.cat) : VG.W[p.g];
     const i = Math.floor(y/cell)*cols + Math.floor(x/cell); cnt[i]++;
@@ -163,6 +179,7 @@ function renderLayer() {
     g.beginPath(); g.arc(c*cell + cell/2, r*cell + cell/2, Math.max(.8*d, Math.sqrt(v)*cell*.46), 0, 7); g.fill();
   }
   g.globalAlpha = 1; layerView = {...view}; layerKey = key(); grid = {cell, cols, rows, sum, max, cnt, pick};
+  LCACHE.set(layerKey, {layer, layerView, grid, LW, LH}); if (LCACHE.size > 8) LCACHE.delete(LCACHE.keys().next().value);
 }
 const key = () => [cv.width, cv.height, view.lon, view.lat, view.z, venue?.name].join();
 
@@ -170,15 +187,15 @@ function draw() {
   cx.fillStyle = '#0e1116'; cx.fillRect(0, 0, cv.width, cv.height);
   if (!layer || !layerView || layerKey === '') renderLayer();
   const s = view.z/layerView.z, d = dpr();
-  const [x0, y0] = xy(layerView.lon - cv.width/2/(layerView.z*d), layerView.lat + cv.height/2/(layerView.z*d)*K);
-  cx.drawImage(layer, x0, y0, cv.width*s, cv.height*s);
+  const [x0, y0] = xy(layerView.lon - LW/2/(layerView.z*d), layerView.lat + LH/2/(layerView.z*d)*K);
+  cx.drawImage(layer, x0, y0, LW*s, LH*s);
   clearTimeout(settle);
   if (layerKey !== key()) settle = setTimeout(() => { layerKey = ''; draw(); }, 140);
   // 1-mile ring around you
   const [mx, my] = xy(me.lon, me.lat);
   cx.strokeStyle = '#ffffff40'; cx.setLineDash([5*d, 6*d]); cx.lineWidth = 1.5*d; cx.beginPath(); cx.arc(mx, my, VG.MILE/(111.32*K)*view.z*d, 0, 7); cx.stroke(); cx.setLineDash([]);
   cx.font = `600 ${12.5*d}px Figtree, sans-serif`;
-  if (venue) for (const r of [...related].reverse()) {
+  if (venue && act === 'next') for (const r of [...related].reverse()) {
     const pts = r.route ? [[venue.lon, venue.lat], ...r.route.path, [r.lon, r.lat]] : [[venue.lon, venue.lat], [r.lon, r.lat]];
     cx.strokeStyle = r.web ? `rgba(79,140,255,${.45 + .5*r.prob})` : `rgba(255,180,0,${.3 + .6*r.prob})`; cx.lineWidth = (1.5 + 3*r.prob)*d; cx.lineJoin = 'round';
     if (!r.route) cx.setLineDash([4*d, 5*d]);
@@ -188,6 +205,7 @@ function draw() {
     if (r.web) cx.restore();
     if (f < 1 && !edgeRaf) edgeRaf = requestAnimationFrame(() => { edgeRaf = 0; draw(); });
   }
+  if (dirRoute) { cx.strokeStyle = '#5cd3e6'; cx.lineWidth = 4*d; cx.lineJoin = 'round'; cx.beginPath(); dirRoute.path.forEach(([lo, la], i) => { const [x, y] = xy(lo, la); i ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.stroke(); }
   if (parkRoute) for (const [rt, col, dash] of [[parkRoute.drive, '#5cd3e6', []], [parkRoute.walk, '#eef2f5', [3*d, 4*d]]]) if (rt) {
     cx.strokeStyle = col; cx.lineWidth = 3.5*d; cx.setLineDash(dash); cx.beginPath(); rt.path.forEach(([lo, la], i) => { const [x, y] = xy(lo, la); i ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.stroke(); cx.setLineDash([]); }
   if (parkRoute) { const [x, y] = xy(parkRoute.lot.lon, parkRoute.lot.lat); cx.fillStyle = '#3a4450'; cx.strokeStyle = '#5cd3e6'; cx.lineWidth = 2*d; cx.beginPath(); cx.roundRect(x - 11*d, y - 11*d, 22*d, 22*d, 5*d); cx.fill(); cx.stroke(); cx.fillStyle = '#eef2f5'; cx.font = `700 ${13*d}px Inter, sans-serif`; cx.textAlign = 'center'; cx.fillText('P', x, y + 4.5*d); cx.textAlign = 'start'; cx.font = `600 ${12.5*d}px Figtree, sans-serif`; }
@@ -195,37 +213,45 @@ function draw() {
   // and a label is drawn only where it collides with no placed pin or label.
   const items = [];
   if (venue) items.push({p: venue, fill: '#00c2a8', txt: '', label: venue.name, big: true});
-  related.forEach(r => items.push({p: r, fill: r.web ? '#4f8cff' : '#ffb400', txt: r.prob.toFixed(2).slice(1), label: r.name}));
+  if (act === 'next') related.forEach(r => items.push({p: r, fill: r.web ? '#4f8cff' : '#ffb400', txt: r.prob.toFixed(2).slice(1), label: r.name}));
+  listPins.forEach(r => items.push({p: {...r, g: VG.groupOf(r.cat)}, fill: '#4f8cff', txt: 'L', label: r.name}));
   top.forEach((p, i) => { if (!venue || norm(p.name) !== norm(venue.name)) items.push({p, fill: COL[p.g], txt: String(i + 1), label: p.name}); });
   const placed = [], boxes = [];
   for (const it of items) {
     const [x, y] = xy(it.p.lon, it.p.lat); it.x = x; it.y = y; it.more = 0;
-    const host = placed.find(o => Math.hypot(o.x - x, o.y - y) < 30*d);
-    if (host) { host.more++; continue; }
-    placed.push(it); boxes.push([x - 18*d, y - 22*d, x + 22*d, y + 18*d]);
+    // Keep each pin at its true location when free; otherwise move its badge to the nearest free slot on rings
+    // around that location and draw a leader line back. Only fold into "+n" when no slot is free nearby.
+    const clear = (tx, ty) => !placed.some(o => Math.hypot(o.bx - tx, o.by - ty) < 34*d);
+    let bx = x, by = y;
+    if (!clear(x, y)) { let found = false;
+      for (const ring of [38, 56, 74]) { for (let k = 0; k < 12 && !found; k++) { const a = -Math.PI/2 + k*Math.PI/6, tx = x + Math.cos(a)*ring*d, ty = y + Math.sin(a)*ring*d; if (clear(tx, ty)) { bx = tx; by = ty; found = true; } } if (found) break; }
+      if (!found) { const host = placed.reduce((m, o) => !m || Math.hypot(o.bx - x, o.by - y) < Math.hypot(m.bx - x, m.by - y) ? o : m, null); host.more++; continue; } }
+    it.bx = bx; it.by = by; it.moved = bx !== x || by !== y;
+    placed.push(it); boxes.push([bx - 18*d, by - 22*d, bx + 22*d, by + 18*d]);
   }
   cx.font = `600 ${12.5*d}px Figtree, sans-serif`;
   for (const it of placed) {
     const w = cx.measureText(it.label.length > 26 ? it.label.slice(0, 25) + '…' : it.label).width + 10*d, R = (it.big ? 13 : 11)*d*1.45;
-    const lb = [it.x + R + 4*d, it.y - 10*d, it.x + R + 4*d + w, it.y + 10*d];
+    const lb = [it.bx + R + 4*d, it.by - 10*d, it.bx + R + 4*d + w, it.by + 10*d];
     it.showLabel = it.big || !boxes.concat(placed.filter(o => o.lb).map(o => o.lb)).some(b => b !== boxes[placed.indexOf(it)] && b[0] < lb[2] && b[2] > lb[0] && b[1] < lb[3] && b[3] > lb[1]);
     if (it.showLabel) it.lb = lb;
   }
   for (const it of [...placed].reverse()) {
-    badge(it.p, it.fill, it.txt, it.showLabel ? it.label : null, it.big);
+    if (it.moved) { cx.strokeStyle = it.fill; cx.lineWidth = 1.5*d; cx.beginPath(); cx.moveTo(it.x, it.y); cx.lineTo(it.bx, it.by); cx.stroke(); cx.fillStyle = it.fill; cx.beginPath(); cx.arc(it.x, it.y, 3.2*d, 0, 7); cx.fill(); }
+    badge(it.p, it.fill, it.txt, it.showLabel ? it.label : null, it.big, it.bx, it.by);
     if (it.more) { const R = (it.big ? 13 : 11)*d*1.45, t = '+' + it.more; cx.font = `800 ${10.5*d}px Figtree, sans-serif`;
-      const tw = cx.measureText(t).width + 8*d; cx.fillStyle = '#eef2f6'; cx.beginPath(); cx.roundRect(it.x - R*.55 - tw, it.y + R*.4, tw, 16*d, 8*d); cx.fill();
-      cx.fillStyle = '#0e1116'; cx.textAlign = 'center'; cx.fillText(t, it.x - R*.55 - tw/2, it.y + R*.4 + 12*d); cx.textAlign = 'start'; }
+      const tw = cx.measureText(t).width + 8*d; cx.fillStyle = '#eef2f6'; cx.beginPath(); cx.roundRect(it.bx - R*.55 - tw, it.by + R*.4, tw, 16*d, 8*d); cx.fill();
+      cx.fillStyle = '#0e1116'; cx.textAlign = 'center'; cx.fillText(t, it.bx - R*.55 - tw/2, it.by + R*.4 + 12*d); cx.textAlign = 'start'; }
   }
   drawn = placed; placePop();
   // you
   cx.fillStyle = '#ffffff33'; cx.beginPath(); cx.arc(mx, my, 14*d, 0, 7); cx.fill();
   cx.fillStyle = '#fff'; cx.strokeStyle = '#0e1116'; cx.lineWidth = 3*d; cx.beginPath(); cx.arc(mx, my, 7*d, 0, 7); cx.fill(); cx.stroke();
 }
-function badge(p, fill, txt, label, big) {
-  const d = dpr(), [x, y] = xy(p.lon, p.lat); let r = (big ? 13 : 11)*d;
+function badge(p, fill, txt, label, big, ax, ay) {
+  const d = dpr(), [x, y] = ax != null ? [ax, ay] : xy(p.lon, p.lat); let r = (big ? 13 : 11)*d;
   if (big) { cx.fillStyle = '#00c2a844'; cx.beginPath(); cx.arc(x, y, r*2.2, 0, 7); cx.fill(); }
-  const R = r*1.45, i = ICONS.ids[VG.iconOf(p.cat)];
+  const R = r*1.45, i = ICONS.ids[VG.iconOf(p.cat, p.name)];
   cx.fillStyle = '#0e1116'; cx.strokeStyle = fill; cx.lineWidth = 2.5*d; cx.beginPath(); cx.arc(x, y, R, 0, 7); cx.fill(); cx.stroke();
   if (sprite.complete && sprite.naturalWidth && i != null) cx.drawImage(sprite, (i % 12)*64, Math.floor(i/12)*64, 64, 64, x - R*.68, y - R*.68, R*1.36, R*1.36);
   else { cx.fillStyle = fill; cx.beginPath(); cx.arc(x, y, r*.6, 0, 7); cx.fill(); }
@@ -244,11 +270,11 @@ function fly(to, dur = 700) {
     draw(); if (k < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
-function frame(pts, maxZ = 60000) {
+function frame(pts, maxZ = 160000) {
   // Leave room for the docked pop-out card (right side on desktop, bottom sheet on phones).
-  const lons = pts.map(p => p.lon), lats = pts.map(p => p.lat), wide = innerWidth > 760, cw = wide && popOpen ? 370 : 0, ch = !wide && popOpen ? cv.clientHeight*.45 : 0;
+  const lons = pts.map(p => p.lon), lats = pts.map(p => p.lat), wide = innerWidth > 760, cw = wide && popOpen ? 370 : 0, ch = 0;
   const w = cv.clientWidth - cw, h = cv.clientHeight - ch;
-  const dl = Math.max(.004, Math.max(...lons) - Math.min(...lons)), da = Math.max(.003, Math.max(...lats) - Math.min(...lats));
+  const dl = Math.max(.002, Math.max(...lons) - Math.min(...lons)), da = Math.max(.0015, Math.max(...lats) - Math.min(...lats));
   const z = Math.min(maxZ, (w - 120)/dl, (h - 100)/(da/K));
   fly({lon: (Math.max(...lons) + Math.min(...lons))/2 + cw/2/z, lat: (Math.max(...lats) + Math.min(...lats))/2 - ch/2/z*K, z}, 900);
 }
@@ -278,7 +304,7 @@ document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { const 
 
 function onTap(sx, sy) {
   const r = cv.getBoundingClientRect(), d = dpr(), px = (sx - r.left)*d, py = (sy - r.top)*d;
-  const it = drawn.find(o => Math.hypot(o.x - px, o.y - py) < 26*d);
+  const it = drawn.find(o => Math.hypot(o.bx - px, o.by - py) < 26*d);
   if (it?.more && view.z < 120000) { zoomAt(sx, sy, 2.5); return draw(); }      // a cluster: zoom in to split it
   const hit = it?.p;
   if (hit && hit !== venue) return select(P.find(p => p.name === hit.name && km(p, hit) < .05) ?? hit);
@@ -290,6 +316,7 @@ function onTap(sx, sy) {
 // A dot is interactive: the cell under the finger (or a neighbour, for a forgiving hit area) opens its best place.
 function cellAt(px, py) {
   if (!grid || layerKey !== key()) return null;
+  px += (LW - cv.width)/2; py += (LH - cv.height)/2;
   const {cell, cols, rows, cnt, pick, sum, max} = grid, c0 = Math.floor(px/cell), r0 = Math.floor(py/cell);
   let bestC = null, bd = 1e9;
   for (let r = r0 - 1; r <= r0 + 1; r++) for (let c = c0 - 1; c <= c0 + 1; c++) {
@@ -351,7 +378,7 @@ function trace(t) { const el = $('#trace'), d = document.createElement('div'); d
 function capFor(p) { return G.graphs.find(g => g.mode !== 'offline' && g.venue && norm(g.venue.name) === norm(p.name) && km(g.venue, p) < .3); }
 function select(p) {
   const t0 = performance.now(), my = ++run;
-  venue = p; related = []; layerKey = ''; popOpen = true; popT3 = true; parkRoute = null; renderTop();
+  venue = p; related = []; layerKey = ''; tipOpen = null; popOpen = true; popT3 = true; parkRoute = null; act = null; dirRoute = null; renderTop();
   fly({lon: p.lon, lat: p.lat, z: Math.max(view.z, 26000)});      // phase 1: the pin, from local Overture data
   const pinMs = Math.max(1, Math.round(performance.now() - t0));
   const cap = capFor(p);
@@ -361,21 +388,16 @@ function select(p) {
   queries.forEach((q, i) => trace(`tavily.search  "${q}"  ${i ? 'topic=general' : 'time_range=month'}  max_results=6`));
   // Phase 2 replays the live Tavily run captured for this venue, stage by stage, so you can see what Tavily contributes.
   const step = (ms, fn) => setTimeout(() => { if (my === run) { fn(); render(S); } }, ms);
-  step(900, () => { S.stage = 1; if (cap) trace(`  ← ${cap.sources.length} results in ${(cap.ms/1000).toFixed(1)} s (captured live ${hhmm(G.captured)})`); else trace('  ← no captured run for this place in the static demo'); });
-  step(1600, () => { S.stage = 2; if (cap) trace(`extract  ${cap.facts.length} facts naming the venue · ${cap.related.length} Overture places named alongside it`); });
-  step(2300, () => {
+  if (!cap) S.stage = 2;
+  step(cap ? 900 : 0, () => { S.stage = Math.max(S.stage, 1); if (cap) trace(`  ← ${cap.sources.length} results in ${(cap.ms/1000).toFixed(1)} s (captured live ${hhmm(G.captured)})`); else trace('  ← no captured run for this place in the static demo'); });
+  step(cap ? 1600 : 50, () => { S.stage = 2; if (cap) trace(`extract  ${cap.facts.length} facts naming the venue · ${cap.related.length} Overture places named alongside it`); });
+  step(cap ? 2300 : 300, () => {
     S.stage = 3;
-    const mentioned = new Set((cap?.related ?? []).map(r => norm(r.name)));
-    const near = P.filter(o => Math.abs(o.lat - p.lat) < .014 && Math.abs(o.lon - p.lon) < .016 && norm(o.name) !== norm(p.name) && VG.W[o.g] >= .3 && (chains.get(norm(o.name)) ?? 1) < 3);
-    const web = P.filter(o => mentioned.has(norm(o.name)) && norm(o.name) !== norm(p.name) && km(o, p) < 4 && km(o, p) > .05);
-    const seen = new Set(), base = new Map();
-    VG.rankRelated(p, near, new Set()).forEach((r, i) => { if (!base.has(norm(r.name))) base.set(norm(r.name), base.size + 1); });
-    S.mentioned = mentioned; S.web = web; S.near = near; S.base = base;
-    related = VG.rankRelated(p, webOn ? [...web, ...near] : near, webOn ? mentioned : new Set()).filter(r => { const k = norm(r.name); if (seen.has(k) || seen.size >= 8) return false; seen.add(k); return true; })
-      .map((r, i) => ({...r, web: webOn && mentioned.has(norm(r.name)), why: webOn ? cap?.related.find(x => norm(x.name) === norm(r.name)) : null, was: base.get(norm(r.name)), now: i + 1}));
+    const C = cands(p, cap); Object.assign(S, C);
+    related = rankS(S);
     edgeT = performance.now();
     trace(`rank  ${related.length} next stops · ${related.filter(r => r.web).length} boosted ×1.6 by Tavily mentions`);
-    frame([p, ...related]); routeAll();
+    if (curS) render(curS); draw();
   });
 }
 
@@ -397,7 +419,7 @@ function render(S) {
     h += `</div>`;
   }
   h += `</section>`;
-  if (stage >= 3) h += `<h3>Likely next stops <button class="tsw" id="tsw" aria-pressed="${webOn}">${TV}Tavily ${webOn ? 'on' : 'off'}</button> <span class="mut">· route by</span> <span id="modes">${MODES.map(m => `<button data-mode="${m.id}" aria-pressed="${m.id === mode}" ${m.off ? 'disabled title="' + m.off + '"' : ''}>${m.label}</button>`).join('')}</span></h3>${related.map((r, i) => `<button class="row" data-r="${i}">${chip(r, i + 1)}<span style="flex:1"><strong>${esc(r.name)}</strong>${r.web ? '<span class="tk">TAVILY</span>' : ''}${webOn && g ? (r.was == null || r.was > 20 ? '<span class="dl">new</span>' : r.was > r.now ? `<span class="dl">↑${r.was - r.now}</span>` : r.was < r.now ? `<span class="dl dn">↓${r.now - r.was}</span>` : '') : ''}${r.why ? `<small class="why">${TV}${esc(r.why.reason.replace(/^Named alongside .*? in /, 'Named with it in '))}</small>` : ''}<small>${esc(nice(r.cat))} · ${r.route ? `${(r.route.km/1.609).toFixed(1)} mi by ${MODES.find(m => m.id === mode).label.toLowerCase()} · ${Math.max(1, Math.round(r.route.min))} min` : `${(r.km/1.609).toFixed(1)} mi`}</small><span class="bar"><i style="width:${Math.round(r.prob*100)}%"></i></span></span><span class="pct">${r.prob.toFixed(2)}</span></button>`).join('')}
+  if (stage >= 3) h += `${S.also?.length ? `<p class="mut">Also at this address: ${S.also.map(o => esc(o.name)).join(', ')}</p>` : ''}<h3>Likely next stops <button class="tsw" id="tsw" aria-pressed="${webOn}">${TV}Tavily ${webOn ? 'on' : 'off'}</button></h3>${related.map((r, i) => `<button class="row" data-r="${i}">${chip(r, i + 1)}<span style="flex:1"><strong>${esc(r.name)}</strong>${r.web ? '<span class="tk">TAVILY</span>' : ''}${webOn && g ? (r.was == null || r.was > 20 ? '<span class="dl">new</span>' : r.was > r.now ? `<span class="dl">↑${r.was - r.now}</span>` : r.was < r.now ? `<span class="dl dn">↓${r.now - r.was}</span>` : '') : ''}${r.why ? `<small class="why">${TV}${esc(r.why.reason.replace(/^Named alongside .*? in /, 'Named with it in '))}</small>` : ''}<small>${esc(nice(r.cat))} · ${r.route ? `${(r.route.km/1.609).toFixed(1)} mi by ${MODES.find(m => m.id === mode).label.toLowerCase()} · ${Math.max(1, Math.round(r.route.min))} min` : `${(r.km/1.609).toFixed(1)} mi`}</small><span class="bar"><i style="width:${Math.round(r.prob*100)}%"></i></span></span><span class="pct">${r.prob.toFixed(2)}</span></button>`).join('')}
     <p class="note">Score 0 to 1: category association × distance, ×1.6 when Tavily finds the place named with ${esc(p.name)} on the web. Routes follow Overture Maps road segments. Heuristic ranking; an LLM ranks it when a Claude key is configured.</p>`;
   $('#out').innerHTML = h;
   $('#out').querySelectorAll('[data-r]').forEach(b => b.onclick = () => select(related[+b.dataset.r]));
@@ -406,13 +428,88 @@ function render(S) {
   $('#tsw')?.addEventListener('click', () => { webOn = !webOn; trace(`toggle  Tavily ${webOn ? 'on' : 'off'}: re-rank without web evidence`); restage(S); });
   curS = S; pop(S);
 }
-function restage(S) {
-  const p = S.p, cap = S.cap, mentioned = S.mentioned, seen = new Set();
-  related = VG.rankRelated(p, webOn ? [...S.web, ...S.near] : S.near, webOn ? mentioned : new Set()).filter(r => { const k = norm(r.name); if (seen.has(k) || seen.size >= 8) return false; seen.add(k); return true; })
-    .map((r, i) => ({...r, web: webOn && mentioned.has(norm(r.name)), why: webOn ? cap?.related.find(x => norm(x.name) === norm(r.name)) : null, was: S.base.get(norm(r.name)), now: i + 1}));
-  edgeT = performance.now(); routeAll();
+function restage(S) { related = rankS(S); edgeT = performance.now(); routeAll(); }
+function cands(p, cap) {
+  const mentioned = new Set((cap?.related ?? []).map(r => norm(r.name)));
+  const same = o => km(o, p) < .03 || (o.addr && p.addr && norm(o.addr) === norm(p.addr));
+  const ok = o => norm(o.name) !== norm(p.name) && !same(o) && VG.W[o.g] >= .3 && (chains.get(norm(o.name)) ?? 1) < 3;
+  let near = [];   // local first; widen only when there are too few suitable venues nearby
+  for (const r of [.6, 1, 1.6, 2.5]) { near = P.filter(o => Math.abs(o.lat - p.lat) < r/110 && Math.abs(o.lon - p.lon) < r/100 && km(o, p) < r && ok(o)); if (near.length >= 24) break; }
+  const web = P.filter(o => mentioned.has(norm(o.name)) && ok(o) && km(o, p) < 1.6);
+  const also = P.filter(o => norm(o.name) !== norm(p.name) && same(o) && VG.W[o.g] >= .3).slice(0, 3);
+  const base = new Map(); rankList(p, near, new Set()).forEach(r => { if (!base.has(norm(r.name))) base.set(norm(r.name), base.size + 1); });
+  return {mentioned, near, web, also, base};
 }
-let edgeRaf = 0, curS = null, PK = {venues: {}}, webOn = true, edgeT = 0, popOpen = true, popT3 = true, parkRoute = null;
+// Relevance to the tapped pin x closeness to it, with a gentle preference for staying near where you are.
+function rankList(p, list, mentioned) { return VG.rankRelated(p, list, mentioned).map(r => ({...r, prob: Math.min(.99, r.prob*Math.exp(-km(me, r)/6))})).sort((a, b) => b.prob - a.prob); }
+function rankS(S) {
+  const seen = new Set();
+  return rankList(S.p, webOn ? [...S.web, ...S.near] : S.near, webOn ? S.mentioned : new Set()).filter(r => { const k = norm(r.name); if (seen.has(k) || seen.size >= 8) return false; seen.add(k); return true; })
+    .map((r, i) => ({...r, web: webOn && S.mentioned.has(norm(r.name)), why: webOn ? S.cap?.related.find(x => norm(x.name) === norm(r.name)) : null, was: S.base.get(norm(r.name)), now: i + 1}));
+}
+let SK = {}, CT = {}, SF = {zones: [], sources: []}, tipOpen = null;
+// Safety indicators for choosing a public meeting or custody-exchange spot. Only sourced facts; never claims live police presence.
+function safety(p) {
+  const pol = P.filter(o => o.cat === 'police_station').map(o => ({...o, km: km(o, p)})).sort((a, b) => a.km - b.km)[0];
+  const zone = (SF.zones ?? []).map(z => ({...z, km: km(z, p)})).filter(z => z.km < 3.2).sort((a, b) => a.km - b.km)[0];
+  const staffed = /museum|library|hotel|police|government|hospital|stadium|arena|theater|theatre|performing|shopping_mall|park$|community|college|university/.test(p.cat);
+  const fmt = k => k < .16 ? `${Math.round(k*3281)} ft` : `${(k/1.609).toFixed(1)} mi`;
+  return [
+    {k: 'police', icon: '🚓', on: !!pol && pol.km < .8, label: pol ? `Police station ${fmt(pol.km)}` : 'No police station nearby',
+      tip: pol ? `${pol.name}${pol.addr ? ', ' + pol.addr : ''} is ${fmt(pol.km)} away (Overture Maps place data). This is a station location, not live police presence.` : 'Overture lists no police station near here.'},
+    {k: 'zone', icon: '🛡', on: !!zone, label: zone ? 'Official safe exchange zone' : 'No verified safe exchange zone',
+      tip: zone ? `${zone.place}: ${zone.text} Source: ${host(zone.url)}${zone.published ? ', ' + new Date(zone.published).toLocaleDateString() : ''}.` : `Tavily searched ${SF.queries?.length ?? 0} queries for official police safe exchange zones on ${SF.captured ? new Date(SF.captured).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : 'capture'} and found none it could verify within 2 mi. Many departments offer them; call the non-emergency line to confirm.`, tav: true},
+    {k: 'rec', icon: '📹', on: !!zone?.recorded, label: zone?.recorded ? 'Video-monitored (sourced)' : 'Recording not stated',
+      tip: zone?.recorded ? `The source for ${zone.place} says the zone is under video surveillance (${host(zone.url)}).` : 'No source states this spot is recorded or under video surveillance, so we do not claim it.', tav: true},
+    {k: 'meet', icon: '✓', on: staffed, label: staffed ? 'Staffed public venue type' : 'Not a staffed venue type',
+      tip: staffed ? `Overture lists this as ${nice(p.cat)}, a public venue type that is usually staffed during opening hours. Check posted hours before you go; this is not a safety guarantee.` : `Overture lists this as ${nice(p.cat)}. Prefer a staffed public place or an official safe exchange zone.`},
+  ];
+}
+
+// Interest meter from real web signals (no foot-traffic data): Tavily mentions this month, new this week, events, social presence.
+function interest(g, mon, ent) {
+  const month = g.sources.length, week = mon?.added.length ?? 0, dated = (mon?.added ?? []).filter(x => x.published && Date.now() - Date.parse(x.published) < 8*864e5).length;
+  const ev = [...g.facts.map(f => f.text), ...(mon?.added ?? []).map(x => x.title)].filter(t => /event|concert|show|festival|celebration|exhibit|tickets|holiday|new year/i.test(t)).length;
+  const soc = (ent?.socials ?? []).length;
+  const score = Math.round(Math.min(100, month*3 + week*6 + dated*6 + ev*5 + soc*4));
+  return {score, why: `${month} web mentions this month, ${week} new this week${dated ? ` (${dated} dated)` : ''}, ${ev} event signals${soc ? `, ${soc} social profiles` : ''}`};
+}
+
+// Turn raw web text into a short fact: drop promo openers, emoji, addresses-only lines and other-area chatter; keep 0 to 3.
+function curate(t) {
+  t = clean(t).replace(/[\u{1F000}-\u{1FAFF}☀-➿️]/gu, '').replace(/^[\s\-–•:]+/, '').replace(/\s+/g, ' ');
+  t = t.replace(/^(come (visit|join|see) us (for|at)|join us (for|at)|don'?t miss|check out|visit us (for|at)|get ready for)\s*/i, '');
+  t = t.replace(/,?\s*(located )?(in|at) the iconic [^,.!]+/i, '').split(/(?<=[.!?])\s/)[0].replace(/[!.]+$/, '');
+  if (t.length > 105) t = t.slice(0, t.lastIndexOf(' ', 102)) + '…';
+  return t && t[0].toUpperCase() + t.slice(1);
+}
+function curated(p, g) {
+  const key = norm(p.name).split(' ').filter(w => w.length > 2 && !/^(miami|the|and|at)$/.test(w)), loc = norm(g.venue.locality ?? '');
+  return [...(g.summary ? [{text: g.summary, url: g.sources[0]?.url}] : []), ...g.facts]
+    .filter(f => { const t = norm(f.text); return key.filter(w => t.includes(w)).length >= Math.min(2, key.length) && !(/miami beach/.test(t) && !/beach/.test(loc)) && (!/located (in|at)|address/.test(t) || /(experience|exhibit|show|concert|festival|ticket|today|tonight|week|december|season|open|hours|closed|now)/.test(t)); })
+    .map(f => ({...f, r: nowRank(f.text), short: curate(f.text)})).filter(f => f.short && f.short.length > 20)
+    .filter((f, i, a) => a.findIndex(x => x.short === f.short) === i).sort((a, b) => b.r.s - a.r.s).slice(0, 3);
+}
+// Parking details count only when the source names this lot (name word or street number).
+function lotVerified(pk) {
+  const words = norm(pk.lot.name).split(' ').filter(w => w.length > 3 && !/^(parking|garage|miami|lot)$/.test(w)), num = (pk.lot.addr ?? '').match(/^\d+/)?.[0];
+  const hit = (pk.results ?? []).find(r => { const t = norm(r.title + ' ' + r.content); return (words.length && words.some(w => t.includes(w))) || (num && t.includes(num + ' ')); });
+  return hit ? {url: hit.url, text: curate(hit.content)} : null;
+}
+
+const sk = name => `<span class="sk" title="Tavily ${name}${/Search|Research/.test(name) ? ' (API endpoint)' : ' skill, built on the Search endpoint'}">${TV.replace('</span>', '')}</span>${name}</span>`;
+const hoursOf = t => { t = String(t).replace(/[#*|]+/g, ' ').replace(/\s+/g, ' '); const m = t.match(/(open|hours|daily|mon|tue|wed|thu|fri|sat|sun)[^.]{0,50}?\d{1,2}(:\d\d)?\s?(am|pm|a\.m\.|p\.m\.)([^.]{0,40}?\d{1,2}(:\d\d)?\s?(am|pm|a\.m\.|p\.m\.))?/i); return m ? m[0] : t.slice(0, 120); };
+const contactOf = p => CT[`${p.name}|${+p.lon.toFixed(5)}|${+p.lat.toFixed(5)}`] ?? {};
+const md = t => esc(String(t).slice(0, 2400)).replace(/^#+\s*(.*)$/gm, '<strong>$1</strong>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(\d+)\]/g, '<sup>$1</sup>').replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+let listPins = [], listOn = -1;
+function renderLists() {
+  const L = SK.lists ?? []; if (!L.length) { $('#lists').innerHTML = '<p class="mut">Runs live in the local app.</p>'; return; }
+  $('#lists').innerHTML = `<div class="try">${L.map((l, i) => `<button data-list="${i}" aria-pressed="${i === listOn}">${esc(l.ask.replace(/ (near|in) .*$/, ''))}</button>`).join('')}</div>` + (listOn >= 0 ? `<div>${L[listOn].rows.map(r => `<button class="row" data-lp="${esc(r.name)}">${sk('List')}<span style="flex:1"><strong>${esc(r.name)}</strong><small>${esc(nice(r.cat))} · <a href="${esc(r.url)}" target="_blank" rel="noreferrer">${esc(host(r.url))}</a></small></span></button>`).join('') || '<p class="mut">No Overture matches in these results.</p>'}</div>` : '');
+  $('#lists').querySelectorAll('[data-list]').forEach(b => b.onclick = () => { listOn = listOn === +b.dataset.list ? -1 : +b.dataset.list; listPins = listOn >= 0 ? L[listOn].rows : [];
+    if (listOn >= 0) { trace(`tavily.search  [List] "${L[listOn].ask}"  → ${listPins.length} rows matched to Overture`); if (listPins.length) frame(listPins); } renderLists(); draw(); });
+  $('#lists').querySelectorAll('[data-lp]').forEach(b => b.onclick = e => { if (e.target.closest('a')) return; const r = listPins.find(x => x.name === b.dataset.lp); select(P.find(o => o.name === r.name && km(o, r) < .05) ?? {...r, g: VG.groupOf(r.cat)}); });
+}
+let act = null, dirRoute = null, edgeRaf = 0, curS = null, PK = {venues: {}}, webOn = true, edgeT = 0, popOpen = true, popT3 = true, parkRoute = null;
 
 // Parking: nearest Overture parking (captured with a live Tavily search on that exact spot).
 function parkingFor(p) {
@@ -433,27 +530,52 @@ function parkingCost(pk) {
 function pop(S) {
   const el = $('#pop'); if (!S || !popOpen) { el.hidden = true; return; }
   const {p, cap: g, stage} = S, pk = parkingFor(p), cost = parkingCost(pk);
-  const t3 = g && stage >= 2 ? [...(g.summary ? [{text: g.summary, url: g.sources[0]?.url}] : []), ...g.facts].map(f => ({...f, r: nowRank(f.text)})).sort((a, b) => b.r.s - a.r.s).slice(0, 3) : [];
+  const t3 = g && stage >= 2 ? curated(p, g) : [];
   const dist = km(me, p)/1.609;
   let h = `<button class="x" aria-label="Close">×</button><div class="meta">${esc(nice(p.cat))}${p.addr ? ' · ' + esc(p.addr) : ''} · ${dist < .1 ? 'here' : dist.toFixed(1) + ' mi from you'}</div><h2>${esc(p.name)}</h2>`;
-  h += `<button class="tvb" ${stage < 2 ? 'data-busy' : ''} aria-expanded="${popT3}">${TV}<span>${stage < 2 ? 'Tavily is searching the web…' : g ? 'Now, from Tavily' : 'No live run captured here'}</span><small>${stage < 2 ? '' : g ? t3.length + ' current details' : 'local app runs it live'}</small></button>`;
-  if (popT3 && t3.length) h += `<ol class="t3">${t3.map((f, i) => `<li style="animation-delay:${i*80}ms">${TV}<span><em>${esc(f.r.why)}</em>${esc(clean(f.text).slice(0, 170))} <a href="${esc(f.url)}" target="_blank" rel="noreferrer">${esc(host(f.url))}</a></span></li>`).join('')}</ol>
+  const ct = contactOf(p), ent = SK.skills?.[g?.venue.name]?.entity, mon = SK.skills?.[g?.venue.name]?.monitor, rs = SK.research?.[g?.venue.name];
+  h += `<div class="ov"><span class="ovl">Overture</span>${ct.p ? `<a href="tel:${esc(ct.p)}">${esc(ct.p)}</a>` : ''}${ct.w ? `<a href="${esc(ct.w)}" target="_blank" rel="noreferrer">${esc(host(ct.w))}</a>` : ''}${(ct.s ?? []).map(u => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(host(u).split('.')[0])}</a>`).join('')}${!ct.p && !ct.w && !ct.s ? '<span>no hours or contact on file</span>' : '<span>no hours on file</span>'}</div>`;
+  const sf = safety(p);
+  h += `<div class="sfrow" role="group" aria-label="Safety indicators">${sf.map(x => `<button class="sfi" data-tip="${x.k}" data-on="${x.on}" aria-expanded="${tipOpen === x.k}" title="${esc(x.label)}"><span>${x.icon}</span>${esc(x.label)}${x.tav ? TV : ''}</button>`).join('')}</div>${tipOpen && sf.find(x => x.k === tipOpen) ? `<div class="tipcard">${esc(sf.find(x => x.k === tipOpen).tip)}</div>` : ''}`;
+  if (stage >= 2 && g) { const it = interest(g, mon, ent);
+    h += `<div class="im" title="${esc(it.why)}"><span>Interest</span><i><b style="width:${it.score}%"></b></i><strong>${it.score}</strong><small>${sk('Search')}${esc(it.why)}</small></div>`;
+    const dated = (mon?.added ?? []).filter(x => x.published).sort((a, b) => Date.parse(b.published) - Date.parse(a.published)).slice(0, 2);
+    if (dated.length) h += `<div class="hap"><small class="mut">Happening now</small>${dated.map(x => `<p>${sk('Monitor')}<span><time>${new Date(x.published).toLocaleDateString('en', {month: 'short', day: 'numeric'})}</time> <a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title.replace(/\s*[-|].*$/, '').slice(0, 90))}</a></span></p>`).join('')}</div>`; }
+  h += `<button class="tvb" ${stage < 2 ? 'data-busy' : ''} aria-expanded="${popT3}">${TV}<span>${stage < 2 ? 'Tavily is searching the web…' : g ? 'Now, from Tavily' : 'No live run captured here'}</span><small>${stage < 2 ? '' : g ? (t3.length ? t3.length + ' current' : 'nothing current found') : 'captured for 14 venues'}</small></button>`;
+  if (popT3 && t3.length) h += `<ol class="t3">${t3.map((f, i) => `<li style="animation-delay:${i*80}ms">${sk('Search')}<span><em>${esc(f.r.why)}</em>${esc(f.short)} <a href="${esc(f.url)}" target="_blank" rel="noreferrer">${esc(host(f.url))}</a></span></li>`).join('')}</ol>
     <details><summary>Source trace · ${g.sources.length} sources from ${g.queries.length} searches</summary><ol>${g.sources.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title)}</a></li>`).join('')}</ol></details>`;
+  if (stage >= 2 && ent) {
+    h += `<div class="sec lay">`;
+    h += `<p>${sk('Entity')}<span><strong>Posted hours</strong> ${ent.hours ? `${esc(hoursOf(ent.hours.text))} <a href="${esc(ent.hours.url)}" target="_blank" rel="noreferrer">${esc(host(ent.hours.url))}</a><small class="cmp">Overture has no hours for this place; this fills the gap</small>` : '<span class="meta">none posted in sources found</span>'}</span></p>`;
+    if (ent.holiday) h += `<p>${sk('Entity')}<span><strong>Holiday / closures</strong> ${esc(ent.holiday.text.replace(/^\S*\d{4}-\d\d-\d\dT[\d:.+-]+\s*/, '').slice(0, 150))} <a href="${esc(ent.holiday.url)}" target="_blank" rel="noreferrer">${esc(host(ent.holiday.url))}</a></span></p>`;
+    const soc = [...new Set([...(ent.socials ?? []), ...(ct.s ?? [])])];
+    h += `<p>${sk('Entity')}<span><strong>Social presence</strong> ${soc.length ? soc.map(u => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(host(u).split('.')[0])}</a>`).join(' · ') + ((ent.socials ?? []).some(u => !(ct.s ?? []).includes(u)) ? ' <small class="cmp">Tavily found profiles Overture lacks</small>' : '') : '<span class="meta">none found</span>'}</span></p>`;
+    if (mon) h += `<p>${sk('Monitor')}<span><strong>${mon.added.length ? `${mon.added.length} new since ${hhmm(mon.baseline)}` : `No change since ${hhmm(mon.baseline)}`}</strong> ${mon.added.slice(0, 2).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title.slice(0, 70))}</a>`).join(' · ')}</span></p>`;
+    h += `</div>`;
+  }
+  if (stage >= 2 && rs) h += `<div class="sec"><button class="tvb" data-plan aria-expanded="${!!S.plan}">${sk('Research')}<span>Plan my evening here</span><small>${rs.sources.length} cited sources</small></button>${S.plan ? `<div class="plan">${md(rs.content)}</div>` : ''}</div>`;
   if (pk) {
     const walk = Math.max(1, Math.round(pk.lot.km/4.8*60));
     h += `<div class="sec pk"><div class="row2"><b class="pi">P</b><span><strong>${esc(pk.lot.name)}</strong><br><small class="meta">Overture · ${Math.round(pk.lot.km*1000)} m away · ${walk} min walk</small></span></div>`;
-    if (pk.answer && stage >= 2) h += `<p>${TV}<span>${esc(pk.answer.replace(/\$\s?\d[\d.,]*\S*/g, '').replace(/\s+/g, ' ').slice(0, 170))}</span></p>`;
-    if (cost && stage >= 2) h += `<p>${TV}<span><strong>${esc(cost.cost)}</strong>&nbsp;· as of ${esc(cost.date)} · <a href="${esc(cost.url)}" target="_blank" rel="noreferrer">${esc(host(cost.url))}</a></span></p>`;
+    const lv = lotVerified(pk); if (stage >= 2 && pk.results?.length) h += lv ? `<p>${sk('Search')}<span>${esc(lv.text)} <a href="${esc(lv.url)}" target="_blank" rel="noreferrer">${esc(host(lv.url))}</a></span></p>` : `<p class="meta">${sk('Search')}Access and rates unverified for this lot</p>`;
+    if (cost && lv && stage >= 2) h += `<p>${TV}<span><strong>${esc(cost.cost)}</strong>&nbsp;· as of ${esc(cost.date)} · <a href="${esc(cost.url)}" target="_blank" rel="noreferrer">${esc(host(cost.url))}</a></span></p>`;
     h += `</div>`;
   } else h += `<div class="sec pk"><p class="meta">No parking in Overture within ¾ mile of here.</p></div>`;
-  h += `<div class="acts">${MODES.map(m => `<button data-mode="${m.id}" aria-pressed="${m.id === mode && !parkRoute}" ${m.off ? 'disabled title="' + m.off + '"' : ''}>${m.label}</button>`).join('')}${pk ? `<button data-park aria-pressed="${!!parkRoute}">Route to parking</button>` : ''}</div>`;
+  const ex = act === 'dir' ? (dirRoute ? `${(dirRoute.km/1.609).toFixed(1)} mi · ${Math.max(1, Math.round(dirRoute.min))} min by ${mode}` : 'finding route…') : act === 'park' && parkRoute ? `Drive ${parkRoute.drive ? Math.round(parkRoute.drive.min) + ' min' : '?'} to ${esc(pk.lot.name)}, then walk ${parkRoute.walk ? Math.max(1, Math.round(parkRoute.walk.min)) + ' min' : '?'}` : act === 'next' ? `${related.length} next stops · ${related.filter(r => r.web).length} backed by Tavily` : '';
+  h += `<div class="acts big">${pk ? `<button data-act="park" aria-pressed="${act === 'park'}" class="pbtn"><b class="psign">P</b>Find parking</button>` : ''}<button data-act="dir" aria-pressed="${act === 'dir'}">➜ Directions</button><button data-act="next" aria-pressed="${act === 'next'}">✦ Next stops</button></div>${ex ? `<p class="ex">${ex}</p>` : ''}${act === 'dir' || act === 'next' ? `<div class="acts">${MODES.filter(m => !m.off).map(m => `<button data-mode="${m.id}" aria-pressed="${m.id === mode}">${m.label}</button>`).join('')}</div>` : ''}`;
+  const home = innerWidth <= 760 ? $('aside') : $('#wrap'); if (el.parentElement !== home) innerWidth <= 760 ? home.insertBefore(el, $('#out')) : home.append(el);
   el.innerHTML = h; el.hidden = false;
+  el.querySelector('[data-plan]')?.addEventListener('click', () => { S.plan = !S.plan; if (S.plan) trace(`tavily.research  "${rs.input.slice(0, 70)}…"  ${rs.sources.length} sources · ${Math.round(rs.ms/1000)} s`); pop(S); });
   el.querySelector('.x').onclick = () => { popOpen = false; el.hidden = true; };
   el.querySelector('.tvb').onclick = () => { popT3 = !popT3; pop(S); };
-  el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; parkRoute = null; routeAll(); });
-  el.querySelector('[data-park]')?.addEventListener('click', () => {
-    if (parkRoute) { parkRoute = null; } else if (R) { const d1 = route(me, pk.lot, MODES[2]), w = route(pk.lot, p, MODES[0]); parkRoute = {drive: d1, walk: w, lot: pk.lot};
+  el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; routeAll(); });
+  el.querySelectorAll('[data-tip]').forEach(b => { b.onclick = () => { tipOpen = tipOpen === b.dataset.tip ? null : b.dataset.tip; pop(S); }; b.onmouseenter = () => { if (matchMedia('(hover:hover)').matches && tipOpen !== b.dataset.tip) { tipOpen = b.dataset.tip; pop(S); } }; });
+  el.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const a = b.dataset.act; act = act === a ? null : a; parkRoute = null; dirRoute = null;
+    if (act === 'park' && R) { const d1 = route(me, pk.lot, MODES[2]), w = route(pk.lot, p, MODES[0]); parkRoute = {drive: d1, walk: w, lot: pk.lot};
       trace(`route  drive you → ${pk.lot.name} ${d1 ? (d1.km/1.609).toFixed(1) + ' mi' : 'n/a'} + walk to ${p.name} ${w ? Math.round(w.min) + ' min' : 'n/a'}`); frame([me, pk.lot, p]); }
+    if (act === 'dir') { routeAll(); frame([me, p]); }
+    if (act === 'next') { edgeT = performance.now(); routeAll(); frame([p, ...related]); }
     pop(S); draw(); });
   placePop();
 }
@@ -467,7 +589,7 @@ const MODES = [
     speed: c => ({motorway: 90, trunk: 60, primary: 50, secondary: 45, tertiary: 40, residential: 28, unclassified: 32, living_street: 12, service: 15, unknown: 25})[c.split('/')[0]] ?? 25},
   {id: 'transit', label: 'Transit', off: 'Transit-ready: routing plugs in a GTFS feed; Overture has rail and bus-stop data but no schedules yet'},
 ];
-let mode = 'walk', R = null;
+let mode = 'drive', R = null;
 async function loadRoads() {
   const r = await (await fetch('roads.json')).json(), n = r.nodes.length/2;
   const lon = new Float64Array(n), lat = new Float64Array(n);
@@ -510,18 +632,25 @@ function route(a, b, m) {
 function routeAll() {
   if (!R || !venue) { if (curS) render(curS); draw(); return; }
   const m = MODES.find(x => x.id === mode), t0 = performance.now();
-  for (const r of related) r.route = route(venue, r, m);
-  trace(`route  ${mode}  ${related.filter(r => r.route).length}/${related.length} next stops on Overture roads in ${Math.round(performance.now() - t0)} ms`);
+  if (act === 'next') { for (const r of related) r.route = route(venue, r, m);
+    trace(`route  ${mode}  ${related.filter(r => r.route).length}/${related.length} next stops on Overture roads in ${Math.round(performance.now() - t0)} ms`); }
+  if (act === 'dir') { dirRoute = route(me, venue, m); trace(`route  ${mode}  you → ${venue.name}: ${dirRoute ? (dirRoute.km/1.609).toFixed(1) + ' mi, ' + Math.round(dirRoute.min) + ' min' : 'no route'}`); }
   if (curS) render(curS); draw();
 }
 
 (async () => {
   const [pr, gr, ir] = await Promise.all([fetch('places.json'), fetch('graphs.json'), fetch('icons.json')]);
+  fetch('skills.json').then(r => r.json()).then(j => { SK = j; renderLists(); if (curS) pop(curS); }).catch(() => {});
+  fetch('contacts.json').then(r => r.json()).then(j => { CT = j; if (curS) pop(curS); }).catch(() => {});
+  fetch('safety.json').then(r => r.json()).then(j => { SF = j; if (curS) pop(curS); }).catch(() => {});
   fetch('parking.json').then(r => r.json()).then(j => { PK = j; if (curS) pop(curS); }).catch(() => {});
   ICONS = await ir.json();
+  try { VG.setIconMap(await (await fetch('icon-map.json')).json()); } catch {}
   const d = await pr.json(); G = window.__G = await gr.json();
   const [ox, oy] = d.origin;
   P = d.rows.map(([name, c, x, y, addr]) => { const cat = d.cats[c]; return {name, cat, addr, lon: ox + x/1e5, lat: oy + y/1e5, g: VG.groupOf(cat)}; });
+  // Overture sometimes pins far-away landmarks at a downtown office ("Everglades National Park" downtown): drop those.
+  P = P.filter(p => !(/national_park|state_park/.test(p.cat) || (/everglades national|national park|sea ?world|universal,? orlando|disney|key west|kennedy space|busch gardens|^orlando$|^key largo$/i.test(p.name) && /park|attraction|amusement|arts|tour|landmark|entertainment/.test(p.cat))));
   words = P.map(p => norm(p.name).split(' ')); chains = VG.chainCounts(P);
   q.placeholder = `Search ${P.length.toLocaleString()} Miami places…`;
   if (G.graphs.some(g => g.mode !== 'offline')) $('#foot').textContent += ` Web results captured from Tavily on ${new Date(G.captured).toLocaleDateString()}.`;
