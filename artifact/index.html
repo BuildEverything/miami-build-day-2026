@@ -357,7 +357,10 @@ const up = e => { tip.hidden = true; ptr.delete(e.pointerId); last = gest(); if 
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY*.0015)); draw(); }, {passive: false});
 $('#recenter').onclick = () => glideTo(venue ? [me, venue] : [me]);
-$('#gps').onclick = () => navigator.geolocation?.getCurrentPosition(g => { const p = {lon: g.coords.longitude, lat: g.coords.latitude}; if (p.lon < -80.32 || p.lon > -80.12 || p.lat < 25.70 || p.lat > 25.87) { toast('You are outside the Miami map area, so your pin stays put.'); return; } setMe(p); glideTo([me]); toast('Using your device location.'); }, () => toast('Location permission was not granted.'), {enableHighAccuracy: true, timeout: 8000});
+const locate = (quiet) => navigator.geolocation?.getCurrentPosition(g => { const p = {lon: g.coords.longitude, lat: g.coords.latitude}; if (p.lon < -80.32 || p.lon > -80.12 || p.lat < 25.70 || p.lat > 25.87) { toast('You are outside the Miami map area, so your pin stays put.'); return; } setMe(p); glideTo([me]); toast('Using your device location.'); }, () => e => toast(e.code === 1 ? 'Location permission was not granted. Tap ➤ to try again.' : 'Could not get your location.'), {enableHighAccuracy: true, timeout: 10000});
+$('#gps').onclick = () => locate();
+// Ask for location as soon as the map opens, so the browser shows its permission prompt.
+setTimeout(() => locate(true), 1200);
 $('#share').onclick = async () => { const t = `My location: https://www.openstreetmap.org/?mlat=${me.lat.toFixed(5)}&mlon=${me.lon.toFixed(5)}#map=18/${me.lat.toFixed(5)}/${me.lon.toFixed(5)}`;
   try { if (navigator.share) await navigator.share({title: 'My location', text: t}); else { await navigator.clipboard.writeText(t); toast('Location link copied.'); } } catch { toast(t); } };
 function toast(t) { let el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; $('#wrap').append(el); } el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
