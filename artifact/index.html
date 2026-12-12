@@ -143,7 +143,7 @@ const xy = (lon, lat, v = view) => [cv.width/2 + (lon - v.lon)*v.z*dpr(), cv.hei
 const ll = (sx, sy) => { const r = cv.getBoundingClientRect(); return {lon: view.lon + (sx - r.left - r.width/2)/view.z, lat: view.lat - (sy - r.top - r.height/2)/view.z*K}; };
 
 // Base layer: divisions, faint dots, and the association dot grid. Rendered when the view settles.
-let LW = 0, LH = 0; const LCACHE = new Map();
+let LW = 0, LH = 0; const LCACHE = new Map(), OFFS = new Map();
 function renderLayer() {
   // Padded layer (1.6x the view each way) so pans and zoom-outs show data at once; cached by view key so zooming back is instant.
   const k0 = key(), hit = LCACHE.get(k0);
@@ -209,36 +209,60 @@ function draw() {
   if (parkRoute) for (const [rt, col, dash] of [[parkRoute.drive, '#5cd3e6', []], [parkRoute.walk, '#eef2f5', [3*d, 4*d]]]) if (rt) {
     cx.strokeStyle = col; cx.lineWidth = 3.5*d; cx.setLineDash(dash); cx.beginPath(); rt.path.forEach(([lo, la], i) => { const [x, y] = xy(lo, la); i ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.stroke(); cx.setLineDash([]); }
   if (parkRoute) { const [x, y] = xy(parkRoute.lot.lon, parkRoute.lot.lat); cx.fillStyle = '#3a4450'; cx.strokeStyle = '#5cd3e6'; cx.lineWidth = 2*d; cx.beginPath(); cx.roundRect(x - 11*d, y - 11*d, 22*d, 22*d, 5*d); cx.fill(); cx.stroke(); cx.fillStyle = '#eef2f5'; cx.font = `700 ${13*d}px Inter, sans-serif`; cx.textAlign = 'center'; cx.fillText('P', x, y + 4.5*d); cx.textAlign = 'start'; cx.font = `600 ${12.5*d}px Figtree, sans-serif`; }
-  // Declutter: place pins by priority; a pin too close to a placed one folds into it as "+n",
-  // and a label is drawn only where it collides with no placed pin or label.
-  const items = [];
-  if (venue) items.push({p: venue, fill: '#00c2a8', txt: '', label: venue.name, big: true});
-  if (act === 'next') related.forEach(r => items.push({p: r, fill: r.web ? '#4f8cff' : '#ffb400', txt: r.prob.toFixed(2).slice(1), label: r.name}));
-  listPins.forEach(r => items.push({p: {...r, g: VG.groupOf(r.cat)}, fill: '#4f8cff', txt: 'L', label: r.name}));
-  top.forEach((p, i) => { if (!venue || norm(p.name) !== norm(venue.name)) items.push({p, fill: COL[p.g], txt: String(i + 1), label: p.name}); });
-  const placed = [], boxes = [];
+  // Declutter (Pro 6 density spec): zoom-band caps, required pins first, ranked stops may move once to a free slot
+  // (stable offset per venue), crowded same-category pins fold into a parent pin ("Dining ×4"), optional landmarks
+  // hide on collision. Overlays (legend, zoom buttons, docked card) are treated as occupied space.
+  const phone = innerWidth <= 760, widthMi = cv.clientWidth/view.z*111.32*Math.cos(view.lat*Math.PI/180)/1.609;
+  const cap = widthMi < .5 ? (phone ? 6 : 8) : widthMi < 1.5 ? (phone ? 8 : 12) : widthMi < 4 ? (phone ? 10 : 16) : (phone ? 12 : 20);
+  const items = [], seenN = new Set(), add = (it) => { const k = norm(it.p.name); if (seenN.has(k)) return; seenN.add(k); items.push(it); };
+  if (venue) add({p: venue, fill: '#00c2a8', txt: '', label: venue.name, big: true, req: true});
+  if (act === 'next') related.forEach((r, i) => add({p: r, fill: r.web ? '#4f8cff' : '#ffb400', txt: String(i + 1), label: r.name, rank: true}));
+  listPins.forEach(r => add({p: {...r, g: VG.groupOf(r.cat)}, fill: '#4f8cff', txt: 'L', label: r.name, rank: true}));
+  top.forEach((p, i) => add({p, fill: COL[p.g], txt: String(i + 1), label: p.name}));
+  const occ = [];                                                                      // occupied overlay rectangles (device px)
+  for (const el of [$('#legend'), $('#zoom'), innerWidth > 760 && !$('#pop').hidden ? $('#pop') : null]) if (el && !el.hidden) {
+    const r = el.getBoundingClientRect(), c = cv.getBoundingClientRect(); occ.push([(r.left - c.left)*d, (r.top - c.top)*d, (r.right - c.left)*d, (r.bottom - c.top)*d]); }
+  const SEP = (phone ? 48 : 40)*d, inOcc = (x, y) => occ.some(b => x > b[0] - 20*d && x < b[2] + 20*d && y > b[1] - 20*d && y < b[3] + 20*d);
+  const placed = [], folded = new Map();
+  const [mx0, my0] = xy(me.lon, me.lat);
+  const clear = (tx, ty, self) => !placed.some(o => o !== self && Math.hypot(o.bx - tx, o.by - ty) < SEP) && !inOcc(tx, ty) && (Math.hypot(tx - mx0, ty - my0) > 22*d || self?.req);
+  let shown = 0;
   for (const it of items) {
     const [x, y] = xy(it.p.lon, it.p.lat); it.x = x; it.y = y; it.more = 0;
-    // Keep each pin at its true location when free; otherwise move its badge to the nearest free slot on rings
-    // around that location and draw a leader line back. Only fold into "+n" when no slot is free nearby.
-    const clear = (tx, ty) => !placed.some(o => Math.hypot(o.bx - tx, o.by - ty) < 34*d);
-    let bx = x, by = y;
-    if (!clear(x, y)) { let found = false;
-      for (const ring of [38, 56, 74]) { for (let k = 0; k < 12 && !found; k++) { const a = -Math.PI/2 + k*Math.PI/6, tx = x + Math.cos(a)*ring*d, ty = y + Math.sin(a)*ring*d; if (clear(tx, ty)) { bx = tx; by = ty; found = true; } } if (found) break; }
-      if (!found) { const host = placed.reduce((m, o) => !m || Math.hypot(o.bx - x, o.by - y) < Math.hypot(m.bx - x, m.by - y) ? o : m, null); host.more++; continue; } }
-    it.bx = bx; it.by = by; it.moved = bx !== x || by !== y;
-    placed.push(it); boxes.push([bx - 18*d, by - 22*d, bx + 22*d, by + 18*d]);
+    if (!it.req && (x < -40 || y < -40 || x > cv.width + 40 || y > cv.height + 40)) continue;
+    if (!it.req && shown >= cap) { continue; }
+    let bx = x, by = y, ok = it.req || clear(x, y, it);
+    if (!ok && it.rank) {                                                              // one displacement, stable per venue
+      const prev = OFFS.get(norm(it.p.name)), tries = prev ? [prev] : [];
+      for (const ring of [36, 50]) for (let k = 0; k < 8; k++) { const a = -Math.PI/2 + k*Math.PI/4; tries.push([Math.cos(a)*ring, Math.sin(a)*ring]); }
+      for (const [ox, oy] of tries) if (clear(x + ox*d, y + oy*d, it)) { bx = x + ox*d; by = y + oy*d; ok = true; OFFS.set(norm(it.p.name), [ox, oy]); break; }
+    }
+    if (!ok) {                                                                         // fold into a same-category parent pin, else drop (optional) or +n
+      const host = placed.filter(o => Math.hypot(o.bx - x, o.by - y) < SEP*1.4).sort((m, n) => Math.hypot(m.bx - x, m.by - y) - Math.hypot(n.bx - x, n.by - y))[0];
+      if (host && it.rank && host.rank && host.p.g === it.p.g) { host.fold = (host.fold ?? [host]); host.fold.push(it); continue; }
+      if (host && it.rank) host.more++;
+      continue;
+    }
+    it.bx = bx; it.by = by; it.moved = bx !== x || by !== y; placed.push(it); if (!it.req) shown++;
   }
+  const GROUPLABEL = {food: 'Dining', nightlife: 'Nightlife', arts: 'Arts', outdoors: 'Outdoors', sports: 'Sports', lodging: 'Stays', shopping: 'Shopping'};
+  for (const it of placed) if (it.fold) { it.label = `${GROUPLABEL[it.p.g] ?? nice(it.p.g)} ×${it.fold.length}`; it.txt = '×' + it.fold.length; it.group = true; }
   cx.font = `600 ${12.5*d}px Figtree, sans-serif`;
+  const lboxes = [], maxLabels = phone ? 3 : 6; let nl = 0;
   for (const it of placed) {
-    const w = cx.measureText(it.label.length > 26 ? it.label.slice(0, 25) + '…' : it.label).width + 10*d, R = (it.big ? 13 : 11)*d*1.45;
-    const lb = [it.bx + R + 4*d, it.by - 10*d, it.bx + R + 4*d + w, it.by + 10*d];
-    it.showLabel = it.big || !boxes.concat(placed.filter(o => o.lb).map(o => o.lb)).some(b => b !== boxes[placed.indexOf(it)] && b[0] < lb[2] && b[2] > lb[0] && b[1] < lb[3] && b[3] > lb[1]);
-    if (it.showLabel) it.lb = lb;
+    const t = it.label.length > 26 ? it.label.slice(0, 25) + '…' : it.label, w = cx.measureText(t).width + 10*d, R = (it.big ? 13 : 11)*d*1.45;
+    if (!it.big && nl >= maxLabels) continue;
+    for (const [lx, ly] of [[it.bx + R + 4*d, it.by - 10*d], [it.bx - R - 4*d - w, it.by - 10*d], [it.bx - w/2, it.by - R - 24*d], [it.bx - w/2, it.by + R + 4*d]]) {
+      const lb = [lx, ly, lx + w, ly + 20*d];
+      const self = placed.filter(o => o !== it); const hit = self.some(o => o.bx + 16*d > lb[0] && o.bx - 16*d < lb[2] && o.by + 16*d > lb[1] && o.by - 16*d < lb[3]) || lboxes.some(b => b[0] < lb[2] && b[2] > lb[0] && b[1] < lb[3] && b[3] > lb[1]) || occ.some(b => b[0] < lb[2] && b[2] > lb[0] && b[1] < lb[3] && b[3] > lb[1]) || lb[2] > cv.width || lb[0] < 0;
+      if (!hit || it.big) { it.lb = lb; it.lt = t; lboxes.push(lb); nl++; break; }
+    }
   }
   for (const it of [...placed].reverse()) {
     if (it.moved) { cx.strokeStyle = it.fill; cx.lineWidth = 1.5*d; cx.beginPath(); cx.moveTo(it.x, it.y); cx.lineTo(it.bx, it.by); cx.stroke(); cx.fillStyle = it.fill; cx.beginPath(); cx.arc(it.x, it.y, 3.2*d, 0, 7); cx.fill(); }
-    badge(it.p, it.fill, it.txt, it.showLabel ? it.label : null, it.big, it.bx, it.by);
+    if (it.group) { const R = 11*d*1.45; cx.fillStyle = COL[it.p.g] + '33'; cx.beginPath(); cx.arc(it.bx, it.by, R*1.55, 0, 7); cx.fill(); }
+    badge(it.p, it.fill, it.txt, null, it.big, it.bx, it.by);
+    if (it.lb) { cx.font = `600 ${12.5*d}px Figtree, sans-serif`; cx.fillStyle = '#0e1116e0'; cx.fillRect(it.lb[0], it.lb[1], it.lb[2] - it.lb[0], 20*d); cx.fillStyle = '#eef2f6'; cx.fillText(it.lt, it.lb[0] + 5*d, it.lb[1] + 14.5*d); }
     if (it.more) { const R = (it.big ? 13 : 11)*d*1.45, t = '+' + it.more; cx.font = `800 ${10.5*d}px Figtree, sans-serif`;
       const tw = cx.measureText(t).width + 8*d; cx.fillStyle = '#eef2f6'; cx.beginPath(); cx.roundRect(it.bx - R*.55 - tw, it.by + R*.4, tw, 16*d, 8*d); cx.fill();
       cx.fillStyle = '#0e1116'; cx.textAlign = 'center'; cx.fillText(t, it.bx - R*.55 - tw/2, it.by + R*.4 + 12*d); cx.textAlign = 'start'; }
@@ -305,7 +329,7 @@ document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { const 
 function onTap(sx, sy) {
   const r = cv.getBoundingClientRect(), d = dpr(), px = (sx - r.left)*d, py = (sy - r.top)*d;
   const it = drawn.find(o => Math.hypot(o.bx - px, o.by - py) < 26*d);
-  if (it?.more && view.z < 120000) { zoomAt(sx, sy, 2.5); return draw(); }      // a cluster: zoom in to split it
+  if ((it?.more || it?.group) && view.z < 240000) { if (it.group) frame([it.p, ...it.fold.map(o => o.p)], 240000); else zoomAt(sx, sy, 2.5); return draw(); }      // a cluster: zoom in to split it
   const hit = it?.p;
   if (hit && hit !== venue) return select(P.find(p => p.name === hit.name && km(p, hit) < .05) ?? hit);
   const c = cellAt(px, py);
@@ -535,6 +559,9 @@ function pop(S) {
   let h = `<button class="x" aria-label="Close">×</button><div class="meta">${esc(nice(p.cat))}${p.addr ? ' · ' + esc(p.addr) : ''} · ${dist < .1 ? 'here' : dist.toFixed(1) + ' mi from you'}</div><h2>${esc(p.name)}</h2>`;
   const ct = contactOf(p), ent = SK.skills?.[g?.venue.name]?.entity, mon = SK.skills?.[g?.venue.name]?.monitor, rs = SK.research?.[g?.venue.name];
   h += `<div class="ov"><span class="ovl">Overture</span>${ct.p ? `<a href="tel:${esc(ct.p)}">${esc(ct.p)}</a>` : ''}${ct.w ? `<a href="${esc(ct.w)}" target="_blank" rel="noreferrer">${esc(host(ct.w))}</a>` : ''}${(ct.s ?? []).map(u => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(host(u).split('.')[0])}</a>`).join('')}${!ct.p && !ct.w && !ct.s ? '<span>no hours or contact on file</span>' : '<span>no hours on file</span>'}</div>`;
+  // Thin Overture record: fill the gaps from Tavily Entity results, marked as such.
+  if (stage >= 2 && ent && (!ct.w || !ct.p)) { const site = !ct.w && ent.sources.map(x => x.url).find(u => !/facebook|instagram|tiktok|yelp|tripadvisor|x\.com|twitter|youtube|google|wikipedia|eventbrite|reddit/.test(u)), ph = !ct.p && (ent.answer.match(/\(?\d{3}\)?[\s.-]\d{3}[.-]\d{4}/) ?? [])[0];
+    if (site || ph) h += `<div class="ov">${sk('Entity')}<span class="ovl">Filled by Tavily</span>${ph ? `<a href="tel:${esc(ph)}">${esc(ph)}</a>` : ''}${site ? `<a href="${esc(site)}" target="_blank" rel="noreferrer">${esc(host(site))}</a>` : ''}</div>`; }
   const sf = safety(p);
   h += `<div class="sfrow" role="group" aria-label="Safety indicators">${sf.map(x => `<button class="sfi" data-tip="${x.k}" data-on="${x.on}" aria-expanded="${tipOpen === x.k}" title="${esc(x.label)}"><span>${x.icon}</span>${esc(x.label)}${x.tav ? TV : ''}</button>`).join('')}</div>${tipOpen && sf.find(x => x.k === tipOpen) ? `<div class="tipcard">${esc(sf.find(x => x.k === tipOpen).tip)}</div>` : ''}`;
   if (stage >= 2 && g) { const it = interest(g, mon, ent);
