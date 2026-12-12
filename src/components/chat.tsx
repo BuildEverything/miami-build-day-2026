@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUp, Plus, Square, Wrench } from 'lucide-react';
+import { ArrowUp, Plus, Search, Square, Wrench } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { MAX_HISTORY, MAX_MESSAGE, type Message, type ToolResult } from '../lib/contracts';
 import { readChat } from '../lib/chat-stream';
@@ -10,14 +10,14 @@ import { Shell } from './shell';
 import { Action } from './primitives';
 
 const fixture = 'Count the words in this sentence.';
-type Reply = { text: string; tool?: ToolResult };
+type Reply = { text: string; tools?: ToolResult[] };
 
 export function Chat({ mode }: { mode: string }) {
   const [history, setHistory] = useState<Message[]>([]);
   const [draft, setDraft] = useState('');
   const [pending, setPending] = useState<string | null>(null);
   const [reply, setReply] = useState<Reply>({ text: '' });
-  const [tools, setTools] = useState<Record<number, ToolResult>>({});
+  const [tools, setTools] = useState<Record<number, ToolResult[]>>({});
   const [error, setError] = useState('');
   const active = useRef<AbortController | null>(null);
   const transcript = useRef<HTMLDivElement>(null);
@@ -49,14 +49,14 @@ export function Chat({ mode }: { mode: string }) {
       });
       await readChat(response, frame => {
         if (frame.type === 'delta') output = { ...output, text: output.text + frame.text };
-        if (frame.type === 'tool') output = { ...output, tool: frame.tool };
+        if (frame.type === 'tool') output = { ...output, tools: [...(output.tools ?? []), frame.tool] };
         setReply(output);
       });
       if (!output.text.trim()) throw new Error('Empty reply');
       setHistory([...history, user, { role: 'assistant', text: output.text }]);
-      if (output.tool) {
-        const tool = output.tool;
-        setTools(previous => ({ ...previous, [history.length + 1]: tool }));
+      if (output.tools?.length) {
+        const done = output.tools;
+        setTools(previous => ({ ...previous, [history.length + 1]: done }));
       }
     } catch {
       setDraft(text);
@@ -86,7 +86,7 @@ export function Chat({ mode }: { mode: string }) {
             <h2>Start a conversation</h2>
             <Action quiet onClick={() => { setDraft(fixture); input.current?.focus(); }}>{fixture}</Action>
           </section>}
-          {history.map((message, index) => <Turn key={index} {...message} tool={tools[index]} />)}
+          {history.map((message, index) => <Turn key={index} {...message} tools={tools[index]} />)}
           {pending && <><Turn role="user" text={pending} /><Turn role="assistant" {...reply} streaming /></>}
         </div>
       </div>
@@ -112,12 +112,21 @@ export function Chat({ mode }: { mode: string }) {
   </Shell>;
 }
 
-function Turn({ role, text, tool, streaming }: Message & { tool?: ToolResult; streaming?: boolean }) {
+function Turn({ role, text, tools, streaming }: Message & { tools?: ToolResult[]; streaming?: boolean }) {
   return <article className="turn" data-role={role} data-streaming={streaming || undefined}>
     <h2>{role === 'user' ? 'You' : 'Assistant'}</h2>
     <p>{text || 'Working…'}</p>
-    {tool && <div className="tool-result"><Wrench size={15} aria-hidden="true" />
-      <span>Word count <strong>{tool.result.words}</strong></span>
-    </div>}
+    {tools?.map((tool, i) => tool.name === 'word_count' ?
+      <div key={i} className="tool-result"><Wrench size={15} aria-hidden="true" />
+        <span>Word count <strong>{tool.result.words}</strong></span>
+      </div> :
+      <div key={i} className="tool-result search-result"><Search size={15} aria-hidden="true" />
+        <details>
+          <summary>Searched: <strong>{tool.result.query}</strong> ({tool.result.results.length} sources)</summary>
+          <ol>{tool.result.results.map(hit => <li key={hit.url}>
+            <a href={hit.url} target="_blank" rel="noreferrer noopener">{hit.title}</a>
+          </li>)}</ol>
+        </details>
+      </div>)}
   </article>;
 }

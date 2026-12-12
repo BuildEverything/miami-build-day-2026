@@ -59,3 +59,12 @@ test('provider selection requires explicit opt-in and streams through an injecte
   const events = await Array.fromAsync(provider.stream([{ role: 'user', text: 'hello' }], new AbortController().signal));
   assert.deepEqual(events, [{ type: 'delta', text: 'fixture' }]);
 });
+
+test('Anthropic is selected when its key is present, with Tavily search only when that key is too', () => {
+  assert.deepEqual(readConfig({ ANTHROPIC_API_KEY: 'fixture' }),
+    { provider: 'anthropic', model: 'claude-opus-5-5', effort: 'medium', webSearch: false });
+  assert.equal(readConfig({ ANTHROPIC_API_KEY: 'fixture', TAVILY_API_KEY: 'fixture' }).webSearch, true);
+  assert.equal(readConfig({ ANTHROPIC_API_KEY: 'fixture', ASSISTANT_PROVIDER: 'mock' }).provider, 'mock');
+  assert.throws(() => readConfig({ ASSISTANT_PROVIDER: 'anthropic' }));
+  assert.throws(() => readConfig({ ANTHROPIC_API_KEY: 'fixture', ANTHROPIC_EFFORT: 'turbo' }));
+});

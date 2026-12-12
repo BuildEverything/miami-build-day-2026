@@ -1,5 +1,9 @@
 export type Message = Readonly<{ role: 'user' | 'assistant'; text: string }>;
-export type ToolResult = Readonly<{ name: 'word_count'; result: { words: number } }>;
+export type ToolResult =
+  | Readonly<{ name: 'word_count'; result: { words: number } }>
+  | Readonly<{ name: 'web_search'; result: {
+      query: string; answer: string; results: { title: string; url: string; snippet: string }[];
+    } }>;
 export type ChatEvent =
   | { type: 'delta'; text: string }
   | { type: 'tool'; tool: ToolResult }
@@ -30,6 +34,14 @@ export function readEvent(value: unknown): ChatEvent {
   if (event?.type === 'tool' && event.tool?.name === 'word_count') {
     const words = event.tool.result?.words;
     if (Number.isSafeInteger(words) && words >= 0) return { type: 'tool', tool: event.tool };
+  }
+  if (event?.type === 'tool' && event.tool?.name === 'web_search') {
+    const r = event.tool.result;
+    if (r && typeof r.query === 'string' && typeof r.answer === 'string' && Array.isArray(r.results) &&
+        r.results.every(h => h && typeof h.title === 'string' && typeof h.url === 'string' &&
+          /^https?:\/\//.test(h.url) && typeof h.snippet === 'string')) {
+      return { type: 'tool', tool: event.tool };
+    }
   }
   if ((value as ChatEvent | null)?.type === 'done') return { type: 'done' };
   if ((value as ChatEvent | null)?.type === 'error') return { type: 'error' };
