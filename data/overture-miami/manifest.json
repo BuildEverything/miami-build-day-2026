@@ -1,0 +1,33 @@
+{
+ "metro": "miami",
+ "release": "2026-11-18.0",
+ "bbox": [
+  -80.32,
+  25.7,
+  -80.12,
+  25.87
+ ],
+ "extracted_at": "2026-12-12T18:44:30+00:00",
+ "themes": {
+  "places": {
+   "rows": 102529,
+   "licence": "CDLA-Permissive-2.0",
+   "query": "COPY (SELECT id, names.primary AS name, taxonomy.primary AS category, basic_category, confidence, operating_status, addresses[1].freeform AS address, addresses[1].locality AS locality, geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=places/type=place/*', hive_partitioning=1) WHERE bbox.xmin <= -80.12 AND bbox.xmax >= -80.32 AND bbox.ymin <= 25.87 AND bbox.ymax >= 25.7) TO 'G:/dev/miami-build-day-2026-12-12/data/overture-miami/raw/places.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);",
+   "bytes": 4912111
+  },
+  "divisions": {
+   "rows": 23,
+   "licence": "ODbL (OpenStreetMap-derived)",
+   "query": "COPY (SELECT id, names.primary AS name, subtype, class, geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=divisions/type=division_area/*', hive_partitioning=1) WHERE bbox.xmin <= -80.12 AND bbox.xmax >= -80.32 AND bbox.ymin <= 25.87 AND bbox.ymax >= 25.7 AND subtype IN ('county', 'locality', 'neighborhood')) TO 'G:/dev/miami-build-day-2026-12-12/data/overture-miami/raw/divisions.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);",
+   "bytes": 159288
+  }
+ },
+ "service_files": {
+  "places.geojson": 79912,
+  "divisions.geojson": 14
+ },
+ "service_queries": {
+  "places": "SELECT id, name, category, basic_category, confidence, address, locality, ST_X(geometry) AS lon, ST_Y(geometry) AS lat FROM read_parquet('G:/dev/miami-build-day-2026-12-12/data/overture-miami/raw/places.parquet') WHERE name IS NOT NULL AND category IS NOT NULL AND confidence >= 0.5 AND coalesce(operating_status, 'open') = 'open' ORDER BY id",
+  "divisions": "SELECT id, name, subtype, ST_AsGeoJSON(ST_Intersection(geometry, ST_MakeEnvelope(-80.32, 25.7, -80.12, 25.87))) AS g FROM read_parquet('G:/dev/miami-build-day-2026-12-12/data/overture-miami/raw/divisions.parquet') WHERE subtype IN ('county', 'locality') ORDER BY id"
+ }
+}
