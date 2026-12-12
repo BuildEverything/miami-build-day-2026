@@ -3,7 +3,7 @@ import { chromium, devices } from 'playwright';
 import { mkdirSync, renameSync } from 'node:fs';
 const URL = process.env.DEMO_URL ?? 'http://127.0.0.1:4318/';
 const OUT = 'recordings'; mkdirSync(OUT, { recursive: true });
-const stamp = new Date().toISOString().slice(11, 19).replace(/:/g, '');
+const stamp = (process.env.BUILD ?? 'dev') + '-' + new Date().toISOString().slice(11, 19).replace(/:/g, '');
 async function launch() { for (const o of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) { try { return await chromium.launch(o); } catch {} } throw new Error('no chromium'); }
 async function run(browser, name, opts) {
   const ctx = await browser.newContext({ ...opts, recordVideo: { dir: OUT, size: opts.viewport } });
