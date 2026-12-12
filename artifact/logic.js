@@ -75,5 +75,43 @@
 
   function chainCounts(places) { const m = new Map(); for (const p of places) { const k = norm(p.name); m.set(k, (m.get(k) ?? 0) + 1); } return m; }
 
-  root.VG = { W, GROUPS, groupOf, assoc, assocGroups, significance, topSignificant, rankRelated, chainCounts, km, norm, MILE };
+  // Overture category -> icon id in the Pro 6 sheet (interim rules; replaced by the sheet's own mapping when it lands).
+  const ICON_RULES = [
+    ['pizza', /pizza/], ['burger', /burger/], ['sandwich', /sandwich|deli|hot_dog/], ['sushi', /sushi|japanese/], ['seafood', /seafood|fish/],
+    ['ice-cream', /ice_cream|frozen_yogurt|dessert|gelato/], ['juice-bar', /juice|smoothie|bubble_tea/], ['bakery', /bakery|bagel|donut/],
+    ['cafe', /cafe|coffee|tea_room/], ['cocktail-bar', /cocktail|wine_bar/], ['nightclub', /night|dance_club|club$/], ['bar', /bar$|_bar|pub|lounge|brewery|beer/],
+    ['restaurant', /restaurant|food|bistro|grill|diner|steak|taco|eatery/],
+    ['art-gallery', /gallery/], ['museum', /museum/], ['cinema', /cinema|movie/], ['live-music', /music|concert|jazz/], ['theater', /theat|performing|opera|comedy/],
+    ['historic-site', /historic|monument|landmark|memorial/], ['attraction', /attraction|amusement|aquarium|zoo|tour/], ['events', /event|festival|party|wedding|banquet/], ['arts', /art/],
+    ['grocery', /grocery|supermarket|market/], ['convenience-store', /convenience|gas_and_convenience/], ['clothing', /clothing|boutique|fashion|apparel/], ['shoes', /shoe/],
+    ['jewelry', /jewel|watch/], ['furniture', /furniture|home_decor|interior/], ['electronics', /electronic|computer_store/], ['mobile-phone', /mobile_phone|cell/],
+    ['florist', /flor|flower|garden_center/], ['hardware', /hardware|building_supply/], ['liquor-store', /liquor|wine_store|tobacco|vape/], ['shopping', /store|shop|mall|retail|outlet/],
+    ['hospital', /hospital|emergency_room/], ['dentist', /dent|orthodont/], ['pharmacy', /pharmac|drugstore/], ['cardiology', /cardio/], ['mental-health', /psych|counsel|mental|neurolog/],
+    ['physical-therapy', /physical_therapy|chiropract|orthoped|rehab/], ['pediatrics', /pediatric|preschool|child_care|daycare/], ['eyecare', /eye|optom|ophthal/],
+    ['veterinarian', /veterin|animal_hospital/], ['pet-care', /pet/], ['clinic', /clinic|doctor|medical|surgery|dermat|care_facility|urgent|nursing|obstetric/], ['health', /health|therapy|spa_medical/],
+    ['legal', /law|legal|attorney|notary/], ['consulting', /consult/], ['technology', /software|information_technology|tech/], ['computer-repair', /computer_repair|it_service/],
+    ['marketing', /marketing|advertis|media/], ['printing', /print|sign/], ['property-management', /property_management/], ['real-estate', /real_estate|realtor|apartment|condo/],
+    ['architecture', /architect|design/], ['engineering', /engineer/], ['bank', /bank|credit_union/], ['atm', /atm/], ['money-transfer', /money|check_cash|currency/],
+    ['insurance', /insurance/], ['accounting', /account|tax|bookkeep/], ['mortgage', /mortgage|loan/], ['finance', /financ|invest|trust|wealth/],
+    ['hair-salon', /hair/], ['barber', /barber/], ['nail-salon', /nail/], ['spa', /spa|massage|sauna|wellness/], ['beauty', /beauty|cosmetic|skin_care|makeup|lash|brow/], ['tattoo', /tattoo|piercing/],
+    ['laundry', /laundr|dry_clean/], ['employment', /employment|staffing|recruit/], ['construction', /construct|contractor|roofing|remodel/], ['hvac', /hvac|air_condition|heating/],
+    ['locksmith', /lock/], ['home-services', /home_service|plumb|electrician|clean|pest|landscap|handyman/], ['industry', /manufactur|industrial|factory|wholesale/],
+    ['storage', /storage|warehouse/], ['freight', /freight|cargo|logistic|trucking/], ['shipping', /shipping|courier|delivery|moving/], ['post-office', /post_office|mail/],
+    ['ev-charging', /ev_charging|charging/], ['fuel', /gas_station|fuel/], ['parking', /parking/], ['tires', /tire/], ['car-rental', /car_rental|rental/], ['car-dealer', /dealer/],
+    ['auto-repair', /auto_repair|automotive_repair|body_shop|car_wash|mechanic|oil/], ['auto', /auto|car|vehicle|motorcycle/],
+    ['airport', /airport|airline/], ['ferry', /ferry|boat|cruise/], ['bus', /bus_/], ['rail', /train|rail|metro|subway/], ['bicycle', /bicycle|bike/], ['transit', /transit|station|transport|taxi/],
+    ['travel', /travel|tour_agen/], ['lodging', /hotel|motel|hostel|lodging|resort|inn|bed_and_breakfast|vacation/],
+    ['beach', /beach/], ['marina', /marina|harbor|dock|pier/], ['playground', /playground/], ['park', /park|garden|plaza/], ['outdoors', /trail|nature|outdoor|camp/],
+    ['yoga', /yoga|pilates|meditation/], ['gym', /gym|fitness|crossfit|martial|boxing/], ['sports', /sport|stadium|arena|golf|tennis|soccer|basketball|baseball|bowling|skat/],
+    ['school', /school|academy|tutor/], ['university', /college|university/], ['library', /library|book/], ['church', /church|christian|baptist|catholic|methodist|pentecost/],
+    ['synagogue', /synagogue|jewish/], ['mosque', /mosque|islam/], ['worship', /worship|religio|temple/], ['emergency', /police|fire_station|emergency/],
+    ['government', /government|city_hall|court|embassy|dmv/], ['community', /community|social|charity|non_profit|volunteer/], ['restroom', /restroom|toilet/], ['civic', /public|civic/],
+    ['office', /office|coworking|business|b2b|professional/],
+  ];
+  const iconCache = new Map();
+  const iconOf = (cat) => { cat = String(cat || ''); if (iconCache.has(cat)) return iconCache.get(cat);
+    let id = 'place'; for (const [i, re] of ICON_RULES) if (re.test(cat)) { id = i; break; }
+    iconCache.set(cat, id); return id; };
+
+  root.VG = { iconOf, ICON_RULES, W, GROUPS, groupOf, assoc, assocGroups, significance, topSignificant, rankRelated, chainCounts, km, norm, MILE };
 })(typeof window !== 'undefined' ? window : globalThis);
