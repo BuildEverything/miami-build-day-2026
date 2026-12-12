@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { km, nearby, norm, resolvePlace, type Place } from './places.ts';
+import { allPlaces, km, nearby, norm, resolvePlace, type Place } from './places.ts';
 import { tavilySearch, type SearchHit } from './tavily.ts';
 
 export type Source = { title: string; url: string };
@@ -85,18 +85,35 @@ function matchExtract(venue: Place, hits: SearchHit[]): Extracted {
   const related: Extracted['related'] = [];
   for (const p of nearby(venue, 4)) {
     const n = norm(p.name);
-    if (n.length < 7 || !n.includes(' ') || seen.has(n)) continue;
+    if (n.length < 7 || !n.includes(' ') || seen.has(n) || GENERIC.test(p.category) || chains().has(n)) continue;
     const found = docs.filter(d => d.text.includes(' ' + n + ' '));
     if (!found.length) continue;
     seen.add(n);
-    related.push({ name: p.name, relation: 'mentioned with', reason: `Named alongside ${venue.name} in ${found[0].h.title}.`,
+    related.push({ name: p.name, relation: p.category.replace(/_/g, ' ').split(' ').slice(-2).join(' '), reason: `Named alongside ${venue.name} in ${found[0].h.title}.`,
       sources: found.slice(0, 2).map(d => ({ title: d.h.title, url: d.h.url })) });
   }
+  // Sentences that name the venue, cleaned of page chrome.
+  const key = norm(venue.name);
+  const sentences = hits.flatMap(h => h.snippet.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/)
+    .filter(t => t.length > 50 && t.length < 260 && !/[#|\[\]{}@]/.test(t) && norm(t).includes(key))
+    .map(text => ({ text, url: h.url })));
+  const facts = sentences.filter((f, i) => sentences.findIndex(x => x.text === f.text) === i).slice(0, 4);
   return {
-    summary: hits[0]?.snippet.split(/(?<=\.)\s/)[0]?.slice(0, 240) ?? '',
-    facts: hits.slice(0, 3).map(h => ({ text: h.snippet.split(/(?<=\.)\s/)[0].slice(0, 200), url: h.url })),
+    summary: facts[0]?.text ?? '',
+    facts: facts.slice(1),
     related: related.slice(0, 8),
   };
+}
+
+const GENERIC = /(neighborhood|^city|region|county|historic|landmark|government|tour|travel)/;
+let chainSet: Set<string> | null = null;
+/** Names that occur 3+ times in the extract are chains (Domino's etc.), not useful suggestions. */
+function chains() {
+  if (chainSet) return chainSet;
+  const counts = new Map<string, number>();
+  for (const p of allPlaces()) { const n = norm(p.name); counts.set(n, (counts.get(n) ?? 0) + 1); }
+  chainSet = new Set([...counts].filter(([, c]) => c >= 3).map(([n]) => n));
+  return chainSet;
 }
 
 /** No Tavily key: still show the two-phase flow, using only the local Overture data. */
