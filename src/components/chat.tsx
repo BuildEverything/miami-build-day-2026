@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUp, Plus, Search, Square, Wrench } from 'lucide-react';
+import { ArrowUp, FileText, Plus, Search, Square, Wrench } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { MAX_HISTORY, MAX_MESSAGE, type Message, type ToolResult } from '../lib/contracts';
 import { readChat } from '../lib/chat-stream';
@@ -119,6 +119,15 @@ function Turn({ role, text, tools, streaming }: Message & { tools?: ToolResult[]
     {tools?.map((tool, i) => tool.name === 'word_count' ?
       <div key={i} className="tool-result"><Wrench size={15} aria-hidden="true" />
         <span>Word count <strong>{tool.result.words}</strong></span>
+      </div> : tool.name === 'web_extract' ?
+      <div key={i} className="tool-result search-result"><FileText size={15} aria-hidden="true" />
+        <details>
+          <summary>Read {tool.result.read.length} page{tool.result.read.length === 1 ? '' : 's'}
+            {tool.result.failed.length ? ` (${tool.result.failed.length} failed)` : ''}</summary>
+          <ol>{tool.result.read.map(url => <li key={url}>
+            <a href={url} target="_blank" rel="noreferrer noopener">{url}</a>
+          </li>)}</ol>
+        </details>
       </div> :
       <div key={i} className="tool-result search-result"><Search size={15} aria-hidden="true" />
         <details>

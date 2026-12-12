@@ -1,44 +1,123 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { Config } from './config.ts';
-import type { Message } from './contracts.ts';
+import type { Message, ToolResult } from './contracts.ts';
 import type { Provider } from './providers.ts';
-import { tavilySearch } from './tavily.ts';
+import { tavilyExtract, tavilySearch, type SearchOptions } from './tavily.ts';
 
 type AnthropicConfig = Extract<Config, { provider: 'anthropic' }>;
 
-const MAX_TOOL_ROUNDS = 5;
+const MAX_TOOL_ROUNDS = 6;
 
-// Edit this to fit the challenge. Kept stable so it caches.
-export const SYSTEM_PROMPT = [
-  'You are a helpful, concise assistant.',
-  'When a question depends on current or factual information from the web, call the web_search tool',
-  'and cite the sources you used as markdown links. Do not invent URLs.',
-].join(' ');
+// Official local sources worth preferring. Hints only: the model chooses when to pass them.
+export const LOCAL_DOMAINS = [
+  'miamidade.gov', 'miami.gov', 'miamibeachfl.gov', 'floridadisaster.org', 'weather.gov', 'nhc.noaa.gov',
+  'fl511.com', 'fdot.gov', 'fpl.com', 'floridahealth.gov', 'myflorida.com', 'sunbiz.org', 'floridarevenue.com',
+];
 
-const webSearchTool: Anthropic.Beta.BetaTool = {
+// Edit the TASK line for the chosen track; the rest is track-agnostic. Kept stable so it caches.
+export function systemPrompt(locale: string) {
+  return [
+    `You are a local guide for ${locale}. Help residents and small businesses act on real, current local information.`,
+    'TASK: answer the user\'s local question with specific, actionable steps (who, where, when, how to contact).',
+    'Use web_search for anything factual, local, or time-sensitive. Put the place in the query (city, county,',
+    'neighborhood or ZIP). Set time_range to "day" or "week" for live conditions (outages, closures, weather,',
+    'meetings) and topic "news" for breaking events. Prefer official sources; pass include_domains such as',
+    `${LOCAL_DOMAINS.slice(0, 8).join(', ')} when an official answer is likely there.`,
+    'Use web_extract to read a specific page (a permit checklist, agenda, shelter list) before quoting details from it.',
+    'Cite every fact with a markdown link to its source. Never invent URLs, phone numbers, addresses or dates.',
+    'Say when information may be stale and what to check. Keep answers short and skimmable.',
+  ].join(' ');
+}
+
+const tools: Anthropic.Beta.BetaTool[] = [{
   name: 'web_search',
-  description: 'Search the live web with Tavily. Returns a short answer plus ranked results ' +
-    '(title, url, snippet). Use for anything recent, factual, or that needs a source.',
+  description: 'Search the live web (Tavily), biased to the US. Returns ranked results with relevant snippets. ' +
+    'Include the location in the query. Use time_range for recent/live info and include_domains for official sources.',
   input_schema: {
     type: 'object',
-    properties: { query: { type: 'string', description: 'A focused search query.' } },
+    properties: {
+      query: { type: 'string', description: 'Focused search-engine query under 400 characters, including the place.' },
+      time_range: { type: 'string', enum: ['day', 'week', 'month', 'year'], description: 'Optional recency filter.' },
+      topic: { type: 'string', enum: ['general', 'news'], description: 'Use "news" for breaking events.' },
+      include_domains: { type: 'array', items: { type: 'string' }, description: 'Optional domains to restrict to.' },
+      exclude_domains: { type: 'array', items: { type: 'string' }, description: 'Optional domains to skip.' },
+    },
     required: ['query'],
     additionalProperties: false,
   },
   eager_input_streaming: true,
-};
+}, {
+  name: 'web_extract',
+  description: 'Read the content of up to 5 specific URLs (Tavily extract), as markdown. Pass query to get only ' +
+    'the most relevant passages of long pages.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      urls: { type: 'array', items: { type: 'string' }, description: 'http(s) URLs to read, max 5.' },
+      query: { type: 'string', description: 'Optional: what to look for on the pages.' },
+    },
+    required: ['urls'],
+    additionalProperties: false,
+  },
+  eager_input_streaming: true,
+}];
 
-function readQuery(input: unknown): string | null {
-  const query = (input as { query?: unknown } | null)?.query;
-  return typeof query === 'string' && query.trim() && query.length <= 400 ? query.trim() : null;
+const str = (v: unknown, max: number) => typeof v === 'string' && v.trim() && v.length <= max ? v.trim() : undefined;
+const domains = (v: unknown) => Array.isArray(v) && v.every(d => typeof d === 'string' && /^[\w.*/-]{1,100}$/.test(d))
+  ? (v as string[]).slice(0, 20) : undefined;
+
+/** Validate tool input (eager streaming means the server does not). Returns null when invalid. */
+function readSearch(input: unknown): { query: string; options: SearchOptions } | null {
+  const i = input as Record<string, unknown> | null;
+  const query = str(i?.query, 400);
+  if (!query) return null;
+  const timeRange = ['day', 'week', 'month', 'year'].includes(i?.time_range as string)
+    ? i!.time_range as SearchOptions['timeRange'] : undefined;
+  const topic = i?.topic === 'news' ? 'news' as const : undefined;
+  return { query, options: { timeRange, topic, includeDomains: domains(i?.include_domains), excludeDomains: domains(i?.exclude_domains) } };
+}
+
+function readExtract(input: unknown): { urls: string[]; query?: string } | null {
+  const i = input as Record<string, unknown> | null;
+  const urls = i?.urls;
+  if (!Array.isArray(urls) || !urls.length || urls.length > 5 ||
+      !urls.every(u => typeof u === 'string' && /^https?:\/\/\S+$/.test(u))) return null;
+  return { urls: urls as string[], query: str(i?.query, 400) };
+}
+
+async function runTool(block: Anthropic.Beta.BetaToolUseBlock, signal: AbortSignal):
+  Promise<{ content: string; tool?: ToolResult; error?: boolean }> {
+  try {
+    if (block.name === 'web_search') {
+      const input = readSearch(block.input);
+      if (!input) return { error: true, content: 'Invalid input: expected {"query": string, ...}.' };
+      const tool = await tavilySearch(input.query, input.options, { signal });
+      return { tool, content: JSON.stringify(tool.result.results) };
+    }
+    if (block.name === 'web_extract') {
+      const input = readExtract(block.input);
+      if (!input) return { error: true, content: 'Invalid input: expected {"urls": [1-5 http(s) URLs]}.' };
+      const { tool, pages } = await tavilyExtract(input.urls, input.query, { signal });
+      return { tool, content: JSON.stringify({ pages, failed: tool.result.failed }) };
+    }
+    return { error: true, content: `Unknown tool: ${block.name}` };
+  } catch (error) {
+    return { error: true, content: 'Tool failed: ' + (error instanceof Error ? error.message : 'unknown error') };
+  }
 }
 
 export function anthropicProvider(config: AnthropicConfig, client = new Anthropic()): Provider {
+  const system = systemPrompt(config.locale);
   return {
     async *stream(history: readonly Message[], signal: AbortSignal) {
-      const messages: Anthropic.Beta.BetaMessageParam[] =
-        history.map(({ role, text }) => ({ role, content: text }));
-      const tools = config.webSearch ? [webSearchTool] : [];
+      const today = new Date().toLocaleDateString('en-US', {
+        timeZone: 'America/New_York', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+      });
+      const messages: Anthropic.Beta.BetaMessageParam[] = history.map(({ role, text }, index) => ({
+        role,
+        // Date goes on the latest user turn, not the system prompt, so the system prompt stays cached.
+        content: index === history.length - 1 ? `(Today is ${today}.)\n\n${text}` : text,
+      }));
 
       for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
         const stream = client.beta.messages.stream({
@@ -47,8 +126,8 @@ export function anthropicProvider(config: AnthropicConfig, client = new Anthropi
           betas: ['server-side-fallback-2026-07-01'],
           fallbacks: 'default',
           output_config: { effort: config.effort },
-          system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
-          ...(tools.length && round < MAX_TOOL_ROUNDS ? { tools } : {}),
+          system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
+          ...(config.webSearch && round < MAX_TOOL_ROUNDS ? { tools } : {}),
           messages,
         }, { signal });
 
@@ -66,27 +145,13 @@ export function anthropicProvider(config: AnthropicConfig, client = new Anthropi
 
         // Keep the full assistant content (thinking blocks included) in history.
         messages.push({ role: 'assistant', content: message.content });
-        const results: Anthropic.Beta.BetaToolResultBlockParam[] = [];
-        const pending: Awaited<ReturnType<typeof tavilySearch>>[] = [];
-        await Promise.all(message.content.map(async block => {
-          if (block.type !== 'tool_use') return;
-          const query = block.name === 'web_search' ? readQuery(block.input) : null;
-          if (!query) {
-            results.push({ type: 'tool_result', tool_use_id: block.id, is_error: true,
-              content: 'Invalid input: expected {"query": string}.' });
-            return;
-          }
-          try {
-            const tool = await tavilySearch(query, { signal });
-            results.push({ type: 'tool_result', tool_use_id: block.id, content: JSON.stringify(tool.result) });
-            pending.push(tool);
-          } catch (error) {
-            results.push({ type: 'tool_result', tool_use_id: block.id, is_error: true,
-              content: 'Search failed: ' + (error instanceof Error ? error.message : 'unknown error') });
-          }
-        }));
-        for (const tool of pending) yield { type: 'tool', tool };
-        messages.push({ role: 'user', content: results });
+        const calls = message.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === 'tool_use');
+        const outcomes = await Promise.all(calls.map(block => runTool(block, signal)));
+        for (const outcome of outcomes) if (outcome.tool) yield { type: 'tool', tool: outcome.tool };
+        messages.push({ role: 'user', content: calls.map((block, i) => ({
+          type: 'tool_result' as const, tool_use_id: block.id, content: outcomes[i].content,
+          ...(outcomes[i].error ? { is_error: true } : {}),
+        })) });
       }
     },
   };

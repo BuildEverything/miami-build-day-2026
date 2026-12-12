@@ -3,7 +3,8 @@ export type ToolResult =
   | Readonly<{ name: 'word_count'; result: { words: number } }>
   | Readonly<{ name: 'web_search'; result: {
       query: string; answer: string; results: { title: string; url: string; snippet: string }[];
-    } }>;
+    } }>
+  | Readonly<{ name: 'web_extract'; result: { read: string[]; failed: string[] } }>;
 export type ChatEvent =
   | { type: 'delta'; text: string }
   | { type: 'tool'; tool: ToolResult }
@@ -42,6 +43,11 @@ export function readEvent(value: unknown): ChatEvent {
           /^https?:\/\//.test(h.url) && typeof h.snippet === 'string')) {
       return { type: 'tool', tool: event.tool };
     }
+  }
+  if (event?.type === 'tool' && event.tool?.name === 'web_extract') {
+    const r = event.tool.result;
+    const urls = (list: unknown) => Array.isArray(list) && list.every(u => typeof u === 'string' && /^https?:\/\//.test(u));
+    if (r && urls(r.read) && urls(r.failed)) return { type: 'tool', tool: event.tool };
   }
   if ((value as ChatEvent | null)?.type === 'done') return { type: 'done' };
   if ((value as ChatEvent | null)?.type === 'error') return { type: 'error' };

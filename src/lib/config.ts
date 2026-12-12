@@ -1,6 +1,6 @@
 export type Effort = 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 export type Config = { provider: 'mock' } |
-  { provider: 'anthropic'; model: string; effort: Effort; webSearch: boolean } |
+  { provider: 'anthropic'; model: string; effort: Effort; webSearch: boolean; locale: string } |
   { provider: 'openai-compatible'; url: string; model: string; key?: string };
 
 const EFFORTS: readonly Effort[] = ['low', 'medium', 'high', 'xhigh', 'max'];
@@ -18,6 +18,7 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): Config {
       model: env.ANTHROPIC_MODEL?.trim() || 'claude-opus-5-5',
       effort,
       webSearch: Boolean(env.TAVILY_API_KEY?.trim()),
+      locale: env.APP_LOCALE?.trim() || 'Miami-Dade County, Florida (Miami, Miami Beach, Hialeah and nearby)',
     };
   }
   if (provider !== 'openai-compatible' || env.ASSISTANT_ALLOW_NETWORK !== '1') {
