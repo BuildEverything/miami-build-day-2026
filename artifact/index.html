@@ -6,7 +6,7 @@
 <title>Miami venue graph</title>
 <meta name="claude:search" content="An interactive Miami map drawn from Overture Maps place data, with a glowing dot grid that fills by how related each block's businesses are. A location pin shows the ten most significant places within a mile; tapping one builds a knowledge graph from Tavily web results and pins the places most likely to interest you next, with association scores and sources. Like a city explorer or venue discovery map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e1116;--panel:#151a22;--line:#2a313d;--ink:#eef2f6;--mut:#9aa6b4;--a:#00c2a8;--b:#ffb400}
 *{box-sizing:border-box;min-width:0}
@@ -52,7 +52,43 @@ details{margin-top:14px;font-size:14px;color:var(--mut)}
 #tip{position:absolute;pointer-events:none;background:#0e1116f0;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;max-width:260px}#tip small{display:block;color:var(--mut)}
 #legend{position:absolute;left:12px;bottom:12px;right:70px;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);background:#0e1116d9;padding:6px 10px;border-radius:8px;width:fit-content}
 #legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}
-@media(prefers-reduced-motion:reduce){.step b{animation:none}}
+.tv{--t:#4f8cff;border:1px solid #4f8cff66;border-radius:14px;margin-top:14px;background:linear-gradient(180deg,#4f8cff14,transparent 120px);padding:12px 14px;font-size:14px}
+.tv header{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.01em}.tv header b{color:var(--t)}.tv header small{margin-left:auto;color:var(--mut);font-weight:600;font-size:12px}
+.tv .lg{width:22px;height:22px;border-radius:6px;background:var(--t);color:#0e1116;display:grid;place-items:center;font:800 13px Figtree,sans-serif}
+.tq{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:8px 10px;border-radius:10px;background:#0e1116;border:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.tq i{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none;border:2px solid var(--t)}.tq[data-s=busy] i{animation:p .6s infinite alternate}.tq[data-s=done] i{background:var(--t)}
+.tq small{display:block;color:var(--mut);font-family:Figtree,sans-serif}
+.tsrc{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}.tsrc li{display:flex;gap:8px;align-items:baseline;animation:in .3s both}.tsrc a{color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tsrc a:hover{color:var(--t)}
+.tsrc em{font-style:normal;font-size:11px;color:var(--t);border:1px solid #4f8cff55;border-radius:6px;padding:0 5px;flex:none;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tflow{display:grid;gap:6px;margin-top:8px}.tflow div{animation:in .35s both;padding:6px 8px;border-left:3px solid var(--t);background:#4f8cff0d;border-radius:0 8px 8px 0}.tflow small{display:block;color:var(--mut)}
+.tflow b{color:var(--b)}
+.tk{display:inline-block;font:800 10px/16px Figtree,sans-serif;color:#0e1116;background:#4f8cff;border-radius:5px;padding:0 5px;margin-left:6px;vertical-align:2px}
+#trace{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--mut);display:grid;gap:3px;max-height:160px;overflow:auto}
+.try{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.try button{font:600 13px Figtree,sans-serif;color:var(--ink);background:#0e1116;border:1px solid #4f8cff66;border-radius:999px;padding:6px 10px;cursor:pointer}
+#modes button{font:600 12px Figtree,sans-serif;color:var(--ink);background:#0e1116;border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-left:3px;cursor:pointer}#modes button[aria-pressed=true]{background:var(--b);color:#0e1116;border-color:var(--b)}#modes button:disabled{opacity:.45;cursor:not-allowed}
+.tvi{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;background:#4f8cff;color:#0e1116;font:800 10px Figtree,sans-serif;margin-right:6px;flex:none;vertical-align:1px}
+.top3{margin-top:10px;display:grid;gap:6px;font-size:14px}.top3 p{display:flex;margin:0}.top3 em{font-style:normal;font-weight:800;color:#4f8cff;margin-right:4px}.top3 a{color:var(--mut)}
+.row small.why{color:#b9cdfa;display:flex;align-items:flex-start}
+#pop{--k-s1:#1a1f24;--k-s2:#20262c;--k-line:rgb(255 255 255 / .07);--k-fg:#eef2f5;--k-mut:#a4aeb9;--k-sub:#7c8793;--k-acc:#5cd3e6;
+  position:absolute;z-index:4;right:68px;top:12px;width:340px;max-height:calc(100% - 24px);overflow:auto;font:14px/1.45 Inter,'Segoe UI Variable',system-ui,sans-serif;color:var(--k-fg);background:color-mix(in srgb,var(--k-s1) 94%,transparent);backdrop-filter:blur(10px);
+  border:1px solid var(--k-line);border-radius:16px;padding:14px 16px 12px;box-shadow:0 18px 48px #0009;animation:in .25s both}
+#pop[hidden]{display:none}
+#pop .x{position:absolute;right:8px;top:8px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--k-mut);font-size:18px;cursor:pointer}#pop .x:hover{background:var(--k-s2)}
+#pop .meta{color:var(--k-mut);font-size:12.5px;padding-right:30px}#pop h2{font:600 19px/1.25 Inter,system-ui,sans-serif;margin:2px 0 10px;padding-right:24px;letter-spacing:-.01em}
+#pop .sec{border-top:1px solid var(--k-line);padding-top:10px;margin-top:10px}
+.tvb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;background:var(--k-s2);cursor:pointer;font-weight:500}
+.tvb:hover,.tvb:focus-visible{outline:1px solid #4f8cff88}.tvb small{margin-left:auto;color:var(--k-sub);font-size:12px}.tvb[data-busy] .tvi{animation:p .6s infinite alternate}
+.t3{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.t3 li{display:flex;gap:2px;animation:in .3s both}.t3 em{font-style:normal;font-weight:600;color:#8fb3ff;margin-right:4px}.t3 a,.pk a{color:var(--k-sub);font-size:12px}
+#pop details{margin-top:8px;font-size:12px;color:var(--k-sub)}#pop details a{color:var(--k-mut)}#pop details ol{padding-left:18px;margin:6px 0}
+.pk{display:grid;gap:6px}.pk b.pi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#3a4450;color:var(--k-fg);font:700 12px Inter,sans-serif;margin-right:8px}
+.pk .row2{display:flex;align-items:center}.pk p{margin:0;display:flex;font-size:13px;color:#cfd6dd}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.acts button{font:500 12.5px Inter,sans-serif;color:var(--k-fg);background:var(--k-s2);border:1px solid var(--k-line);border-radius:999px;padding:6px 11px;cursor:pointer;min-height:32px}
+.acts button[aria-pressed=true]{background:var(--k-acc);color:#0b1215;border-color:var(--k-acc)}.acts button:disabled{opacity:.4;cursor:not-allowed}
+.tsw{display:inline-flex;align-items:center;gap:6px;font:600 12px Figtree,sans-serif;color:var(--ink);background:#0e1116;border:1px solid #4f8cff66;border-radius:999px;padding:3px 9px 3px 4px;cursor:pointer;margin-left:6px}.tsw[aria-pressed=false]{opacity:.6;border-color:var(--line)}
+.dl{font:800 11px Figtree,sans-serif;color:#7ee2a8;margin-left:6px}.dl.dn{color:#ff8a8a}
+@media(max-width:760px){#pop{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46%;padding:12px 14px 10px}}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.step b,.tq i,.tsrc li,.tflow div{animation:none}}
 @media(max-width:760px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:52dvh auto;height:auto}#wrap{order:-1;height:52dvh;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}aside{border:0}h1{font-size:26px}}
 </style>
 </head>
@@ -66,9 +102,10 @@ details{margin-top:14px;font-size:14px;color:var(--mut)}
   <div id="out"></div>
   <h3 id="toph">Top 10 within 1 mile</h3>
   <div id="top"></div>
+  <details id="tracebox"><summary>Tavily call trace</summary><div id="trace"></div></details>
   <p class="note" id="foot">Places © Overture Maps Foundation (CDLA-Permissive-2.0), release 2026-11-18.0.</p>
 </aside>
-<div id="wrap"><canvas id="c" aria-label="Map of Miami drawn from Overture places"></canvas><div id="zoom"><button data-zoom="2" aria-label="Zoom in">+</button><button data-zoom="0.5" aria-label="Zoom out">−</button></div><div id="legend"></div></div>
+<div id="wrap"><canvas id="c" aria-label="Map of Miami drawn from Overture places"></canvas><div id="zoom"><button data-zoom="2" aria-label="Zoom in">+</button><button data-zoom="0.5" aria-label="Zoom out">−</button></div><div id="legend"></div><div id="pop" hidden role="dialog" aria-label="Place details"></div></div>
 </main>
 <script src="logic.js"></script>
 <script>
@@ -141,12 +178,24 @@ function draw() {
   const [mx, my] = xy(me.lon, me.lat);
   cx.strokeStyle = '#ffffff40'; cx.setLineDash([5*d, 6*d]); cx.lineWidth = 1.5*d; cx.beginPath(); cx.arc(mx, my, VG.MILE/(111.32*K)*view.z*d, 0, 7); cx.stroke(); cx.setLineDash([]);
   cx.font = `600 ${12.5*d}px Figtree, sans-serif`;
-  if (venue) for (const r of related) { const [a, b] = xy(venue.lon, venue.lat), [c, e] = xy(r.lon, r.lat); cx.strokeStyle = `rgba(255,180,0,${.25 + .6*r.prob})`; cx.lineWidth = (1 + 3*r.prob)*d; cx.beginPath(); cx.moveTo(a, b); cx.lineTo(c, e); cx.stroke(); }
+  if (venue) for (const r of [...related].reverse()) {
+    const pts = r.route ? [[venue.lon, venue.lat], ...r.route.path, [r.lon, r.lat]] : [[venue.lon, venue.lat], [r.lon, r.lat]];
+    cx.strokeStyle = r.web ? `rgba(79,140,255,${.45 + .5*r.prob})` : `rgba(255,180,0,${.3 + .6*r.prob})`; cx.lineWidth = (1.5 + 3*r.prob)*d; cx.lineJoin = 'round';
+    if (!r.route) cx.setLineDash([4*d, 5*d]);
+    const f = Math.min(1, (performance.now() - edgeT)/(r.web ? 900 : 600)), n = Math.max(2, Math.ceil(pts.length*f));
+    if (r.web) { cx.save(); cx.shadowColor = '#4f8cff'; cx.shadowBlur = 12*d; }
+    cx.beginPath(); pts.slice(0, n).forEach(([lo, la], i) => { const [x, y] = xy(lo, la); i ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.stroke(); cx.setLineDash([]);
+    if (r.web) cx.restore();
+    if (f < 1 && !edgeRaf) edgeRaf = requestAnimationFrame(() => { edgeRaf = 0; draw(); });
+  }
+  if (parkRoute) for (const [rt, col, dash] of [[parkRoute.drive, '#5cd3e6', []], [parkRoute.walk, '#eef2f5', [3*d, 4*d]]]) if (rt) {
+    cx.strokeStyle = col; cx.lineWidth = 3.5*d; cx.setLineDash(dash); cx.beginPath(); rt.path.forEach(([lo, la], i) => { const [x, y] = xy(lo, la); i ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.stroke(); cx.setLineDash([]); }
+  if (parkRoute) { const [x, y] = xy(parkRoute.lot.lon, parkRoute.lot.lat); cx.fillStyle = '#3a4450'; cx.strokeStyle = '#5cd3e6'; cx.lineWidth = 2*d; cx.beginPath(); cx.roundRect(x - 11*d, y - 11*d, 22*d, 22*d, 5*d); cx.fill(); cx.stroke(); cx.fillStyle = '#eef2f5'; cx.font = `700 ${13*d}px Inter, sans-serif`; cx.textAlign = 'center'; cx.fillText('P', x, y + 4.5*d); cx.textAlign = 'start'; cx.font = `600 ${12.5*d}px Figtree, sans-serif`; }
   // Declutter: place pins by priority; a pin too close to a placed one folds into it as "+n",
   // and a label is drawn only where it collides with no placed pin or label.
   const items = [];
   if (venue) items.push({p: venue, fill: '#00c2a8', txt: '', label: venue.name, big: true});
-  related.forEach(r => items.push({p: r, fill: '#ffb400', txt: r.prob.toFixed(2).slice(1), label: r.name}));
+  related.forEach(r => items.push({p: r, fill: r.web ? '#4f8cff' : '#ffb400', txt: r.prob.toFixed(2).slice(1), label: r.name}));
   top.forEach((p, i) => { if (!venue || norm(p.name) !== norm(venue.name)) items.push({p, fill: COL[p.g], txt: String(i + 1), label: p.name}); });
   const placed = [], boxes = [];
   for (const it of items) {
@@ -168,7 +217,7 @@ function draw() {
       const tw = cx.measureText(t).width + 8*d; cx.fillStyle = '#eef2f6'; cx.beginPath(); cx.roundRect(it.x - R*.55 - tw, it.y + R*.4, tw, 16*d, 8*d); cx.fill();
       cx.fillStyle = '#0e1116'; cx.textAlign = 'center'; cx.fillText(t, it.x - R*.55 - tw/2, it.y + R*.4 + 12*d); cx.textAlign = 'start'; }
   }
-  drawn = placed;
+  drawn = placed; placePop();
   // you
   cx.fillStyle = '#ffffff33'; cx.beginPath(); cx.arc(mx, my, 14*d, 0, 7); cx.fill();
   cx.fillStyle = '#fff'; cx.strokeStyle = '#0e1116'; cx.lineWidth = 3*d; cx.beginPath(); cx.arc(mx, my, 7*d, 0, 7); cx.fill(); cx.stroke();
@@ -196,9 +245,12 @@ function fly(to, dur = 700) {
   anim = requestAnimationFrame(step);
 }
 function frame(pts, maxZ = 60000) {
-  const lons = pts.map(p => p.lon), lats = pts.map(p => p.lat), w = cv.clientWidth, h = cv.clientHeight;
+  // Leave room for the docked pop-out card (right side on desktop, bottom sheet on phones).
+  const lons = pts.map(p => p.lon), lats = pts.map(p => p.lat), wide = innerWidth > 760, cw = wide && popOpen ? 370 : 0, ch = !wide && popOpen ? cv.clientHeight*.45 : 0;
+  const w = cv.clientWidth - cw, h = cv.clientHeight - ch;
   const dl = Math.max(.004, Math.max(...lons) - Math.min(...lons)), da = Math.max(.003, Math.max(...lats) - Math.min(...lats));
-  fly({lon: (Math.max(...lons) + Math.min(...lons))/2, lat: (Math.max(...lats) + Math.min(...lats))/2, z: Math.min(maxZ, (w - 120)/dl, (h - 100)/(da/K))}, 900);
+  const z = Math.min(maxZ, (w - 120)/dl, (h - 100)/(da/K));
+  fly({lon: (Math.max(...lons) + Math.min(...lons))/2 + cw/2/z, lat: (Math.max(...lats) + Math.min(...lats))/2 - ch/2/z*K, z}, 900);
 }
 
 // Gestures: one finger pans, two pinch-zoom about their midpoint; a quick tap selects a pin or moves you.
@@ -279,45 +331,202 @@ q.addEventListener('input', () => {
 res.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const p = found[+b.dataset.i]; setMe(p); select(p); } });
 q.addEventListener('keydown', e => { if (e.key === 'Enter' && found[0]) { setMe(found[0]); select(found[0]); } if (e.key === 'Escape') res.innerHTML = ''; });
 
+
+// Rank what Tavily found for right now: dated today/tonight/this week, opening hours, current month, events; penalize stale years.
+function nowRank(text) {
+  const t = String(text).toLowerCase(), d = new Date(), mon = d.toLocaleString('en', {month: 'long'}).toLowerCase(), y = d.getFullYear();
+  let s = 0; const why = [];
+  if (/\b(today|tonight|this (week|weekend))\b/.test(t)) { s += 3; why.push('happening now'); }
+  if (t.includes(mon) || t.includes(mon.slice(0, 3) + ' ')) { s += 2; why.push(`this ${mon[0].toUpperCase() + mon.slice(1)}`); }
+  if (/\b(open|hours|closes?|closing|until \d)/.test(t)) { s += 2; why.push('hours'); }
+  if (/\b(event|concert|show|festival|exhibit|exhibition|tickets?|art week|basel|live)\b/.test(t)) { s += 1.5; why.push('event'); }
+  if (t.includes(String(y))) s += 1; else if (/\b20(1\d|2[0-4])\b/.test(t)) s -= 2;
+  return {s: s + Math.min(1, t.length/300), why: why[0] || 'context'};
+}
+const TV = '<span class="tvi" title="From Tavily web search">T</span>';
+let run = 0;
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'web'; } };
+const hhmm = t => new Date(t).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+function trace(t) { const el = $('#trace'), d = document.createElement('div'); d.textContent = new Date().toLocaleTimeString() + '  ' + t; el.prepend(d); }
+function capFor(p) { return G.graphs.find(g => g.mode !== 'offline' && g.venue && norm(g.venue.name) === norm(p.name) && km(g.venue, p) < .3); }
 function select(p) {
-  const t0 = performance.now();
-  res.innerHTML = ''; venue = p; related = []; layerKey = ''; renderTop();
+  const t0 = performance.now(), my = ++run;
+  venue = p; related = []; layerKey = ''; popOpen = true; popT3 = true; parkRoute = null; renderTop();
   fly({lon: p.lon, lat: p.lat, z: Math.max(view.z, 26000)});      // phase 1: the pin, from local Overture data
-  render(p, null, Math.max(1, Math.round(performance.now() - t0)));
-  setTimeout(() => {                                               // phase 2: knowledge graph and ranked next stops
-    const cap = G.graphs.find(g => g.mode !== 'offline' && g.venue && norm(g.venue.name) === norm(p.name) && km(g.venue, p) < .3);
+  const pinMs = Math.max(1, Math.round(performance.now() - t0));
+  const cap = capFor(p);
+  const queries = cap?.queries ?? [`${p.name} ${p.city || 'Miami'} what's happening, events, news`, `best places near ${p.name} ${p.city || 'Miami'} before or after a visit`];
+  const S = {p, cap, queries, pinMs, stage: 0};
+  render(S);
+  queries.forEach((q, i) => trace(`tavily.search  "${q}"  ${i ? 'topic=general' : 'time_range=month'}  max_results=6`));
+  // Phase 2 replays the live Tavily run captured for this venue, stage by stage, so you can see what Tavily contributes.
+  const step = (ms, fn) => setTimeout(() => { if (my === run) { fn(); render(S); } }, ms);
+  step(900, () => { S.stage = 1; if (cap) trace(`  ← ${cap.sources.length} results in ${(cap.ms/1000).toFixed(1)} s (captured live ${hhmm(G.captured)})`); else trace('  ← no captured run for this place in the static demo'); });
+  step(1600, () => { S.stage = 2; if (cap) trace(`extract  ${cap.facts.length} facts naming the venue · ${cap.related.length} Overture places named alongside it`); });
+  step(2300, () => {
+    S.stage = 3;
     const mentioned = new Set((cap?.related ?? []).map(r => norm(r.name)));
-    const cands = P.filter(o => Math.abs(o.lat - p.lat) < .014 && Math.abs(o.lon - p.lon) < .016 && norm(o.name) !== norm(p.name) && VG.W[o.g] >= .3 && (chains.get(norm(o.name)) ?? 1) < 3);
-    const seen = new Set();
-    related = VG.rankRelated(p, cands, mentioned).filter(r => { const k = norm(r.name); if (seen.has(k) || [...seen].length >= 8) return false; seen.add(k); return true; }).slice(0, 8);
-    venue === p && render(p, cap, null, cap ? cap.ms : null);
-    frame([p, ...related]);
-  }, 600);
+    const near = P.filter(o => Math.abs(o.lat - p.lat) < .014 && Math.abs(o.lon - p.lon) < .016 && norm(o.name) !== norm(p.name) && VG.W[o.g] >= .3 && (chains.get(norm(o.name)) ?? 1) < 3);
+    const web = P.filter(o => mentioned.has(norm(o.name)) && norm(o.name) !== norm(p.name) && km(o, p) < 4 && km(o, p) > .05);
+    const seen = new Set(), base = new Map();
+    VG.rankRelated(p, near, new Set()).forEach((r, i) => { if (!base.has(norm(r.name))) base.set(norm(r.name), base.size + 1); });
+    S.mentioned = mentioned; S.web = web; S.near = near; S.base = base;
+    related = VG.rankRelated(p, webOn ? [...web, ...near] : near, webOn ? mentioned : new Set()).filter(r => { const k = norm(r.name); if (seen.has(k) || seen.size >= 8) return false; seen.add(k); return true; })
+      .map((r, i) => ({...r, web: webOn && mentioned.has(norm(r.name)), why: webOn ? cap?.related.find(x => norm(x.name) === norm(r.name)) : null, was: base.get(norm(r.name)), now: i + 1}));
+    edgeT = performance.now();
+    trace(`rank  ${related.length} next stops · ${related.filter(r => r.web).length} boosted ×1.6 by Tavily mentions`);
+    frame([p, ...related]); routeAll();
+  });
 }
 
-function render(p, g, pinMs, graphMs) {
+function render(S) {
+  const {p, cap: g, queries, pinMs, stage} = S;
   const st = (n, s, l, d) => `<div class="step" data-s="${s}"><b>${s === 'done' ? '✓' : n}</b><div><strong>${l}</strong><small>${esc(d)}</small></div></div>`;
-  const done = related.length > 0;
-  let h = `<h3>Selected</h3><div class="card"><h2>${esc(p.name)}</h2><p class="mut">${esc(nice(p.cat))}${p.addr ? ' · ' + esc(p.addr) : ''}</p>${g?.summary ? `<p>${esc(clean(g.summary))}</p>` : ''}
-    <div class="steps">${st(1, 'done', 'Pin from Overture Maps', `${pinMs ?? 1} ms · local data`)}${st(2, done ? 'done' : 'busy', 'Knowledge graph', done ? (graphMs ? `Tavily · ${g.sources.length} sources · ${(graphMs/1000).toFixed(1)} s live` : 'Overture graph · open in the local app for live Tavily') : 'building…')}</div></div>`;
-  if (g?.facts?.length) h += `<h3>What's new</h3><ul class="new">${g.facts.map(f => `<li>${esc(clean(f.text))} ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noreferrer">source</a>` : ''}</li>`).join('')}</ul>`;
-  if (done) h += `<h3>Likely next stops</h3>${related.map((r, i) => `<button class="row" data-r="${i}">${chip(r, i + 1)}<span style="flex:1"><strong>${esc(r.name)}</strong><small>${esc(nice(r.cat))} · ${(r.km/1.609).toFixed(1)} mi</small><span class="bar"><i style="width:${Math.round(r.prob*100)}%"></i></span></span><span class="pct">${r.prob.toFixed(2)}</span></button>`).join('')}
-    <p class="note">Score 0 to 1: category association × walking distance, boosted when the web mentions the place together with ${esc(p.name)}. Heuristic ranking; an LLM ranks it when a Claude key is configured.</p>`;
-  if (g?.sources?.length) h += `<details><summary>${g.sources.length} sources from Tavily</summary><ol>${g.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title)}</a></li>`).join('')}</ol></details>`;
+  const ds = k => stage > k ? 'done' : stage === k ? 'busy' : 'wait';
+  let h = `<h3>Selected</h3><div class="card"><h2>${esc(p.name)}</h2><p class="mut">${esc(nice(p.cat))}${p.addr ? ' · ' + esc(p.addr) : ''}</p>
+    <div class="steps">${st(1, 'done', 'Pin from Overture Maps', `${pinMs} ms · local data, no network`)}${st(2, ds(0), 'Tavily web search', stage ? (g ? `${g.sources.length} sources · ${(g.ms/1000).toFixed(1)} s live` : 'runs live in the local app') : 'searching the web…')}${st(3, ds(1), 'Knowledge graph', stage > 1 ? (g ? `${g.facts.length} facts · ${g.related.length} places named alongside` : 'Overture categories only') : 'waiting for sources')}${st(4, ds(2), 'Ranked next stops', stage > 2 ? `${related.length} stops · ${related.filter(r => r.web).length} boosted by the web` : 'waiting for graph')}</div></div>`;
+  // Powered by Tavily: the queries, the sources they returned, what was extracted, and where it went.
+  h += `<section class="tv" aria-label="Powered by Tavily"><header><span class="lg">T</span>Powered by <b>Tavily</b><small>${g ? `live run captured ${hhmm(G.captured)}` : 'search API'}</small></header>`;
+  h += queries.map((q, i) => `<div class="tq" data-s="${stage ? 'done' : 'busy'}"><i></i><div>${esc(q)}<small>tavily.search · ${i ? 'general' : 'past month, news and events'}${stage ? ' · ✓' : ' · running…'}</small></div></div>`).join('');
+  if (stage >= 1 && g) h += `<small class="mut">${g.sources.length} sources returned</small><ul class="tsrc">${g.sources.map((s, i) => `<li style="animation-delay:${i*45}ms"><em>${esc(host(s.url))}</em><a href="${esc(s.url)}" target="_blank" rel="noreferrer" title="${esc(s.title)}">${esc(s.title)}</a></li>`).join('')}</ul>`;
+  if (stage >= 1 && !g) h += `<p class="mut">This static demo carries live Tavily runs captured for ${G.graphs.length} venues; the local app searches every tap live. Try one:</p><div class="try">${G.graphs.slice(0, 8).map((x, i) => `<button data-try="${i}">${esc(x.venue.name)}</button>`).join('')}</div>`;
+  if (stage >= 2 && g) {
+    h += `<div class="tflow">`;
+    h += g.facts.slice(0, 4).map((f, i) => `<div style="animation-delay:${i*90}ms">${esc(clean(f.text).slice(0, 220))}<small>fact → knowledge graph · <a href="${esc(f.url)}" target="_blank" rel="noreferrer">${esc(host(f.url))}</a></small></div>`).join('');
+    h += g.related.slice(0, 6).map((r, i) => `<div style="animation-delay:${(i+4)*90}ms"><strong>${esc(r.name)}</strong> named alongside ${esc(p.name)}<small>matched to Overture ${esc(nice(r.place?.category))} · ${esc(host(r.sources?.[0]?.url))} → <b>score ×1.6</b></small></div>`).join('');
+    h += `</div>`;
+  }
+  h += `</section>`;
+  if (stage >= 3) h += `<h3>Likely next stops <button class="tsw" id="tsw" aria-pressed="${webOn}">${TV}Tavily ${webOn ? 'on' : 'off'}</button> <span class="mut">· route by</span> <span id="modes">${MODES.map(m => `<button data-mode="${m.id}" aria-pressed="${m.id === mode}" ${m.off ? 'disabled title="' + m.off + '"' : ''}>${m.label}</button>`).join('')}</span></h3>${related.map((r, i) => `<button class="row" data-r="${i}">${chip(r, i + 1)}<span style="flex:1"><strong>${esc(r.name)}</strong>${r.web ? '<span class="tk">TAVILY</span>' : ''}${webOn && g ? (r.was == null || r.was > 20 ? '<span class="dl">new</span>' : r.was > r.now ? `<span class="dl">↑${r.was - r.now}</span>` : r.was < r.now ? `<span class="dl dn">↓${r.now - r.was}</span>` : '') : ''}${r.why ? `<small class="why">${TV}${esc(r.why.reason.replace(/^Named alongside .*? in /, 'Named with it in '))}</small>` : ''}<small>${esc(nice(r.cat))} · ${r.route ? `${(r.route.km/1.609).toFixed(1)} mi by ${MODES.find(m => m.id === mode).label.toLowerCase()} · ${Math.max(1, Math.round(r.route.min))} min` : `${(r.km/1.609).toFixed(1)} mi`}</small><span class="bar"><i style="width:${Math.round(r.prob*100)}%"></i></span></span><span class="pct">${r.prob.toFixed(2)}</span></button>`).join('')}
+    <p class="note">Score 0 to 1: category association × distance, ×1.6 when Tavily finds the place named with ${esc(p.name)} on the web. Routes follow Overture Maps road segments. Heuristic ranking; an LLM ranks it when a Claude key is configured.</p>`;
   $('#out').innerHTML = h;
   $('#out').querySelectorAll('[data-r]').forEach(b => b.onclick = () => select(related[+b.dataset.r]));
+  $('#out').querySelectorAll('[data-try]').forEach(b => b.onclick = () => { const v = G.graphs[+b.dataset.try].venue; select(P.find(o => norm(o.name) === norm(v.name) && km(o, v) < .3) ?? {name: v.name, cat: v.category, lon: v.lon, lat: v.lat, addr: v.address, g: VG.groupOf(v.category)}); });
+  $('#out').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; routeAll(); });
+  $('#tsw')?.addEventListener('click', () => { webOn = !webOn; trace(`toggle  Tavily ${webOn ? 'on' : 'off'}: re-rank without web evidence`); restage(S); });
+  curS = S; pop(S);
+}
+function restage(S) {
+  const p = S.p, cap = S.cap, mentioned = S.mentioned, seen = new Set();
+  related = VG.rankRelated(p, webOn ? [...S.web, ...S.near] : S.near, webOn ? mentioned : new Set()).filter(r => { const k = norm(r.name); if (seen.has(k) || seen.size >= 8) return false; seen.add(k); return true; })
+    .map((r, i) => ({...r, web: webOn && mentioned.has(norm(r.name)), why: webOn ? cap?.related.find(x => norm(x.name) === norm(r.name)) : null, was: S.base.get(norm(r.name)), now: i + 1}));
+  edgeT = performance.now(); routeAll();
+}
+let edgeRaf = 0, curS = null, PK = {venues: {}}, webOn = true, edgeT = 0, popOpen = true, popT3 = true, parkRoute = null;
+
+// Parking: nearest Overture parking (captured with a live Tavily search on that exact spot).
+function parkingFor(p) {
+  const c = PK.venues?.[capFor(p)?.venue.name];
+  if (c) return c;
+  const lot = P.filter(o => /^parking/.test(o.cat)).map(o => ({...o, km: km(o, p)})).filter(o => o.km < 1.2).sort((a, b) => a.km - b.km)[0];
+  return lot ? {lot, results: [], answer: ''} : null;
+}
+// A cost is shown only when a Tavily source states a $ rate and carries a recent date; otherwise nothing.
+function parkingCost(pk) {
+  for (const r of pk?.results ?? []) {
+    const t = r.content + ' ' + r.url, m = t.match(/\$\s?\d{1,3}(\.\d\d)?(\s?(\/|per)\s?(hr|hour|day|night|event))?/i);
+    const dt = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2},\s+)?(2025|2026)\b/i) || t.match(/\b(2026)[-/](\d\d)\b/);
+    if (m && dt) return {cost: m[0].replace(/\s+/g, ' '), date: dt[0], url: r.url};
+  }
+  return null;
+}
+function pop(S) {
+  const el = $('#pop'); if (!S || !popOpen) { el.hidden = true; return; }
+  const {p, cap: g, stage} = S, pk = parkingFor(p), cost = parkingCost(pk);
+  const t3 = g && stage >= 2 ? [...(g.summary ? [{text: g.summary, url: g.sources[0]?.url}] : []), ...g.facts].map(f => ({...f, r: nowRank(f.text)})).sort((a, b) => b.r.s - a.r.s).slice(0, 3) : [];
+  const dist = km(me, p)/1.609;
+  let h = `<button class="x" aria-label="Close">×</button><div class="meta">${esc(nice(p.cat))}${p.addr ? ' · ' + esc(p.addr) : ''} · ${dist < .1 ? 'here' : dist.toFixed(1) + ' mi from you'}</div><h2>${esc(p.name)}</h2>`;
+  h += `<button class="tvb" ${stage < 2 ? 'data-busy' : ''} aria-expanded="${popT3}">${TV}<span>${stage < 2 ? 'Tavily is searching the web…' : g ? 'Now, from Tavily' : 'No live run captured here'}</span><small>${stage < 2 ? '' : g ? t3.length + ' current details' : 'local app runs it live'}</small></button>`;
+  if (popT3 && t3.length) h += `<ol class="t3">${t3.map((f, i) => `<li style="animation-delay:${i*80}ms">${TV}<span><em>${esc(f.r.why)}</em>${esc(clean(f.text).slice(0, 170))} <a href="${esc(f.url)}" target="_blank" rel="noreferrer">${esc(host(f.url))}</a></span></li>`).join('')}</ol>
+    <details><summary>Source trace · ${g.sources.length} sources from ${g.queries.length} searches</summary><ol>${g.sources.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title)}</a></li>`).join('')}</ol></details>`;
+  if (pk) {
+    const walk = Math.max(1, Math.round(pk.lot.km/4.8*60));
+    h += `<div class="sec pk"><div class="row2"><b class="pi">P</b><span><strong>${esc(pk.lot.name)}</strong><br><small class="meta">Overture · ${Math.round(pk.lot.km*1000)} m away · ${walk} min walk</small></span></div>`;
+    if (pk.answer && stage >= 2) h += `<p>${TV}<span>${esc(pk.answer.replace(/\$\s?\d[\d.,]*\S*/g, '').replace(/\s+/g, ' ').slice(0, 170))}</span></p>`;
+    if (cost && stage >= 2) h += `<p>${TV}<span><strong>${esc(cost.cost)}</strong>&nbsp;· as of ${esc(cost.date)} · <a href="${esc(cost.url)}" target="_blank" rel="noreferrer">${esc(host(cost.url))}</a></span></p>`;
+    h += `</div>`;
+  } else h += `<div class="sec pk"><p class="meta">No parking in Overture within ¾ mile of here.</p></div>`;
+  h += `<div class="acts">${MODES.map(m => `<button data-mode="${m.id}" aria-pressed="${m.id === mode && !parkRoute}" ${m.off ? 'disabled title="' + m.off + '"' : ''}>${m.label}</button>`).join('')}${pk ? `<button data-park aria-pressed="${!!parkRoute}">Route to parking</button>` : ''}</div>`;
+  el.innerHTML = h; el.hidden = false;
+  el.querySelector('.x').onclick = () => { popOpen = false; el.hidden = true; };
+  el.querySelector('.tvb').onclick = () => { popT3 = !popT3; pop(S); };
+  el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; parkRoute = null; routeAll(); });
+  el.querySelector('[data-park]')?.addEventListener('click', () => {
+    if (parkRoute) { parkRoute = null; } else if (R) { const d1 = route(me, pk.lot, MODES[2]), w = route(pk.lot, p, MODES[0]); parkRoute = {drive: d1, walk: w, lot: pk.lot};
+      trace(`route  drive you → ${pk.lot.name} ${d1 ? (d1.km/1.609).toFixed(1) + ' mi' : 'n/a'} + walk to ${p.name} ${w ? Math.round(w.min) + ' min' : 'n/a'}`); frame([me, pk.lot, p]); }
+    pop(S); draw(); });
+  placePop();
+}
+function placePop() {}
+
+// Mode-aware routing on Overture Maps transportation segments (roads, sidewalks, crosswalks, cycleways).
+const MODES = [
+  {id: 'walk', label: 'Walk', kmh: 4.8, ok: c => !/^(motorway|trunk\/link|motorway\/link)/.test(c), f: c => /footway|pedestrian|living|path/.test(c) ? .9 : /^(trunk|primary)/.test(c) ? 1.25 : 1},
+  {id: 'bike', label: 'Bike', kmh: 15, ok: c => !/^(motorway|trunk\/link)|steps/.test(c), f: c => /cycleway/.test(c) ? .65 : /footway|pedestrian/.test(c) ? 1.6 : /^(trunk|primary)/.test(c) ? 1.3 : 1},
+  {id: 'drive', label: 'Drive', kmh: 0, ok: c => !/footway|steps|cycleway|path|pedestrian|track/.test(c), f: () => 1,
+    speed: c => ({motorway: 90, trunk: 60, primary: 50, secondary: 45, tertiary: 40, residential: 28, unclassified: 32, living_street: 12, service: 15, unknown: 25})[c.split('/')[0]] ?? 25},
+  {id: 'transit', label: 'Transit', off: 'Transit-ready: routing plugs in a GTFS feed; Overture has rail and bus-stop data but no schedules yet'},
+];
+let mode = 'walk', R = null;
+async function loadRoads() {
+  const r = await (await fetch('roads.json')).json(), n = r.nodes.length/2;
+  const lon = new Float64Array(n), lat = new Float64Array(n);
+  for (let i = 0; i < n; i++) { lon[i] = r.origin[0] + r.nodes[2*i]/r.q; lat[i] = r.origin[1] + r.nodes[2*i + 1]/r.q; }
+  const deg = new Uint32Array(n + 1), E = r.edges;
+  for (let i = 0; i < E.length; i += 3) { deg[E[i] + 1]++; deg[E[i + 1] + 1]++; }
+  for (let i = 0; i < n; i++) deg[i + 1] += deg[i];
+  const to = new Uint32Array(deg[n]), cl = new Uint8Array(deg[n]), len = new Float32Array(deg[n]), fill = deg.slice(0, n);
+  for (let i = 0; i < E.length; i += 3) { const a = E[i], b = E[i + 1], c = E[i + 2], d = km({lon: lon[a], lat: lat[a]}, {lon: lon[b], lat: lat[b]});
+    to[fill[a]] = b; cl[fill[a]] = c; len[fill[a]++] = d; to[fill[b]] = a; cl[fill[b]] = c; len[fill[b]++] = d; }
+  const cells = new Map(), CS = .002;
+  for (let i = 0; i < n; i++) { const k = Math.floor(lon[i]/CS) + ':' + Math.floor(lat[i]/CS); (cells.get(k) ?? cells.set(k, []).get(k)).push(i); }
+  R = {n, lon, lat, off: deg, to, cl, len, classes: r.classes, cells, CS, source: r.source};
+  trace(`roads  ${n.toLocaleString()} nodes from Overture transportation segments`);
+  if (venue && related.length) routeAll();
+}
+function snap(p, ok) {
+  let best = -1, bd = Infinity; const cx0 = Math.floor(p.lon/R.CS), cy0 = Math.floor(p.lat/R.CS);
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const i of R.cells.get((cx0 + dx) + ':' + (cy0 + dy)) ?? []) {
+    let usable = false; for (let e = R.off[i]; e < R.off[i + 1]; e++) if (ok[R.cl[e]]) { usable = true; break; }
+    if (!usable) continue; const d = (R.lon[i] - p.lon)**2 + ((R.lat[i] - p.lat)*1.1)**2; if (d < bd) { bd = d; best = i; } }
+  return best;
+}
+function route(a, b, m) {
+  const ok = R.classes.map(m.ok), cost = R.classes.map(c => m.speed ? 60/m.speed(c) : 60/m.kmh*m.f(c));   // minutes per km
+  const s = snap(a, ok), t = snap(b, ok); if (s < 0 || t < 0) return null;
+  const vmax = m.speed ? 90 : m.kmh/.65, g = new Float32Array(R.n).fill(Infinity), prev = new Int32Array(R.n).fill(-1), pk = new Float32Array(R.n);
+  const H = i => km({lon: R.lon[i], lat: R.lat[i]}, {lon: R.lon[t], lat: R.lat[t]})*60/vmax;
+  const heap = [s]; g[s] = 0; pk[s] = H(s);
+  const push = i => { heap.push(i); let k = heap.length - 1; while (k) { const q = (k - 1) >> 1; if (pk[heap[q]] <= pk[i]) break; heap[k] = heap[q]; k = q; } heap[k] = i; };
+  const pop = () => { const top = heap[0], x = heap.pop(); if (heap.length) { let k = 0; for (;;) { let c = 2*k + 1; if (c >= heap.length) break; if (c + 1 < heap.length && pk[heap[c + 1]] < pk[heap[c]]) c++; if (pk[heap[c]] >= pk[x]) break; heap[k] = heap[c]; k = c; } heap[k] = x; } return top; };
+  let seen = 0;
+  while (heap.length && seen < 400000) { const u = pop(); seen++; if (u === t) break; if (pk[u] > g[u] + H(u) + 1e-6) continue;
+    for (let e = R.off[u]; e < R.off[u + 1]; e++) { if (!ok[R.cl[e]]) continue; const v = R.to[e], nd = g[u] + R.len[e]*cost[R.cl[e]];
+      if (nd < g[v]) { g[v] = nd; prev[v] = u; pk[v] = nd + H(v); push(v); } } }
+  if (g[t] === Infinity) return null;
+  const path = []; let dist = 0; for (let v = t; v !== -1; v = prev[v]) { path.push([R.lon[v], R.lat[v]]); if (prev[v] !== -1) dist += km({lon: R.lon[v], lat: R.lat[v]}, {lon: R.lon[prev[v]], lat: R.lat[prev[v]]}); }
+  return {path: path.reverse(), km: dist, min: g[t]};
+}
+function routeAll() {
+  if (!R || !venue) { if (curS) render(curS); draw(); return; }
+  const m = MODES.find(x => x.id === mode), t0 = performance.now();
+  for (const r of related) r.route = route(venue, r, m);
+  trace(`route  ${mode}  ${related.filter(r => r.route).length}/${related.length} next stops on Overture roads in ${Math.round(performance.now() - t0)} ms`);
+  if (curS) render(curS); draw();
 }
 
 (async () => {
   const [pr, gr, ir] = await Promise.all([fetch('places.json'), fetch('graphs.json'), fetch('icons.json')]);
+  fetch('parking.json').then(r => r.json()).then(j => { PK = j; if (curS) pop(curS); }).catch(() => {});
   ICONS = await ir.json();
-  const d = await pr.json(); G = await gr.json();
+  const d = await pr.json(); G = window.__G = await gr.json();
   const [ox, oy] = d.origin;
   P = d.rows.map(([name, c, x, y, addr]) => { const cat = d.cats[c]; return {name, cat, addr, lon: ox + x/1e5, lat: oy + y/1e5, g: VG.groupOf(cat)}; });
   words = P.map(p => norm(p.name).split(' ')); chains = VG.chainCounts(P);
   q.placeholder = `Search ${P.length.toLocaleString()} Miami places…`;
   if (G.graphs.some(g => g.mode !== 'offline')) $('#foot').textContent += ` Web results captured from Tavily on ${new Date(G.captured).toLocaleDateString()}.`;
   setMe(me, true);
+  loadRoads();
 })();
 }
 </script>

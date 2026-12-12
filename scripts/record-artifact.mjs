@@ -11,12 +11,25 @@ async function run(browser, name, opts) {
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto(URL, { waitUntil: 'networkidle' }); await t(2500);
   await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-1-top10.png` });
-  await page.locator('#top .row').nth(3).click(); await t(2600);           // a top-10 pin -> graph + ranked stops
-  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-2-graph.png` });
-  await page.locator('#out [data-r]').first().click().catch(() => {}); await t(2400);   // follow a suggestion
+  const names = await page.evaluate(() => window.__G.graphs.map(g => g.venue.name));
+  const rows = page.locator('#top .row'); let pick = rows.nth(3);
+  for (let i = 0; i < await rows.count(); i++) { const tx = await rows.nth(i).innerText(); if (names.some(n => tx.includes(n))) { pick = rows.nth(i); break; } }
+  await pick.click(); await t(1200);                                       // pin + Tavily searches running
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-2-tavily.png` });
+  await t(2200);                                                           // sources, facts, ranked + routed stops
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-3-graph.png` });
+  await page.locator('.tv').scrollIntoViewIfNeeded(); await t(1500);
+  await page.locator('#modes [data-mode=bike]').click().catch(() => {}); await t(1400);
+  await page.locator('#modes [data-mode=drive]').click().catch(() => {}); await t(1400);
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-4-drive.png` });
+  await page.locator('#modes [data-mode=walk]').click().catch(() => {}); await t(800);
+  for (let i = 0; i < 3; i++) { await page.locator('#zoom [data-zoom="0.5"]').click(); await t(900); }   // zoom out pass
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-5-zoomout.png` });
+  for (let i = 0; i < 3; i++) { await page.locator('#zoom [data-zoom="2"]').click(); await t(900); }     // zoom back in
+  await page.locator('#out [data-r]').first().click().catch(() => {}); await t(3600);   // follow a suggestion
   const box = await page.locator('#c').boundingBox();                    // tap a dot near the map centre
-  await page.mouse.click(box.x + box.width * .4, box.y + box.height * .45); await t(2600);
-  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-3-dot.png` });
+  await page.mouse.click(box.x + box.width * .4, box.y + box.height * .45); await t(3400);
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-6-dot.png` });
   const video = page.video(); await ctx.close();
   const file = `${OUT}/demo-${name}-${stamp}.webm`; renameSync(await video.path(), file);
   console.log('saved', file, errors.length ? 'ERRORS: ' + errors.join(' | ') : 'no page errors');
