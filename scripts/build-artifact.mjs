@@ -11,11 +11,18 @@ writeFileSync('artifact/places.json', JSON.stringify({ origin: [-80.32, 25.70], 
 
 const divisions = JSON.parse(readFileSync('public/overture/divisions.geojson', 'utf8'));
 const base = process.env.APP_URL ?? 'http://127.0.0.1:4317';
-const QUICK = ['Kaseya Center', 'Ball & Chain', 'The Fillmore Miami Beach', 'Vizcaya Museum and Gardens'];
+await import('../artifact/logic.js');
+const VG = globalThis.VG;
+const all = places.map(([name, cat, lon, lat, addr, locality]) => ({ name, cat, category: cat, lon, lat, addr, address: addr, locality }));
+// Capture live graphs for the demo's default location (Bayfront Park) top 10, plus a few well-known venues.
+const anchor = { lon: -80.1863, lat: 25.7753 };
+const picks = VG.topSignificant(all, anchor, VG.chainCounts(all), 10);
+for (const name of ['Ball & Chain', 'The Fillmore Miami Beach', 'Vizcaya Museum and Gardens', 'Kaseya Center']) {
+  const v = all.find(p => p.name === name); if (v && !picks.some(p => p.name === name)) picks.push(v);
+}
 const graphs = [];
-for (const name of QUICK) {
-  const { places: hits } = await (await fetch(`${base}/api/places?q=${encodeURIComponent(name)}`)).json();
-  const v = hits.find(p => p.name === name) ?? hits[0];
+for (const v of picks) {
+  const name = v.name;
   const g = await (await fetch(`${base}/api/venue-graph`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(v) })).json();
   graphs.push(g);
   console.log(name, g.mode, g.related?.length, 'related', g.sources?.length, 'sources');

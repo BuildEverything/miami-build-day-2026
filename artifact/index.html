@@ -4,115 +4,155 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miami venue graph</title>
-<meta name="claude:search" content="An interactive map of Miami drawn entirely from Overture Maps place data, with tens of thousands of glowing place dots. Pick a venue and its pin lands instantly, then a small knowledge graph of related nearby places, fresh web facts and sources appears from a Tavily web search. Works like a city explorer or venue discovery map.">
+<meta name="claude:search" content="An interactive Miami map drawn from Overture Maps place data, with a glowing dot grid that fills by how related each block's businesses are. A location pin shows the ten most significant places within a mile; tapping one builds a knowledge graph from Tavily web results and pins the places most likely to interest you next, with association scores and sources. Like a city explorer or venue discovery map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e1116;--panel:#151a22;--line:#2a313d;--ink:#eef2f6;--mut:#9aa6b4;--a:#00c2a8;--b:#ffb400;--r:#e6261f}
+:root{color-scheme:dark;--bg:#0e1116;--panel:#151a22;--line:#2a313d;--ink:#eef2f6;--mut:#9aa6b4;--a:#00c2a8;--b:#ffb400}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
-main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);height:100dvh}
-aside{overflow:auto;padding:22px 20px 30px;border-right:1px solid var(--line);background:var(--panel)}
-h1{font-weight:800;font-size:34px;line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
-h2{font-size:20px;margin:0 0 2px}
+main{display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);height:100dvh}
+aside{overflow:auto;padding:20px 18px 30px;border-right:1px solid var(--line);background:var(--panel)}
+h1{font-weight:800;font-size:32px;line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 2px;line-height:1.2}
 h3{font-size:14px;color:var(--mut);margin:20px 0 8px;font-weight:600}
 p{margin:0 0 8px}.mut{color:var(--mut);font-size:14px}
-#wrap{position:relative}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-.search{position:relative;margin:16px 0 12px}
+#wrap{position:relative}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.search{position:relative;margin:12px 0}
 input{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 14px}
 input:focus,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 #res{position:absolute;z-index:3;inset:50px 0 auto;margin:0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;max-height:320px;overflow:auto}
 #res:empty{display:none}
-#res button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;border-radius:8px;cursor:pointer}
-#res button:hover,#res button:focus{background:var(--panel)}
-#res small{display:block;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:8px 12px;min-height:40px;cursor:pointer}
-.chip.pin{border-color:var(--b)}.chip em{font-style:normal;color:var(--mut);font-size:13px;margin-left:4px}
-.steps{display:grid;gap:10px;margin:14px 0}
+#res button,.row{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:8px 10px;border-radius:10px;cursor:pointer}
+#res button{display:block}
+#res button:hover,#res button:focus,.row:hover,.row:focus-visible{background:var(--bg)}
+#res small,.row small{display:block;color:var(--mut);font-size:13px}
+.row[aria-current=true]{background:var(--bg);box-shadow:inset 3px 0 0 var(--a)}
+.n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#0e1116;flex:none}
+.here{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14px}
+.here b{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff33;flex:none}
+.steps{display:grid;gap:8px;margin:12px 0}
 .step{display:flex;gap:10px;align-items:center}
-.step b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;flex:none}
+.step b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:12px;flex:none}
 .step[data-s=done] b{background:var(--a);border-color:var(--a);color:var(--bg)}
 .step[data-s=busy] b{border-color:var(--b);animation:p .8s infinite alternate}
 @keyframes p{to{box-shadow:0 0 0 7px #ffb40030}}
 .step small{display:block;color:var(--mut);font-size:13px}
 .card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);font-size:15px}
-.card a,details a{color:var(--a)}
-svg{width:100%;display:block;margin-top:8px}
-details{margin-top:16px;font-size:14px;color:var(--mut)}
-.note{font-size:13px;color:var(--mut);margin-top:18px}
-#legend{position:absolute;left:12px;bottom:12px;font-size:13px;color:var(--mut);background:#0e1116cc;padding:6px 10px;border-radius:8px}
+.card a,details a,.new a{color:var(--a)}
+.new{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
+.new li{border-left:3px solid var(--b);padding-left:10px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--b)}
+.pct{margin-left:auto;font-weight:800;font-size:14px;color:var(--b)}
+details{margin-top:14px;font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}#zoom button{width:44px;height:44px;font:600 22px Figtree,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+#tip{position:absolute;pointer-events:none;background:#0e1116f0;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;max-width:260px}#tip small{display:block;color:var(--mut)}
+#legend{position:absolute;left:12px;bottom:12px;right:70px;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);background:#0e1116d9;padding:6px 10px;border-radius:8px;width:fit-content}
+#legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}
 @media(prefers-reduced-motion:reduce){.step b{animation:none}}
-@media(max-width:760px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:52dvh auto;height:auto}#wrap{order:-1;height:52dvh}aside{border:0}h1{font-size:28px}}
+@media(max-width:760px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:58dvh auto;height:auto}#wrap{order:-1;height:58dvh}aside{border:0}h1{font-size:26px}}
 </style>
 </head>
 <body>
 <main>
 <aside>
   <h1>Miami venue graph</h1>
-  <p class="mut">Pick a venue. Its pin lands instantly from Overture Maps data, then Tavily expands it into related places, fresh facts and sources.</p>
+  <p class="mut">Tap any dot or numbered pin to build its knowledge graph and see where people go next. Tap empty map to move your location; the ten most significant places within a mile light up.</p>
   <div class="search"><input id="q" placeholder="Loading Overture places…" aria-label="Search Miami places" autocomplete="off"><ul id="res"></ul></div>
-  <div id="quick" class="chips"></div>
+  <div class="here"><b></b><div id="here">Your location</div></div>
   <div id="out"></div>
+  <h3 id="toph">Top 10 within 1 mile</h3>
+  <div id="top"></div>
   <p class="note" id="foot">Places © Overture Maps Foundation (CDLA-Permissive-2.0), release 2026-11-18.0.</p>
 </aside>
-<div id="wrap"><canvas id="c" aria-label="Map of Miami drawn from Overture places"></canvas><div id="legend">Every dot is an Overture place · drag to pan, scroll or pinch to zoom</div></div>
+<div id="wrap"><canvas id="c" aria-label="Map of Miami drawn from Overture places"></canvas><div id="zoom"><button data-zoom="2" aria-label="Zoom in">+</button><button data-zoom="0.5" aria-label="Zoom out">−</button></div><div id="legend"></div></div>
 </main>
+<script src="logic.js"></script>
 <script>
 {
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), VG = window.VG;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nice = c => String(c || '').replace(/_/g, ' ');
-const norm = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ').replace(/\b(the|at|of|miami|fl)\b/g,' ').replace(/\s+/g,' ').trim();
-const km = (a, b) => { const r = Math.PI/180, dl = (b.lat-a.lat)*r, dn = (b.lon-a.lon)*r; const h = Math.sin(dl/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2; return 12742*Math.asin(Math.sqrt(h)); };
+const { km, norm } = VG;
+const clean = t => String(t).replace(/^.{0,40}?\/?PRNewswire\/?\s*-+\s*/i, '').replace(/^Back to All Events\s*/i, '');
+const COL = {food:'#ffb400', nightlife:'#ff5fa2', arts:'#00c2a8', outdoors:'#3ccf6e', sports:'#4da3ff', lodging:'#b48cff', shopping:'#8fb8ff', transit:'#c9d1db', education:'#f08c4a', religion:'#d4b483', health:'#7c8794', civic:'#7c8794', finance:'#5b6573', auto:'#5b6573', services:'#5b6573'};
+const LEG = ['arts','food','nightlife','outdoors','sports','lodging','shopping'];
+$('#legend').innerHTML = LEG.map(g => `<span style="--c:${COL[g]}">${g}</span>`).join('');
 
-let P = [], G = {graphs: [], divisions: {features: []}}, words = [];
-const cv = $('#c'), cx = cv.getContext('2d');
-const K = Math.cos(25.78*Math.PI/180);
-let view = {lon: -80.2, lat: 25.785, z: 2600}; // z = px per degree lon
-let pins = [], venue = null, dotLayer = null, dotKey = '';
+let P = [], G = {graphs: [], divisions: {features: []}}, words = [], chains = new Map();
+const cv = $('#c'), cx = cv.getContext('2d'), K = Math.cos(25.78*Math.PI/180);
+let view = {lon: -80.1885, lat: 25.7765, z: 9000};
+let grid = null, me = {lon: -80.1863, lat: 25.7753}, top = [], venue = null, related = [], layer = null, layerView = null, layerKey = '', settle = 0, anim = 0;
+const dpr = () => devicePixelRatio || 1;
+const xy = (lon, lat, v = view) => [cv.width/2 + (lon - v.lon)*v.z*dpr(), cv.height/2 - (lat - v.lat)*v.z/K*dpr()];
+const ll = (sx, sy) => { const r = cv.getBoundingClientRect(); return {lon: view.lon + (sx - r.left - r.width/2)/view.z, lat: view.lat - (sy - r.top - r.height/2)/view.z*K}; };
 
-const xy = (lon, lat) => [cv.width/2 + (lon-view.lon)*view.z*devicePixelRatio, cv.height/2 - (lat-view.lat)*view.z/K*devicePixelRatio];
-const color = c => /restaurant|cafe|bar|bakery|food|coffee|pub|grill|pizza|taco/.test(c) ? '#ffb400' : /museum|art|music|theat|venue|stadium|night|club|park|gallery|cinema/.test(c) ? '#00c2a8' : /store|shop|boutique|retail|mall/.test(c) ? '#3d7dff' : '#6b7685';
-
-function drawDots() {
-  const key = [cv.width, cv.height, view.lon, view.lat, view.z].join();
-  if (key === dotKey && dotLayer) return dotLayer;
-  dotLayer = dotLayer && dotLayer.width === cv.width && dotLayer.height === cv.height ? dotLayer : Object.assign(document.createElement('canvas'), {width: cv.width, height: cv.height});
-  const g = dotLayer.getContext('2d');
+// Base layer: divisions, faint dots, and the association dot grid. Rendered when the view settles.
+function renderLayer() {
+  layer = layer && layer.width === cv.width && layer.height === cv.height ? layer : Object.assign(document.createElement('canvas'), {width: cv.width, height: cv.height});
+  const g = layer.getContext('2d'), d = dpr();
   g.clearRect(0, 0, cv.width, cv.height);
-  g.lineWidth = devicePixelRatio;
-  g.strokeStyle = '#2f3a48';
+  g.lineWidth = d; g.strokeStyle = '#263040';
   for (const f of G.divisions.features) {
     const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
     for (const poly of polys) for (const ring of poly) { g.beginPath(); ring.forEach(([lo, la], i) => { const [x, y] = xy(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
   }
-  const s = Math.max(1, Math.min(3, view.z/4000)) * devicePixelRatio;
-  g.globalAlpha = .55;
-  for (const p of P) { const [x, y] = xy(p.lon, p.lat); if (x < 0 || y < 0 || x > cv.width || y > cv.height) continue; g.fillStyle = p.col; g.fillRect(x, y, s, s); }
-  g.globalAlpha = 1; dotKey = key; return dotLayer;
+  const cell = 18*d, cols = Math.ceil(cv.width/cell), rows = Math.ceil(cv.height/cell);
+  const sum = new Float32Array(cols*rows), best = new Array(cols*rows), bw = new Float32Array(cols*rows), cnt = new Uint16Array(cols*rows), pick = new Array(cols*rows), pw = new Float32Array(cols*rows);
+  const s = Math.max(1, Math.min(2.5, view.z/9000))*d;
+  g.globalAlpha = .28;
+  for (const p of P) {
+    const [x, y] = xy(p.lon, p.lat); if (x < 0 || y < 0 || x >= cv.width || y >= cv.height) continue;
+    g.fillStyle = COL[p.g]; g.fillRect(x, y, s, s);
+    const w = venue ? VG.assoc(venue.cat, p.cat) : VG.W[p.g];
+    const i = Math.floor(y/cell)*cols + Math.floor(x/cell); cnt[i]++;
+    const pv = w + (chains.get(norm(p.name)) >= 3 ? 0 : .2);
+    if (!pick[i] || pv > pw[i]) { pick[i] = p; pw[i] = pv; }
+    if (w < .1) continue;
+    sum[i] += w;
+    if (w > bw[i]) { bw[i] = w; best[i] = p.g; }
+  }
+  g.globalAlpha = 1;
+  let max = 0; for (const v of sum) if (v > max) max = v;
+  if (max > 0) for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const v = sum[r*cols + c]/max; if (v <= 0) continue;   // normalized 0..1 association
+    g.fillStyle = COL[best[r*cols + c]]; g.globalAlpha = .35 + .5*v;
+    g.beginPath(); g.arc(c*cell + cell/2, r*cell + cell/2, Math.max(.8*d, Math.sqrt(v)*cell*.46), 0, 7); g.fill();
+  }
+  g.globalAlpha = 1; layerView = {...view}; layerKey = key(); grid = {cell, cols, rows, sum, max, cnt, pick};
 }
+const key = () => [cv.width, cv.height, view.lon, view.lat, view.z, venue?.name].join();
 
 function draw() {
   cx.fillStyle = '#0e1116'; cx.fillRect(0, 0, cv.width, cv.height);
-  cx.drawImage(drawDots(), 0, 0);
-  const d = devicePixelRatio;
-  if (venue) for (const p of pins) { const [x1, y1] = xy(venue.lon, venue.lat), [x2, y2] = xy(p.lon, p.lat); cx.strokeStyle = '#ffb40088'; cx.lineWidth = 2*d; cx.setLineDash([6*d, 5*d]); cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); }
-  cx.setLineDash([]);
-  cx.font = `600 ${13*d}px Figtree, sans-serif`;
-  for (const p of pins) pin(p, '#ffb400', 8*d, p.name);
-  if (venue) pin(venue, '#00c2a8', 12*d, venue.name, true);
+  if (!layer || !layerView || layerKey === '') renderLayer();
+  const s = view.z/layerView.z, d = dpr();
+  const [x0, y0] = xy(layerView.lon - cv.width/2/(layerView.z*d), layerView.lat + cv.height/2/(layerView.z*d)*K);
+  cx.drawImage(layer, x0, y0, cv.width*s, cv.height*s);
+  clearTimeout(settle);
+  if (layerKey !== key()) settle = setTimeout(() => { layerKey = ''; draw(); }, 140);
+  // 1-mile ring around you
+  const [mx, my] = xy(me.lon, me.lat);
+  cx.strokeStyle = '#ffffff40'; cx.setLineDash([5*d, 6*d]); cx.lineWidth = 1.5*d; cx.beginPath(); cx.arc(mx, my, VG.MILE/(111.32*K)*view.z*d, 0, 7); cx.stroke(); cx.setLineDash([]);
+  cx.font = `600 ${12.5*d}px Figtree, sans-serif`;
+  if (venue) for (const r of related) { const [a, b] = xy(venue.lon, venue.lat), [c, e] = xy(r.lon, r.lat); cx.strokeStyle = `rgba(255,180,0,${.25 + .6*r.prob})`; cx.lineWidth = (1 + 3*r.prob)*d; cx.beginPath(); cx.moveTo(a, b); cx.lineTo(c, e); cx.stroke(); }
+  top.forEach((p, i) => { if (!venue || norm(p.name) !== norm(venue.name)) badge(p, COL[p.g], String(i + 1), venue ? null : p.name); });
+  related.forEach(r => badge(r, '#ffb400', Math.round(r.prob*100) + '', r.name));
+  if (venue) badge(venue, '#00c2a8', '', venue.name, true);
+  // you
+  cx.fillStyle = '#ffffff33'; cx.beginPath(); cx.arc(mx, my, 14*d, 0, 7); cx.fill();
+  cx.fillStyle = '#fff'; cx.strokeStyle = '#0e1116'; cx.lineWidth = 3*d; cx.beginPath(); cx.arc(mx, my, 7*d, 0, 7); cx.fill(); cx.stroke();
 }
-function pin(p, fill, r, label, big) {
-  const d = devicePixelRatio, [x, y] = xy(p.lon, p.lat);
+function badge(p, fill, txt, label, big) {
+  const d = dpr(), [x, y] = xy(p.lon, p.lat), r = (big ? 13 : 11)*d;
   if (big) { cx.fillStyle = '#00c2a844'; cx.beginPath(); cx.arc(x, y, r*2.2, 0, 7); cx.fill(); }
   cx.fillStyle = fill; cx.strokeStyle = '#0e1116'; cx.lineWidth = 3*d; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.stroke();
-  const t = label.length > 28 ? label.slice(0, 27) + '…' : label, w = cx.measureText(t).width;
-  cx.fillStyle = '#0e1116dd'; cx.fillRect(x + r + 4*d, y - 10*d, w + 10*d, 20*d);
-  cx.fillStyle = '#eef2f6'; cx.fillText(t, x + r + 9*d, y + 4.5*d);
+  if (txt) { cx.fillStyle = '#0e1116'; cx.textAlign = 'center'; cx.font = `800 ${11*d}px Figtree, sans-serif`; cx.fillText(txt, x, y + 4*d); cx.textAlign = 'start'; cx.font = `600 ${12.5*d}px Figtree, sans-serif`; }
+  if (label) { const t = label.length > 26 ? label.slice(0, 25) + '…' : label, w = cx.measureText(t).width;
+    cx.fillStyle = '#0e1116e0'; cx.fillRect(x + r + 4*d, y - 10*d, w + 10*d, 20*d); cx.fillStyle = '#eef2f6'; cx.fillText(t, x + r + 9*d, y + 4.5*d); }
 }
 
-let anim = 0;
 function fly(to, dur = 700) {
   const from = {...view}, t0 = performance.now(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   cancelAnimationFrame(anim);
@@ -121,91 +161,126 @@ function fly(to, dur = 700) {
     draw(); if (k < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
-function frame(pts) {
+function frame(pts, maxZ = 60000) {
   const lons = pts.map(p => p.lon), lats = pts.map(p => p.lat), w = cv.clientWidth, h = cv.clientHeight;
   const dl = Math.max(.004, Math.max(...lons) - Math.min(...lons)), da = Math.max(.003, Math.max(...lats) - Math.min(...lats));
-  fly({lon: (Math.max(...lons) + Math.min(...lons))/2, lat: (Math.max(...lats) + Math.min(...lats))/2, z: Math.min(90000, (w - 160)/dl, (h - 120)/(da/K))}, 900);
+  fly({lon: (Math.max(...lons) + Math.min(...lons))/2, lat: (Math.max(...lats) + Math.min(...lats))/2, z: Math.min(maxZ, (w - 120)/dl, (h - 100)/(da/K))}, 900);
 }
 
-new ResizeObserver(() => { cv.width = cv.clientWidth*devicePixelRatio; cv.height = cv.clientHeight*devicePixelRatio; dotKey = ''; draw(); }).observe(cv);
-let drag = null, pts = new Map();
-cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = {x: e.clientX, y: e.clientY, v: {...view}}; });
+// Gestures: one finger pans, two pinch-zoom about their midpoint; a quick tap selects a pin or moves you.
+new ResizeObserver(() => { cv.width = cv.clientWidth*dpr(); cv.height = cv.clientHeight*dpr(); layerKey = ''; draw(); }).observe(cv);
+const ptr = new Map(); let last = null, tap = null;
+const gest = () => { const v = [...ptr.values()], n = v.length; if (!n) return null;
+  return {n, c: [v.reduce((s, p) => s + p[0], 0)/n, v.reduce((s, p) => s + p[1], 0)/n], d: n > 1 ? Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]) : 1}; };
+function zoomAt(sx, sy, f) { const r = cv.getBoundingClientRect(), mx = sx - r.left - r.width/2, my = sy - r.top - r.height/2;
+  const lon = view.lon + mx/view.z, lat = view.lat - my/view.z*K, z = Math.min(250000, Math.max(800, view.z*f));
+  view = {z, lon: lon - mx/z, lat: lat + my/z*K}; }
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); last = gest(); cancelAnimationFrame(anim);
+  tap = ptr.size === 1 ? {x: e.clientX, y: e.clientY, t: performance.now()} : null; });
 cv.addEventListener('pointermove', e => {
-  if (!pts.has(e.pointerId)) return;
-  const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
-  if (pts.size === 2) { const [a, b] = [...pts.values()], [pa] = [prev]; const dNow = Math.hypot(a[0]-b[0], a[1]-b[1]); const other = [...pts.entries()].find(([id]) => id !== e.pointerId)[1]; const dPrev = Math.hypot(pa[0]-other[0], pa[1]-other[1]); if (dPrev > 0) { view.z = Math.min(200000, Math.max(800, view.z*dNow/dPrev)); draw(); } return; }
-  if (drag) { view.lon = drag.v.lon - (e.clientX - drag.x)/view.z; view.lat = drag.v.lat + (e.clientY - drag.y)/view.z*K; draw(); }
+  if (!ptr.has(e.pointerId)) return;
+  ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap = null;
+  const g = gest();
+  if (last && g.n === last.n) { view.lon -= (g.c[0] - last.c[0])/view.z; view.lat += (g.c[1] - last.c[1])/view.z*K; if (g.n > 1 && last.d > 0) zoomAt(g.c[0], g.c[1], g.d/last.d); draw(); }
+  last = g;
 });
-const up = e => { pts.delete(e.pointerId); drag = null; };
+const up = e => { ptr.delete(e.pointerId); last = gest(); if (tap && e.type === 'pointerup' && performance.now() - tap.t < 400) onTap(e.clientX, e.clientY); tap = null; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left - r.width/2, my = e.clientY - r.top - r.height/2;
-  const lon = view.lon + mx/view.z, lat = view.lat - my/view.z*K, f = Math.exp(-e.deltaY*.0015), z = Math.min(200000, Math.max(800, view.z*f));
-  view = {z, lon: lon - mx/z, lat: lat + my/z*K}; draw(); }, {passive: false});
+cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY*.0015)); draw(); }, {passive: false});
+document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { const r = cv.getBoundingClientRect(); zoomAt(r.left + r.width/2, r.top + r.height/2, +b.dataset.zoom); draw(); });
 
-// Search over every Overture place: each query word must start a word in the name.
-const q = $('#q'), res = $('#res');
-let found = [];
+function onTap(sx, sy) {
+  const r = cv.getBoundingClientRect(), d = dpr(), px = (sx - r.left)*d, py = (sy - r.top)*d;
+  const hit = [...related, ...top].find(p => { const [x, y] = xy(p.lon, p.lat); return Math.hypot(x - px, y - py) < 20*d; });
+  if (hit) return select(P.find(p => p.name === hit.name && km(p, hit) < .05) ?? hit);
+  const c = cellAt(px, py);
+  if (c) return select(c.p);
+  setMe(ll(sx, sy));
+}
+
+// A dot is interactive: the cell under the finger (or a neighbour, for a forgiving hit area) opens its best place.
+function cellAt(px, py) {
+  if (!grid || layerKey !== key()) return null;
+  const {cell, cols, rows, cnt, pick, sum, max} = grid, c0 = Math.floor(px/cell), r0 = Math.floor(py/cell);
+  let bestC = null, bd = 1e9;
+  for (let r = r0 - 1; r <= r0 + 1; r++) for (let c = c0 - 1; c <= c0 + 1; c++) {
+    if (r < 0 || c < 0 || r >= rows || c >= cols) continue; const i = r*cols + c; if (!cnt[i] || !sum[i]) continue;
+    const dd = Math.hypot((c + .5)*cell - px, (r + .5)*cell - py); if (dd < bd && dd < cell*1.2) { bd = dd; bestC = {p: pick[i], n: cnt[i], v: max ? sum[i]/max : 0}; }
+  }
+  return bestC;
+}
+const tip = document.createElement('div'); tip.id = 'tip'; $('#wrap').append(tip);
+cv.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || ptr.size) { tip.hidden = true; return; }
+  const r = cv.getBoundingClientRect(), d = dpr(), c = cellAt((e.clientX - r.left)*d, (e.clientY - r.top)*d);
+  tip.hidden = !c; if (!c) return;
+  tip.innerHTML = `<strong>${esc(c.p.name)}</strong><small>${esc(nice(c.p.cat))} · ${c.n} place${c.n > 1 ? 's' : ''} here · association ${c.v.toFixed(2)}</small>`;
+  tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px';
+});
+cv.addEventListener('pointerleave', () => tip.hidden = true);
+
+function setMe(p, frameIt) {
+  me = {lon: p.lon, lat: p.lat}; venue = null; related = []; layerKey = '';
+  top = VG.topSignificant(P, me, chains, 10);
+  const near = P.filter(o => Math.abs(o.lat - me.lat) < .003 && Math.abs(o.lon - me.lon) < .003).sort((a, b) => km(me, a) - km(me, b))[0];
+  $('#here').innerHTML = `<strong>Your location</strong><small class="mut" style="display:block">${near ? 'Near ' + esc(near.name) : 'Dropped pin'} · tap the map to move</small>`;
+  $('#out').innerHTML = ''; renderTop();
+  if (frameIt) frame([me, ...top], 30000); else draw();
+}
+function renderTop() {
+  $('#top').innerHTML = top.map((p, i) => `<button class="row" data-t="${i}" ${venue && norm(venue.name) === norm(p.name) ? 'aria-current="true"' : ''}><span class="n" style="background:${COL[p.g]}">${i + 1}</span><span><strong>${esc(p.name)}</strong><small>${esc(nice(p.cat))} · ${(km(me, p)/1.609).toFixed(1)} mi</small></span></button>`).join('') || '<p class="mut">Nothing significant within a mile here. Tap somewhere busier.</p>';
+}
+$('#top').onclick = e => { const b = e.target.closest('[data-t]'); if (b) select(top[+b.dataset.t]); };
+
+// Search every Overture place.
+const q = $('#q'), res = $('#res'); let found = [];
 q.addEventListener('input', () => {
   const t = norm(q.value).split(' ').filter(Boolean);
   found = t.length && q.value.length > 1 ? P.filter((p, i) => t.every(w => words[i].some(x => x.startsWith(w)))).sort((a, b) => a.name.length - b.name.length).slice(0, 10) : [];
   res.innerHTML = found.map((p, i) => `<li><button data-i="${i}">${esc(p.name)}<small>${esc(nice(p.cat))} · ${esc(p.addr)}</small></button></li>`).join('');
 });
-res.addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(found[+b.dataset.i]); });
-q.addEventListener('keydown', e => { if (e.key === 'Enter' && found[0]) select(found[0]); if (e.key === 'Escape') res.innerHTML = ''; });
+res.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const p = found[+b.dataset.i]; setMe(p); select(p); } });
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && found[0]) { setMe(found[0]); select(found[0]); } if (e.key === 'Escape') res.innerHTML = ''; });
 
 function select(p) {
   const t0 = performance.now();
-  res.innerHTML = ''; q.value = p.name; venue = p; pins = [];
-  // Phase 1: the pin, from the local Overture data, no network.
-  fly({lon: p.lon, lat: p.lat, z: Math.max(view.z, 30000)});
-  const pinMs = Math.max(1, Math.round(performance.now() - t0));
-  render(p, null, pinMs);
-  // Phase 2: the Tavily knowledge graph (captured from the live app; nearby Overture places otherwise).
-  setTimeout(() => {
+  res.innerHTML = ''; venue = p; related = []; layerKey = ''; renderTop();
+  fly({lon: p.lon, lat: p.lat, z: Math.max(view.z, 26000)});      // phase 1: the pin, from local Overture data
+  render(p, null, Math.max(1, Math.round(performance.now() - t0)));
+  setTimeout(() => {                                               // phase 2: knowledge graph and ranked next stops
     const cap = G.graphs.find(g => g.mode !== 'offline' && g.venue && norm(g.venue.name) === norm(p.name) && km(g.venue, p) < .3);
-    const g = cap ?? offline(p);
-    pins = g.related.filter(r => r.place).map(r => ({...r.place, name: r.name}));
-    render(p, g, pinMs, cap ? g.ms : null);
-    if (pins.length) frame([p, ...pins]); else draw();
-  }, 650);
+    const mentioned = new Set((cap?.related ?? []).map(r => norm(r.name)));
+    const cands = P.filter(o => Math.abs(o.lat - p.lat) < .014 && Math.abs(o.lon - p.lon) < .016 && norm(o.name) !== norm(p.name) && VG.W[o.g] >= .3 && (chains.get(norm(o.name)) ?? 1) < 3);
+    const seen = new Set();
+    related = VG.rankRelated(p, cands, mentioned).filter(r => { const k = norm(r.name); if (seen.has(k) || [...seen].length >= 8) return false; seen.add(k); return true; }).slice(0, 8);
+    venue === p && render(p, cap, null, cap ? cap.ms : null);
+    frame([p, ...related]);
+  }, 600);
 }
-function offline(p) {
-  const seen = new Set([p.cat]), rel = [];
-  for (const o of P.filter(o => Math.abs(o.lon - p.lon) < .015 && Math.abs(o.lat - p.lat) < .015).sort((a, b) => km(p, a) - km(p, b))) {
-    if (seen.has(o.cat) || norm(o.name) === norm(p.name)) continue; seen.add(o.cat);
-    rel.push({name: o.name, relation: 'nearby', reason: nice(o.cat), sources: [], place: {...o, km: Math.round(km(p, o)*10)/10}});
-    if (rel.length >= 6) break;
-  }
-  return {mode: 'demo', summary: 'Live Tavily expansion runs in the local app. Here it shows nearby Overture places of different kinds.', facts: [], related: rel, sources: []};
-}
+
 function render(p, g, pinMs, graphMs) {
   const st = (n, s, l, d) => `<div class="step" data-s="${s}"><b>${s === 'done' ? '✓' : n}</b><div><strong>${l}</strong><small>${esc(d)}</small></div></div>`;
-  let h = `<div class="steps">${st(1, 'done', 'Pin from Overture Maps', `${pinMs} ms · local data, no network`)}${
-    st(2, g ? 'done' : 'busy', 'Tavily knowledge graph', g ? (graphMs ? `${(graphMs/1000).toFixed(1)} s live · ${g.sources.length} sources · ${g.mode}` : 'demo data in this page') : 'searching the web…')}</div>`;
-  h += `<div class="card"><h2>${esc(p.name)}</h2><p class="mut">${esc(nice(p.cat))} · ${esc(p.addr)}</p>${g?.summary ? `<p>${esc(g.summary)}</p>` : ''}${
-    (g?.facts ?? []).map(f => `<p>${esc(f.text)} ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noreferrer">source</a>` : ''}</p>`).join('')}</div>`;
-  if (g && g.related.length) {
-    const n = g.related.slice(0, 8), W = 360, H = 260, c = [W/2, H/2];
-    h += `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Knowledge graph">${n.map((r, i) => { const a = i/n.length*Math.PI*2 - Math.PI/2, x = c[0] + Math.cos(a)*130, y = c[1] + Math.sin(a)*92;
-      return `<line x1="${c[0]}" y1="${c[1]}" x2="${x}" y2="${y}" stroke="#2a313d"/><text x="${(c[0]+x)/2}" y="${(c[1]+y)/2 - 3}" fill="#9aa6b4" font-size="9" text-anchor="middle">${esc(r.relation)}</text><circle cx="${x}" cy="${y}" r="7" fill="${r.place ? '#ffb400' : '#6b7685'}"/><text x="${x}" y="${y + (y > c[1] ? 20 : -12)}" fill="#eef2f6" font-size="10.5" text-anchor="middle">${esc(r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name)}</text>`; }).join('')}<circle cx="${c[0]}" cy="${c[1]}" r="12" fill="#00c2a8"/></svg>`;
-    h += `<h3>Suggested next stops</h3><div class="chips">${n.map((r, i) => `<button class="chip${r.place ? ' pin' : ''}" data-r="${i}" title="${esc(r.reason)}">${esc(r.name)}<em>${esc(r.relation)}${r.place ? ' · ' + r.place.km + ' km' : ''}</em></button>`).join('')}</div>`;
-  }
-  if (g?.sources.length) h += `<details><summary>${g.sources.length} sources from Tavily</summary><ol>${g.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title)}</a></li>`).join('')}</ol></details>`;
+  const done = related.length > 0;
+  let h = `<h3>Selected</h3><div class="card"><h2>${esc(p.name)}</h2><p class="mut">${esc(nice(p.cat))}${p.addr ? ' · ' + esc(p.addr) : ''}</p>${g?.summary ? `<p>${esc(clean(g.summary))}</p>` : ''}
+    <div class="steps">${st(1, 'done', 'Pin from Overture Maps', `${pinMs ?? 1} ms · local data`)}${st(2, done ? 'done' : 'busy', 'Knowledge graph', done ? (graphMs ? `Tavily · ${g.sources.length} sources · ${(graphMs/1000).toFixed(1)} s live` : 'Overture graph · open in the local app for live Tavily') : 'building…')}</div></div>`;
+  if (g?.facts?.length) h += `<h3>What's new</h3><ul class="new">${g.facts.map(f => `<li>${esc(clean(f.text))} ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noreferrer">source</a>` : ''}</li>`).join('')}</ul>`;
+  if (done) h += `<h3>Likely next stops</h3>${related.map((r, i) => `<button class="row" data-r="${i}"><span class="n" style="background:${COL[r.g]}">${i + 1}</span><span style="flex:1"><strong>${esc(r.name)}</strong><small>${esc(nice(r.cat))} · ${(r.km/1.609).toFixed(1)} mi</small><span class="bar"><i style="width:${Math.round(r.prob*100)}%"></i></span></span><span class="pct">${r.prob.toFixed(2)}</span></button>`).join('')}
+    <p class="note">Score 0 to 1: category association × walking distance, boosted when the web mentions the place together with ${esc(p.name)}. Heuristic ranking; an LLM ranks it when a Claude key is configured.</p>`;
+  if (g?.sources?.length) h += `<details><summary>${g.sources.length} sources from Tavily</summary><ol>${g.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title)}</a></li>`).join('')}</ol></details>`;
   $('#out').innerHTML = h;
-  $('#out').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const pl = g.related[+b.dataset.r].place; if (pl) fly({lon: pl.lon, lat: pl.lat, z: 60000}); });
+  $('#out').querySelectorAll('[data-r]').forEach(b => b.onclick = () => select(related[+b.dataset.r]));
 }
 
 (async () => {
   const [pr, gr] = await Promise.all([fetch('places.json'), fetch('graphs.json')]);
   const d = await pr.json(); G = await gr.json();
   const [ox, oy] = d.origin;
-  P = d.rows.map(([name, c, x, y, addr]) => { const cat = d.cats[c]; return {name, cat, addr, lon: ox + x/1e5, lat: oy + y/1e5, col: color(cat)}; });
-  words = P.map(p => norm(p.name).split(' '));
+  P = d.rows.map(([name, c, x, y, addr]) => { const cat = d.cats[c]; return {name, cat, addr, lon: ox + x/1e5, lat: oy + y/1e5, g: VG.groupOf(cat)}; });
+  words = P.map(p => norm(p.name).split(' ')); chains = VG.chainCounts(P);
   q.placeholder = `Search ${P.length.toLocaleString()} Miami places…`;
-  $('#quick').innerHTML = G.graphs.map((g, i) => `<button class="chip" data-g="${i}">${esc(g.venue.name)}</button>`).join('');
-  $('#quick').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; const v = G.graphs[+b.dataset.g].venue; select(P.find(p => p.name === v.name && km(p, v) < .3) ?? {...v, cat: v.category, addr: v.address}); };
   if (G.graphs.some(g => g.mode !== 'offline')) $('#foot').textContent += ` Web results captured from Tavily on ${new Date(G.captured).toLocaleDateString()}.`;
-  dotKey = ''; draw();
+  setMe(me, true);
 })();
 }
 </script>
