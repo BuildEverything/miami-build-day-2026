@@ -18,6 +18,12 @@ async function run(browser, name, opts) {
   await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-2-tavily.png` });
   await t(2200);                                                           // sources, facts, ranked + routed stops
   await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-3-graph.png` });
+  await page.locator('#pop details[data-sec=now] > summary').click().catch(() => {}); await t(1400);   // expand What's on
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-3a-card.png` });
+  await page.locator('#pop details[data-sec=safe] > summary').click().catch(() => {}); await t(500);
+  await page.locator('#pop [data-tip=police]').click().catch(() => {}); await t(1600);             // show police station on map
+  await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-3b-police.png` });
+  await page.locator('#pop [data-tip=police]').click().catch(() => {}); await page.locator('#recenter').click().catch(() => {}); await t(1200);
   await page.locator('#pop [data-act=park]').click().catch(() => {}); await t(2600);              // Find parking
   await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-4-parking.png` });
   await page.locator('#pop [data-act=dir]').click().catch(() => {}); await t(2200);               // Directions from you
@@ -32,6 +38,7 @@ async function run(browser, name, opts) {
   await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-5b-list.png` });
   await page.locator('#lists [data-list]').nth(1).click().catch(() => {}); await t(600);
   await page.locator('#top .row', { hasText: 'Bayfront Park' }).first().click().catch(() => {}); await t(3400);
+  await page.locator('#pop details[data-sec=plan] > summary').click().catch(() => {}); await t(400);
   await page.locator('#pop [data-plan]').click().catch(() => {}); await t(1800);                   // Research skill
   await page.locator('#pop .plan').hover().catch(() => {}); await page.mouse.wheel(0, 300); await t(1200);
   await page.screenshot({ path: `${OUT}/demo-${name}-${stamp}-5c-research.png` });

@@ -101,6 +101,20 @@ details{margin-top:14px;font-size:14px;color:var(--mut)}
 @keyframes in{from{opacity:0;transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.step b,.tq i,.tsrc li,.tflow div{animation:none}}
 @media(max-width:760px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:52dvh auto;height:auto}#wrap{order:-1;height:52dvh;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}aside{border:0}h1{font-size:26px}}
+#zoom button#recenter,#zoom button#gps,#zoom button#share{font-size:18px;color:#5cd3e6}
+#toast{position:absolute;left:50%;bottom:64px;transform:translate(-50%,12px);background:#20262c;color:#eef2f5;border:1px solid rgb(255 255 255/.1);padding:9px 14px;border-radius:12px;font:500 13px Inter,sans-serif;opacity:0;transition:.25s;pointer-events:none;max-width:80%;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.row2.fx{cursor:pointer;border-radius:10px;transition:background .15s}.row2.fx:hover{background:rgb(255 255 255/.04)}
+@media(min-width:761px){#pop{transition:opacity .22s ease,transform .22s ease}#pop[hidden]{display:block!important;opacity:0;transform:translateX(12px);pointer-events:none}}
+details.cs{border-top:1px solid rgb(255 255 255/.07);padding:2px 0}
+details.cs>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;cursor:pointer;font:600 13.5px Inter,sans-serif;color:#eef2f5}
+details.cs>summary::-webkit-details-marker{display:none}
+details.cs>summary small{color:#7c8793;font-weight:500;font-size:12px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+details.cs>summary::after{content:'›';color:#7c8793;font-size:18px;transition:transform .2s;margin-left:4px}
+details.cs[open]>summary::after{transform:rotate(90deg)}
+details.cs[open]>*:not(summary){animation:csin .22s ease}
+@keyframes csin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#pop .key{margin:2px 0 10px;color:#a4aeb9;font:500 13px Inter,sans-serif}
 </style>
 </head>
 <body>
@@ -117,7 +131,7 @@ details{margin-top:14px;font-size:14px;color:var(--mut)}
   <details id="tracebox"><summary>Tavily call trace</summary><div id="trace"></div></details>
   <p class="note" id="foot">Places © Overture Maps Foundation (CDLA-Permissive-2.0), release 2026-11-18.0.</p>
 </aside>
-<div id="wrap"><canvas id="c" aria-label="Map of Miami drawn from Overture places"></canvas><div id="zoom"><button data-zoom="2" aria-label="Zoom in">+</button><button data-zoom="0.5" aria-label="Zoom out">−</button></div><div id="legend"></div><div id="pop" hidden role="dialog" aria-label="Place details"></div></div>
+<div id="wrap"><canvas id="c" aria-label="Map of Miami drawn from Overture places"></canvas><div id="zoom"><button data-zoom="2" aria-label="Zoom in">+</button><button data-zoom="0.5" aria-label="Zoom out">−</button><button id="recenter" aria-label="Recenter on my location" title="Recenter on my location">◎</button><button id="gps" aria-label="Use my real location" title="Use my real location">➤</button><button id="share" aria-label="Share my location" title="Share my location">⇪</button></div><div id="legend"></div><div id="pop" hidden role="dialog" aria-label="Place details"></div></div>
 </main>
 <script src="logic.js"></script>
 <script>
@@ -143,7 +157,7 @@ const xy = (lon, lat, v = view) => [cv.width/2 + (lon - v.lon)*v.z*dpr(), cv.hei
 const ll = (sx, sy) => { const r = cv.getBoundingClientRect(); return {lon: view.lon + (sx - r.left - r.width/2)/view.z, lat: view.lat - (sy - r.top - r.height/2)/view.z*K}; };
 
 // Base layer: divisions, faint dots, and the association dot grid. Rendered when the view settles.
-let LW = 0, LH = 0; const LCACHE = new Map(), OFFS = new Map();
+let LW = 0, LH = 0, lastLayerT = 0; const LCACHE = new Map(), OFFS = new Map();
 function renderLayer() {
   // Padded layer (1.6x the view each way) so pans and zoom-outs show data at once; cached by view key so zooming back is instant.
   const k0 = key(), hit = LCACHE.get(k0);
@@ -186,7 +200,9 @@ const key = () => [cv.width, cv.height, view.lon, view.lat, view.z, venue?.name]
 function draw() {
   cx.fillStyle = '#0e1116'; cx.fillRect(0, 0, cv.width, cv.height);
   if (!layer || !layerView || layerKey === '') renderLayer();
-  const s = view.z/layerView.z, d = dpr();
+  let s = view.z/layerView.z; const d = dpr();
+  // Don't let dots balloon or shrink far during a zoom: re-render mid-gesture (throttled) once the scale drifts.
+  if (Math.abs(Math.log(s)) > .35 && performance.now() - lastLayerT > 120) { lastLayerT = performance.now(); renderLayer(); s = view.z/layerView.z; }
   const [x0, y0] = xy(layerView.lon - LW/2/(layerView.z*d), layerView.lat + LH/2/(layerView.z*d)*K);
   cx.drawImage(layer, x0, y0, LW*s, LH*s);
   clearTimeout(settle);
@@ -195,6 +211,17 @@ function draw() {
   const [mx, my] = xy(me.lon, me.lat);
   cx.strokeStyle = '#ffffff40'; cx.setLineDash([5*d, 6*d]); cx.lineWidth = 1.5*d; cx.beginPath(); cx.arc(mx, my, VG.MILE/(111.32*K)*view.z*d, 0, 7); cx.stroke(); cx.setLineDash([]);
   cx.font = `600 ${12.5*d}px Figtree, sans-serif`;
+  // Similar-place routes from the tapped pin: thin animated cyan lines; real endpoints joined to the road with a dashed stub.
+  const stub = (a, b) => { const [x1, y1] = xy(a[0], a[1]), [x2, y2] = xy(b[0], b[1]); cx.save(); cx.setLineDash([3*d, 4*d]); cx.lineWidth = 1.5*d; cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); cx.restore(); };
+  const line = (pts, f) => { const n = Math.max(2, Math.ceil(pts.length*f)); cx.beginPath(); pts.slice(0, n).forEach(([lo, la], i) => { const [x, y] = xy(lo, la); i ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.stroke(); };
+  if (venue && act !== 'next' && !dirRoute && !parkRoute && !listPins.length) {
+    const f = Math.min(1, (performance.now() - edgeT)/1100);
+    for (const o of top) if (o.route) { cx.save(); cx.strokeStyle = COL[o.g] + 'cc'; cx.shadowColor = COL[o.g]; cx.shadowBlur = 8*d; cx.lineWidth = 2.2*d; cx.lineJoin = cx.lineCap = 'round'; line(o.route.path, f); cx.restore();
+      cx.strokeStyle = COL[o.g] + '88'; stub([venue.lon, venue.lat], o.route.path[0]); if (f >= 1) stub(o.route.path.at(-1), [o.lon, o.lat]); }
+    if (f < 1 && !edgeRaf) edgeRaf = requestAnimationFrame(() => { edgeRaf = 0; draw(); });
+  }
+  if (dirRoute) { cx.strokeStyle = '#5cd3e699'; stub([me.lon, me.lat], dirRoute.path[0]); stub(dirRoute.path.at(-1), [venue.lon, venue.lat]); }
+  if (parkRoute?.drive) { cx.strokeStyle = '#5cd3e699'; stub([me.lon, me.lat], parkRoute.drive.path[0]); }
   if (venue && act === 'next') for (const r of [...related].reverse()) {
     const pts = r.route ? [[venue.lon, venue.lat], ...r.route.path, [r.lon, r.lat]] : [[venue.lon, venue.lat], [r.lon, r.lat]];
     cx.strokeStyle = r.web ? `rgba(79,140,255,${.45 + .5*r.prob})` : `rgba(255,180,0,${.3 + .6*r.prob})`; cx.lineWidth = (1.5 + 3*r.prob)*d; cx.lineJoin = 'round';
@@ -216,9 +243,10 @@ function draw() {
   const cap = widthMi < .5 ? (phone ? 6 : 8) : widthMi < 1.5 ? (phone ? 8 : 12) : widthMi < 4 ? (phone ? 10 : 16) : (phone ? 12 : 20);
   const items = [], seenN = new Set(), add = (it) => { const k = norm(it.p.name); if (seenN.has(k)) return; seenN.add(k); items.push(it); };
   if (venue) add({p: venue, fill: '#00c2a8', txt: '', label: venue.name, big: true, req: true});
-  if (act === 'next') related.forEach((r, i) => add({p: r, fill: r.web ? '#4f8cff' : '#ffb400', txt: String(i + 1), label: r.name, rank: true}));
+  if (listPins.length) top.length = top.length;  // list mode below
+  if (act === 'next' && !listPins.length) related.forEach((r, i) => add({p: r, fill: r.web ? '#4f8cff' : '#ffb400', txt: String(i + 1), label: r.name, rank: true}));
   listPins.forEach(r => add({p: {...r, g: VG.groupOf(r.cat)}, fill: '#4f8cff', txt: 'L', label: r.name, rank: true}));
-  top.forEach((p, i) => add({p, fill: COL[p.g], txt: String(i + 1), label: p.name}));
+  if (!listPins.length) top.forEach((p, i) => add({p, fill: COL[p.g], txt: String(i + 1), label: p.name}));
   const occ = [];                                                                      // occupied overlay rectangles (device px)
   for (const el of [$('#legend'), $('#zoom'), innerWidth > 760 && !$('#pop').hidden ? $('#pop') : null]) if (el && !el.hidden) {
     const r = el.getBoundingClientRect(), c = cv.getBoundingClientRect(); occ.push([(r.left - c.left)*d, (r.top - c.top)*d, (r.right - c.left)*d, (r.bottom - c.top)*d]); }
@@ -246,7 +274,7 @@ function draw() {
     it.bx = bx; it.by = by; it.moved = bx !== x || by !== y; placed.push(it); if (!it.req) shown++;
   }
   const GROUPLABEL = {food: 'Dining', nightlife: 'Nightlife', arts: 'Arts', outdoors: 'Outdoors', sports: 'Sports', lodging: 'Stays', shopping: 'Shopping'};
-  for (const it of placed) if (it.fold) { it.label = `${GROUPLABEL[it.p.g] ?? nice(it.p.g)} ×${it.fold.length}`; it.txt = '×' + it.fold.length; it.group = true; }
+  for (const it of placed) if (it.fold) { const n = it.fold.length + it.more; it.more = 0; it.label = `${GROUPLABEL[it.p.g] ?? nice(it.p.g)} ×${n}`; it.txt = '×' + n; it.group = true; }
   cx.font = `600 ${12.5*d}px Figtree, sans-serif`;
   const lboxes = [], maxLabels = phone ? 3 : 6; let nl = 0;
   for (const it of placed) {
@@ -267,6 +295,10 @@ function draw() {
       const tw = cx.measureText(t).width + 8*d; cx.fillStyle = '#eef2f6'; cx.beginPath(); cx.roundRect(it.bx - R*.55 - tw, it.by + R*.4, tw, 16*d, 8*d); cx.fill();
       cx.fillStyle = '#0e1116'; cx.textAlign = 'center'; cx.fillText(t, it.bx - R*.55 - tw/2, it.by + R*.4 + 12*d); cx.textAlign = 'start'; }
   }
+  if (focus && performance.now() - focusT > 6000) focus = null;
+  if (focus) { const [x, y] = xy(focus.lon, focus.lat), t = (performance.now()/600) % 1; cx.strokeStyle = `rgba(92,211,230,${1 - t})`; cx.lineWidth = 3*d; cx.beginPath(); cx.arc(x, y, (14 + 26*t)*d, 0, 7); cx.stroke();
+    cx.fillStyle = '#5cd3e6'; cx.beginPath(); cx.arc(x, y, 7*d, 0, 7); cx.fill(); cx.font = `600 ${12.5*d}px Figtree, sans-serif`; const w = cx.measureText(focus.name).width + 12*d; cx.fillStyle = '#0e1116e8'; cx.fillRect(x + 12*d, y - 11*d, w, 22*d); cx.fillStyle = '#eef2f6'; cx.fillText(focus.name, x + 18*d, y + 4.5*d);
+    if (!edgeRaf) edgeRaf = requestAnimationFrame(() => { edgeRaf = 0; draw(); }); }
   drawn = placed; placePop();
   // you
   cx.fillStyle = '#ffffff33'; cx.beginPath(); cx.arc(mx, my, 14*d, 0, 7); cx.fill();
@@ -324,6 +356,11 @@ cv.addEventListener('pointermove', e => {
 const up = e => { tip.hidden = true; ptr.delete(e.pointerId); last = gest(); if (tap && e.type === 'pointerup' && performance.now() - tap.t < 400) onTap(e.clientX, e.clientY); tap = null; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY*.0015)); draw(); }, {passive: false});
+$('#recenter').onclick = () => glideTo(venue ? [me, venue] : [me]);
+$('#gps').onclick = () => navigator.geolocation?.getCurrentPosition(g => { const p = {lon: g.coords.longitude, lat: g.coords.latitude}; if (p.lon < -80.32 || p.lon > -80.12 || p.lat < 25.70 || p.lat > 25.87) { toast('You are outside the Miami map area, so your pin stays put.'); return; } setMe(p); glideTo([me]); toast('Using your device location.'); }, () => toast('Location permission was not granted.'), {enableHighAccuracy: true, timeout: 8000});
+$('#share').onclick = async () => { const t = `My location: https://www.openstreetmap.org/?mlat=${me.lat.toFixed(5)}&mlon=${me.lon.toFixed(5)}#map=18/${me.lat.toFixed(5)}/${me.lon.toFixed(5)}`;
+  try { if (navigator.share) await navigator.share({title: 'My location', text: t}); else { await navigator.clipboard.writeText(t); toast('Location link copied.'); } } catch { toast(t); } };
+function toast(t) { let el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; $('#wrap').append(el); } el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
 document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { const r = cv.getBoundingClientRect(); zoomAt(r.left + r.width/2, r.top + r.height/2, +b.dataset.zoom); draw(); });
 
 function onTap(sx, sy) {
@@ -360,7 +397,7 @@ cv.addEventListener('pointermove', e => {
 cv.addEventListener('pointerleave', () => tip.hidden = true);
 
 function setMe(p, frameIt) {
-  me = {lon: p.lon, lat: p.lat}; venue = null; related = []; layerKey = '';
+  me = {lon: p.lon, lat: p.lat}; venue = null; related = []; layerKey = ''; focus = null; act = null; dirRoute = null; parkRoute = null; $('#pop').hidden = true; $('#toph').textContent = 'Top 10 within 1 mile';
   top = VG.topSignificant(P, me, chains, 10);
   const near = P.filter(o => Math.abs(o.lat - me.lat) < .003 && Math.abs(o.lon - me.lon) < .003).sort((a, b) => km(me, a) - km(me, b))[0];
   $('#here').innerHTML = `<strong>Your location</strong><small class="mut" style="display:block">${near ? 'Near ' + esc(near.name) : 'Dropped pin'} · tap the map to move</small>`;
@@ -402,9 +439,10 @@ function trace(t) { const el = $('#trace'), d = document.createElement('div'); d
 function capFor(p) { return G.graphs.find(g => g.mode !== 'offline' && g.venue && norm(g.venue.name) === norm(p.name) && km(g.venue, p) < .3); }
 function select(p) {
   const t0 = performance.now(), my = ++run;
-  venue = p; related = []; layerKey = ''; tipOpen = null; popOpen = true; popT3 = true; parkRoute = null; act = null; dirRoute = null; renderTop();
+  venue = p; related = []; layerKey = ''; tipOpen = null; focus = null; top = similarTo(p); $('#toph').textContent = `Similar to ${p.name} nearby`; listOn = -1; listPins = []; renderLists?.(); popOpen = true; popT3 = true; parkRoute = null; act = null; dirRoute = null; renderTop();
   fly({lon: p.lon, lat: p.lat, z: Math.max(view.z, 26000)});      // phase 1: the pin, from local Overture data
   const pinMs = Math.max(1, Math.round(performance.now() - t0));
+  setTimeout(() => { if (my === run) routeSimilar(); }, 650);
   const cap = capFor(p);
   const queries = cap?.queries ?? [`${p.name} ${p.city || 'Miami'} what's happening, events, news`, `best places near ${p.name} ${p.city || 'Miami'} before or after a visit`];
   const S = {p, cap, queries, pinMs, stage: 0};
@@ -479,7 +517,7 @@ function safety(p) {
   const staffed = /museum|library|hotel|police|government|hospital|stadium|arena|theater|theatre|performing|shopping_mall|park$|community|college|university/.test(p.cat);
   const fmt = k => k < .16 ? `${Math.round(k*3281)} ft` : `${(k/1.609).toFixed(1)} mi`;
   return [
-    {k: 'police', icon: '🚓', on: !!pol && pol.km < .8, label: pol ? `Police station ${fmt(pol.km)}` : 'No police station nearby',
+    {k: 'police', at: pol, icon: '🚓', on: !!pol && pol.km < .8, label: pol ? `Police station ${fmt(pol.km)}` : 'No police station nearby',
       tip: pol ? `${pol.name}${pol.addr ? ', ' + pol.addr : ''} is ${fmt(pol.km)} away (Overture Maps place data). This is a station location, not live police presence.` : 'Overture lists no police station near here.'},
     {k: 'zone', icon: '🛡', on: !!zone, label: zone ? 'Official safe exchange zone' : 'No verified safe exchange zone',
       tip: zone ? `${zone.place}: ${zone.text} Source: ${host(zone.url)}${zone.published ? ', ' + new Date(zone.published).toLocaleDateString() : ''}.` : `Tavily searched ${SF.queries?.length ?? 0} queries for official police safe exchange zones on ${SF.captured ? new Date(SF.captured).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : 'capture'} and found none it could verify within 2 mi. Many departments offer them; call the non-emergency line to confirm.`, tav: true},
@@ -533,6 +571,28 @@ function renderLists() {
     if (listOn >= 0) { trace(`tavily.search  [List] "${L[listOn].ask}"  → ${listPins.length} rows matched to Overture`); if (listPins.length) frame(listPins); } renderLists(); draw(); });
   $('#lists').querySelectorAll('[data-lp]').forEach(b => b.onclick = e => { if (e.target.closest('a')) return; const r = listPins.find(x => x.name === b.dataset.lp); select(P.find(o => o.name === r.name && km(o, r) < .05) ?? {...r, g: VG.groupOf(r.cat)}); });
 }
+let focus = null, focusT = 0; const secOpen = new Set();
+// Show a place from the card on the map: glide so both it and the selected venue are in view, then pulse it.
+function showPlace(o) { if (!o) return; focus = o; focusT = performance.now(); const pts = venue ? [venue, o] : [o]; glideTo(pts); }
+function glideTo(pts) { frame(pts, 120000); }
+// Places like the tapped one, nearby: exact category first, then shared category words, then the same parent group.
+function similarTo(p) {
+  const toks = new Set(String(p.cat).split('_').filter(w => w.length > 2 && !/^(and|or|of|service|store|shop)$/.test(w)));
+  const sim = o => o.cat === p.cat ? 1 : String(o.cat).split('_').some(w => toks.has(w)) ? .7 : o.g === p.g ? .4 : 0;
+  let out = [];
+  for (const r of [.8, 1.6, 3.2]) {
+    out = P.filter(o => Math.abs(o.lat - p.lat) < r/110 && Math.abs(o.lon - p.lon) < r/100 && norm(o.name) !== norm(p.name) && km(o, p) > .03 && km(o, p) < r && sim(o) > 0 && !(p.addr && o.addr && norm(o.addr) === norm(p.addr)))
+      .map(o => ({...o, s: sim(o)*Math.exp(-km(o, p)/0.9)*((chains.get(norm(o.name)) ?? 1) >= 3 ? .6 : 1)})).sort((a, b) => b.s - a.s);
+    if (out.filter(o => o.s > .3).length >= 6) break;
+  }
+  const seen = new Set(); return out.filter(o => { const k = norm(o.name); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+}
+function routeSimilar() {
+  if (!R || !venue) return; const m = MODES.find(x => x.id === mode), t0 = performance.now();
+  for (const o of top) o.route = route(venue, o, m);
+  trace(`route  ${mode}  ${top.filter(o => o.route).length}/${top.length} similar places from ${venue.name} in ${Math.round(performance.now() - t0)} ms`);
+  edgeT = performance.now(); draw();
+}
 let act = null, dirRoute = null, edgeRaf = 0, curS = null, PK = {venues: {}}, webOn = true, edgeT = 0, popOpen = true, popT3 = true, parkRoute = null;
 
 // Parking: nearest Overture parking (captured with a live Tavily search on that exact spot).
@@ -558,19 +618,30 @@ function pop(S) {
   const dist = km(me, p)/1.609;
   let h = `<button class="x" aria-label="Close">×</button><div class="meta">${esc(nice(p.cat))}${p.addr ? ' · ' + esc(p.addr) : ''} · ${dist < .1 ? 'here' : dist.toFixed(1) + ' mi from you'}</div><h2>${esc(p.name)}</h2>`;
   const ct = contactOf(p), ent = SK.skills?.[g?.venue.name]?.entity, mon = SK.skills?.[g?.venue.name]?.monitor, rs = SK.research?.[g?.venue.name];
+  h += '%%ACTS%%';
+  h += '%%S:info%%';
   h += `<div class="ov"><span class="ovl">Overture</span>${ct.p ? `<a href="tel:${esc(ct.p)}">${esc(ct.p)}</a>` : ''}${ct.w ? `<a href="${esc(ct.w)}" target="_blank" rel="noreferrer">${esc(host(ct.w))}</a>` : ''}${(ct.s ?? []).map(u => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(host(u).split('.')[0])}</a>`).join('')}${!ct.p && !ct.w && !ct.s ? '<span>no hours or contact on file</span>' : '<span>no hours on file</span>'}</div>`;
   // Thin Overture record: fill the gaps from Tavily Entity results, marked as such.
   if (stage >= 2 && ent && (!ct.w || !ct.p)) { const site = !ct.w && ent.sources.map(x => x.url).find(u => !/facebook|instagram|tiktok|yelp|tripadvisor|x\.com|twitter|youtube|google|wikipedia|eventbrite|reddit/.test(u)), ph = !ct.p && (ent.answer.match(/\(?\d{3}\)?[\s.-]\d{3}[.-]\d{4}/) ?? [])[0];
     if (site || ph) h += `<div class="ov">${sk('Entity')}<span class="ovl">Filled by Tavily</span>${ph ? `<a href="tel:${esc(ph)}">${esc(ph)}</a>` : ''}${site ? `<a href="${esc(site)}" target="_blank" rel="noreferrer">${esc(host(site))}</a>` : ''}</div>`; }
+  h += '%%E%%';
   const sf = safety(p);
+  h += '%%S:safe%%';
   h += `<div class="sfrow" role="group" aria-label="Safety indicators">${sf.map(x => `<button class="sfi" data-tip="${x.k}" data-on="${x.on}" aria-expanded="${tipOpen === x.k}" title="${esc(x.label)}"><span>${x.icon}</span>${esc(x.label)}${x.tav ? TV : ''}</button>`).join('')}</div>${tipOpen && sf.find(x => x.k === tipOpen) ? `<div class="tipcard">${esc(sf.find(x => x.k === tipOpen).tip)}</div>` : ''}`;
-  if (stage >= 2 && g) { const it = interest(g, mon, ent);
+  h += '%%E%%';
+  let itS = null;
+  h += '%%S:now%%';
+  if (stage >= 2 && g) { const it = interest(g, mon, ent); itS = it.score;
     h += `<div class="im" title="${esc(it.why)}"><span>Interest</span><i><b style="width:${it.score}%"></b></i><strong>${it.score}</strong><small>${sk('Search')}${esc(it.why)}</small></div>`;
-    const dated = (mon?.added ?? []).filter(x => x.published).sort((a, b) => Date.parse(b.published) - Date.parse(a.published)).slice(0, 2);
-    if (dated.length) h += `<div class="hap"><small class="mut">Happening now</small>${dated.map(x => `<p>${sk('Monitor')}<span><time>${new Date(x.published).toLocaleDateString('en', {month: 'short', day: 'numeric'})}</time> <a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title.replace(/\s*[-|].*$/, '').slice(0, 90))}</a></span></p>`).join('')}</div>`; }
-  h += `<button class="tvb" ${stage < 2 ? 'data-busy' : ''} aria-expanded="${popT3}">${TV}<span>${stage < 2 ? 'Tavily is searching the web…' : g ? 'Now, from Tavily' : 'No live run captured here'}</span><small>${stage < 2 ? '' : g ? (t3.length ? t3.length + ' current' : 'nothing current found') : 'captured for 14 venues'}</small></button>`;
-  if (popT3 && t3.length) h += `<ol class="t3">${t3.map((f, i) => `<li style="animation-delay:${i*80}ms">${sk('Search')}<span><em>${esc(f.r.why)}</em>${esc(f.short)} <a href="${esc(f.url)}" target="_blank" rel="noreferrer">${esc(host(f.url))}</a></span></li>`).join('')}</ol>
+    const vk = norm(p.name).split(' ').filter(w => w.length > 3 && !/^(miami|the)$/.test(w));
+    const dated = (mon?.added ?? []).filter(x => x.published && vk.some(w => norm(x.title).includes(w))).sort((a, b) => Date.parse(b.published) - Date.parse(a.published)).slice(0, 2);
+    const now = dated.length && dated.every(x => Date.now() - Date.parse(x.published) < 4*864e5);
+    if (dated.length) h += `<div class="hap"><small class="mut">${now ? 'Happening now' : 'Recent coverage'}</small>${dated.map(x => `<p>${sk('Monitor')}<span><time>${new Date(x.published).toLocaleDateString('en', {month: 'short', day: 'numeric'})}</time> <a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title.replace(/\s*[-|].*$/, '').slice(0, 90))}</a></span></p>`).join('')}</div>`; }
+  if (stage < 2) h += `<p class="meta">${TV} Tavily is searching the web…</p>`; else if (!g) h += `<p class="meta">No live Tavily run captured here (captured for 14 venues).</p>`;
+  if (t3.length) h += `<ol class="t3">${t3.map((f, i) => `<li style="animation-delay:${i*80}ms">${sk('Search')}<span><em>${esc(f.r.why)}</em>${esc(f.short)} <a href="${esc(f.url)}" target="_blank" rel="noreferrer">${esc(host(f.url))}</a></span></li>`).join('')}</ol>
     <details><summary>Source trace · ${g.sources.length} sources from ${g.queries.length} searches</summary><ol>${g.sources.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title)}</a></li>`).join('')}</ol></details>`;
+  h += '%%E%%';
+  h += '%%S:hours%%';
   if (stage >= 2 && ent) {
     h += `<div class="sec lay">`;
     h += `<p>${sk('Entity')}<span><strong>Posted hours</strong> ${ent.hours ? `${esc(hoursOf(ent.hours.text))} <a href="${esc(ent.hours.url)}" target="_blank" rel="noreferrer">${esc(host(ent.hours.url))}</a><small class="cmp">Overture has no hours for this place; this fills the gap</small>` : '<span class="meta">none posted in sources found</span>'}</span></p>`;
@@ -580,23 +651,35 @@ function pop(S) {
     if (mon) h += `<p>${sk('Monitor')}<span><strong>${mon.added.length ? `${mon.added.length} new since ${hhmm(mon.baseline)}` : `No change since ${hhmm(mon.baseline)}`}</strong> ${mon.added.slice(0, 2).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title.slice(0, 70))}</a>`).join(' · ')}</span></p>`;
     h += `</div>`;
   }
-  if (stage >= 2 && rs) h += `<div class="sec"><button class="tvb" data-plan aria-expanded="${!!S.plan}">${sk('Research')}<span>Plan my evening here</span><small>${rs.sources.length} cited sources</small></button>${S.plan ? `<div class="plan">${md(rs.content)}</div>` : ''}</div>`;
+  h += '%%E%%';
+  if (stage >= 2 && rs) h += '%%S:plan%%' + `<div class="sec"><button class="tvb" data-plan aria-expanded="${!!S.plan}">${sk('Research')}<span>Plan my evening here</span><small>${rs.sources.length} cited sources</small></button>${S.plan ? `<div class="plan">${md(rs.content)}</div>` : ''}</div>%%E%%`;
+  h += '%%S:park%%';
   if (pk) {
     const walk = Math.max(1, Math.round(pk.lot.km/4.8*60));
-    h += `<div class="sec pk"><div class="row2"><b class="pi">P</b><span><strong>${esc(pk.lot.name)}</strong><br><small class="meta">Overture · ${Math.round(pk.lot.km*1000)} m away · ${walk} min walk</small></span></div>`;
+    h += `<div class="sec pk"><div class="row2 fx" data-focus="lot" title="Show on map"><b class="pi">P</b><span><strong>${esc(pk.lot.name)}</strong><br><small class="meta">Overture · ${Math.round(pk.lot.km*1000)} m away · ${walk} min walk</small></span></div>`;
     const lv = lotVerified(pk); if (stage >= 2 && pk.results?.length) h += lv ? `<p>${sk('Search')}<span>${esc(lv.text)} <a href="${esc(lv.url)}" target="_blank" rel="noreferrer">${esc(host(lv.url))}</a></span></p>` : `<p class="meta">${sk('Search')}Access and rates unverified for this lot</p>`;
     if (cost && lv && stage >= 2) h += `<p>${TV}<span><strong>${esc(cost.cost)}</strong>&nbsp;· as of ${esc(cost.date)} · <a href="${esc(cost.url)}" target="_blank" rel="noreferrer">${esc(host(cost.url))}</a></span></p>`;
     h += `</div>`;
   } else h += `<div class="sec pk"><p class="meta">No parking in Overture within ¾ mile of here.</p></div>`;
+  h += '%%E%%';
   const ex = act === 'dir' ? (dirRoute ? `${(dirRoute.km/1.609).toFixed(1)} mi · ${Math.max(1, Math.round(dirRoute.min))} min by ${mode}` : 'finding route…') : act === 'park' && parkRoute ? `Drive ${parkRoute.drive ? Math.round(parkRoute.drive.min) + ' min' : '?'} to ${esc(pk.lot.name)}, then walk ${parkRoute.walk ? Math.max(1, Math.round(parkRoute.walk.min)) + ' min' : '?'}` : act === 'next' ? `${related.length} next stops · ${related.filter(r => r.web).length} backed by Tavily` : '';
-  h += `<div class="acts big">${pk ? `<button data-act="park" aria-pressed="${act === 'park'}" class="pbtn"><b class="psign">P</b>Find parking</button>` : ''}<button data-act="dir" aria-pressed="${act === 'dir'}">➜ Directions</button><button data-act="next" aria-pressed="${act === 'next'}">✦ Next stops</button></div>${ex ? `<p class="ex">${ex}</p>` : ''}${act === 'dir' || act === 'next' ? `<div class="acts">${MODES.filter(m => !m.off).map(m => `<button data-mode="${m.id}" aria-pressed="${m.id === mode}">${m.label}</button>`).join('')}</div>` : ''}`;
+  const actH = `<div class="acts big">${pk ? `<button data-act="park" aria-pressed="${act === 'park'}" class="pbtn"><b class="psign">P</b>Find parking</button>` : ''}<button data-act="dir" aria-pressed="${act === 'dir'}">➜ Directions</button><button data-act="next" aria-pressed="${act === 'next'}">✦ Next stops</button></div>${ex ? `<p class="ex">${ex}</p>` : ''}${act === 'dir' || act === 'next' ? `<div class="acts">${MODES.filter(m => !m.off).map(m => `<button data-mode="${m.id}" aria-pressed="${m.id === mode}">${m.label}</button>`).join('')}</div>` : ''}`;
+  const hrs = ent?.hours ? hoursOf(ent.hours.text) : null, pol = sf.find(x => x.k === 'police');
+  const key = [hrs ? esc(hrs) : null, itS != null ? `Interest ${itS}` : null, stage < 2 ? 'Tavily checking…' : t3.length ? `${t3.length} current` : null].filter(Boolean).join(' · ');
+  const SUM = {now: [`What's on`, stage < 2 ? 'searching…' : t3.length ? `${t3.length} current · Tavily` : 'nothing current'], park: ['Parking', pk ? `${pk.lot.name.slice(0, 28)} · ${Math.round(pk.lot.km*1000)} m` : 'none nearby'],
+    safe: ['Safety', pol?.label ?? ''], info: ['Contact', 'Overture' + (ct.w || ct.p ? '' : ' · thin')], hours: ['Hours & web presence', ent ? 'Tavily Entity · Monitor' : '—'], plan: ['Plan my evening', rs ? `Research · ${rs.sources.length} sources` : '']};
+  { const blocks = {}; h = h.replace(/%%S:(\w+)%%([\s\S]*?)%%E%%/g, (_, k, body) => { blocks[k] = body; return ''; });
+    h += ['now', 'park', 'safe', 'hours', 'info', 'plan'].filter(k => k in blocks).map(k => `%%S:${k}%%${blocks[k]}%%E%%`).join(''); }
+  h = h.replace('%%ACTS%%', (key ? `<p class="key">${key}</p>` : '') + actH)
+    .replace(/%%S:(\w+)%%/g, (_, k) => `<details class="cs" data-sec="${k}" ${secOpen.has(k) ? 'open' : ''}><summary><span>${SUM[k][0]}</span><small>${esc(SUM[k][1])}</small></summary>`).replace(/%%E%%/g, '</details>');
   const home = innerWidth <= 760 ? $('aside') : $('#wrap'); if (el.parentElement !== home) innerWidth <= 760 ? home.insertBefore(el, $('#out')) : home.append(el);
   el.innerHTML = h; el.hidden = false;
   el.querySelector('[data-plan]')?.addEventListener('click', () => { S.plan = !S.plan; if (S.plan) trace(`tavily.research  "${rs.input.slice(0, 70)}…"  ${rs.sources.length} sources · ${Math.round(rs.ms/1000)} s`); pop(S); });
   el.querySelector('.x').onclick = () => { popOpen = false; el.hidden = true; };
-  el.querySelector('.tvb').onclick = () => { popT3 = !popT3; pop(S); };
+  el.querySelectorAll('details.cs').forEach(d => d.ontoggle = () => { d.open ? secOpen.add(d.dataset.sec) : secOpen.delete(d.dataset.sec); });
   el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; routeAll(); });
-  el.querySelectorAll('[data-tip]').forEach(b => { b.onclick = () => { tipOpen = tipOpen === b.dataset.tip ? null : b.dataset.tip; pop(S); }; b.onmouseenter = () => { if (matchMedia('(hover:hover)').matches && tipOpen !== b.dataset.tip) { tipOpen = b.dataset.tip; pop(S); } }; });
+  el.querySelectorAll('[data-focus]').forEach(b => b.onclick = () => showPlace(parkingFor(S.p).lot));
+  el.querySelectorAll('[data-tip]').forEach(b => { b.onclick = () => { tipOpen = tipOpen === b.dataset.tip ? null : b.dataset.tip; const at = safety(S.p).find(x => x.k === b.dataset.tip)?.at; if (tipOpen && at) showPlace(at); pop(S); }; b.onmouseenter = () => { if (matchMedia('(hover:hover)').matches && tipOpen !== b.dataset.tip) { tipOpen = b.dataset.tip; pop(S); } }; });
   el.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
     const a = b.dataset.act; act = act === a ? null : a; parkRoute = null; dirRoute = null;
     if (act === 'park' && R) { const d1 = route(me, pk.lot, MODES[2]), w = route(pk.lot, p, MODES[0]); parkRoute = {drive: d1, walk: w, lot: pk.lot};
@@ -632,6 +715,7 @@ async function loadRoads() {
   R = {n, lon, lat, off: deg, to, cl, len, classes: r.classes, cells, CS, source: r.source};
   trace(`roads  ${n.toLocaleString()} nodes from Overture transportation segments`);
   if (venue && related.length) routeAll();
+  if (venue) routeSimilar();
 }
 function snap(p, ok) {
   let best = -1, bd = Infinity; const cx0 = Math.floor(p.lon/R.CS), cy0 = Math.floor(p.lat/R.CS);
