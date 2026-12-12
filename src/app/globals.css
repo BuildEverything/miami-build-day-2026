@@ -86,3 +86,4 @@ textarea::placeholder { color: var(--muted); }
 .vm-pin-related { background: #f5b04c; }
 .maplibregl-popup-content { background: var(--panel); color: var(--ink); font-size: 13px; }
 @media (max-width: 760px) { .vm { flex-direction: column-reverse; } .vm-panel { width: 100%; height: 55dvh; } .vm-map { min-height: 45dvh; } }
+@media (max-width: 760px) { .maplibregl-ctrl-attrib { font-size: 10px; } }

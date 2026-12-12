@@ -102,7 +102,7 @@ function matchExtract(venue: Place, hits: SearchHit[]): Extracted {
 /** No Tavily key: still show the two-phase flow, using only the local Overture data. */
 function offlineGraph(venue: Place, queries: string[], started: number): VenueGraph {
   const picked = new Map<string, Place>();
-  for (const p of nearby(venue, 1.5).sort((a, b) => km(venue, a) - km(venue, b))) {
+  for (const p of nearby(venue, 1.5).filter(p => km(venue, p) > 0.15).sort((a, b) => km(venue, a) - km(venue, b))) {
     if (norm(p.name) === norm(venue.name) || picked.has(p.category)) continue;
     picked.set(p.category, p);
     if (picked.size >= 6) break;

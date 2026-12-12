@@ -9,3 +9,4 @@ data/overture-miami/raw/
 data/overture-miami/places.geojson
 data/*.log
 data/overture-miami/extract.log
+recordings/
