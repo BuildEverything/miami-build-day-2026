@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miami venue graph</title>
+<meta name="claude:search" content="An interactive map of Miami drawn entirely from Overture Maps place data, with tens of thousands of glowing place dots. Pick a venue and its pin lands instantly, then a small knowledge graph of related nearby places, fresh web facts and sources appears from a Tavily web search. Works like a city explorer or venue discovery map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1116;--panel:#151a22;--line:#2a313d;--ink:#eef2f6;--mut:#9aa6b4;--a:#00c2a8;--b:#ffb400;--r:#e6261f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);height:100dvh}
+aside{overflow:auto;padding:22px 20px 30px;border-right:1px solid var(--line);background:var(--panel)}
+h1{font-weight:800;font-size:34px;line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 2px}
+h3{font-size:14px;color:var(--mut);margin:20px 0 8px;font-weight:600}
+p{margin:0 0 8px}.mut{color:var(--mut);font-size:14px}
+#wrap{position:relative}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.search{position:relative;margin:16px 0 12px}
+input{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+input:focus,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#res{position:absolute;z-index:3;inset:50px 0 auto;margin:0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;max-height:320px;overflow:auto}
+#res:empty{display:none}
+#res button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;border-radius:8px;cursor:pointer}
+#res button:hover,#res button:focus{background:var(--panel)}
+#res small{display:block;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:8px 12px;min-height:40px;cursor:pointer}
+.chip.pin{border-color:var(--b)}.chip em{font-style:normal;color:var(--mut);font-size:13px;margin-left:4px}
+.steps{display:grid;gap:10px;margin:14px 0}
+.step{display:flex;gap:10px;align-items:center}
+.step b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;flex:none}
+.step[data-s=done] b{background:var(--a);border-color:var(--a);color:var(--bg)}
+.step[data-s=busy] b{border-color:var(--b);animation:p .8s infinite alternate}
+@keyframes p{to{box-shadow:0 0 0 7px #ffb40030}}
+.step small{display:block;color:var(--mut);font-size:13px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);font-size:15px}
+.card a,details a{color:var(--a)}
+svg{width:100%;display:block;margin-top:8px}
+details{margin-top:16px;font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+#legend{position:absolute;left:12px;bottom:12px;font-size:13px;color:var(--mut);background:#0e1116cc;padding:6px 10px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.step b{animation:none}}
+@media(max-width:760px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:52dvh auto;height:auto}#wrap{order:-1;height:52dvh}aside{border:0}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<aside>
+  <h1>Miami venue graph</h1>
+  <p class="mut">Pick a venue. Its pin lands instantly from Overture Maps data, then Tavily expands it into related places, fresh facts and sources.</p>
+  <div class="search"><input id="q" placeholder="Loading Overture places…" aria-label="Search Miami places" autocomplete="off"><ul id="res"></ul></div>
+  <div id="quick" class="chips"></div>
+  <div id="out"></div>
+  <p class="note" id="foot">Places © Overture Maps Foundation (CDLA-Permissive-2.0), release 2026-11-18.0.</p>
+</aside>
+<div id="wrap"><canvas id="c" aria-label="Map of Miami drawn from Overture places"></canvas><div id="legend">Every dot is an Overture place · drag to pan, scroll or pinch to zoom</div></div>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nice = c => String(c || '').replace(/_/g, ' ');
+const norm = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ').replace(/\b(the|at|of|miami|fl)\b/g,' ').replace(/\s+/g,' ').trim();
+const km = (a, b) => { const r = Math.PI/180, dl = (b.lat-a.lat)*r, dn = (b.lon-a.lon)*r; const h = Math.sin(dl/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2; return 12742*Math.asin(Math.sqrt(h)); };
+
+let P = [], G = {graphs: [], divisions: {features: []}}, words = [];
+const cv = $('#c'), cx = cv.getContext('2d');
+const K = Math.cos(25.78*Math.PI/180);
+let view = {lon: -80.2, lat: 25.785, z: 2600}; // z = px per degree lon
+let pins = [], venue = null, dotLayer = null, dotKey = '';
+
+const xy = (lon, lat) => [cv.width/2 + (lon-view.lon)*view.z*devicePixelRatio, cv.height/2 - (lat-view.lat)*view.z/K*devicePixelRatio];
+const color = c => /restaurant|cafe|bar|bakery|food|coffee|pub|grill|pizza|taco/.test(c) ? '#ffb400' : /museum|art|music|theat|venue|stadium|night|club|park|gallery|cinema/.test(c) ? '#00c2a8' : /store|shop|boutique|retail|mall/.test(c) ? '#3d7dff' : '#6b7685';
+
+function drawDots() {
+  const key = [cv.width, cv.height, view.lon, view.lat, view.z].join();
+  if (key === dotKey && dotLayer) return dotLayer;
+  dotLayer = dotLayer && dotLayer.width === cv.width && dotLayer.height === cv.height ? dotLayer : Object.assign(document.createElement('canvas'), {width: cv.width, height: cv.height});
+  const g = dotLayer.getContext('2d');
+  g.clearRect(0, 0, cv.width, cv.height);
+  g.lineWidth = devicePixelRatio;
+  g.strokeStyle = '#2f3a48';
+  for (const f of G.divisions.features) {
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
+    for (const poly of polys) for (const ring of poly) { g.beginPath(); ring.forEach(([lo, la], i) => { const [x, y] = xy(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
+  }
+  const s = Math.max(1, Math.min(3, view.z/4000)) * devicePixelRatio;
+  g.globalAlpha = .55;
+  for (const p of P) { const [x, y] = xy(p.lon, p.lat); if (x < 0 || y < 0 || x > cv.width || y > cv.height) continue; g.fillStyle = p.col; g.fillRect(x, y, s, s); }
+  g.globalAlpha = 1; dotKey = key; return dotLayer;
+}
+
+function draw() {
+  cx.fillStyle = '#0e1116'; cx.fillRect(0, 0, cv.width, cv.height);
+  cx.drawImage(drawDots(), 0, 0);
+  const d = devicePixelRatio;
+  if (venue) for (const p of pins) { const [x1, y1] = xy(venue.lon, venue.lat), [x2, y2] = xy(p.lon, p.lat); cx.strokeStyle = '#ffb40088'; cx.lineWidth = 2*d; cx.setLineDash([6*d, 5*d]); cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); }
+  cx.setLineDash([]);
+  cx.font = `600 ${13*d}px Figtree, sans-serif`;
+  for (const p of pins) pin(p, '#ffb400', 8*d, p.name);
+  if (venue) pin(venue, '#00c2a8', 12*d, venue.name, true);
+}
+function pin(p, fill, r, label, big) {
+  const d = devicePixelRatio, [x, y] = xy(p.lon, p.lat);
+  if (big) { cx.fillStyle = '#00c2a844'; cx.beginPath(); cx.arc(x, y, r*2.2, 0, 7); cx.fill(); }
+  cx.fillStyle = fill; cx.strokeStyle = '#0e1116'; cx.lineWidth = 3*d; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.stroke();
+  const t = label.length > 28 ? label.slice(0, 27) + '…' : label, w = cx.measureText(t).width;
+  cx.fillStyle = '#0e1116dd'; cx.fillRect(x + r + 4*d, y - 10*d, w + 10*d, 20*d);
+  cx.fillStyle = '#eef2f6'; cx.fillText(t, x + r + 9*d, y + 4.5*d);
+}
+
+let anim = 0;
+function fly(to, dur = 700) {
+  const from = {...view}, t0 = performance.now(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cancelAnimationFrame(anim);
+  const step = now => { const k = reduce ? 1 : Math.min(1, (now - t0)/dur), e = k < .5 ? 2*k*k : 1 - (-2*k + 2)**2/2;
+    view = {lon: from.lon + (to.lon - from.lon)*e, lat: from.lat + (to.lat - from.lat)*e, z: Math.exp(Math.log(from.z) + (Math.log(to.z) - Math.log(from.z))*e)};
+    draw(); if (k < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+function frame(pts) {
+  const lons = pts.map(p => p.lon), lats = pts.map(p => p.lat), w = cv.clientWidth, h = cv.clientHeight;
+  const dl = Math.max(.004, Math.max(...lons) - Math.min(...lons)), da = Math.max(.003, Math.max(...lats) - Math.min(...lats));
+  fly({lon: (Math.max(...lons) + Math.min(...lons))/2, lat: (Math.max(...lats) + Math.min(...lats))/2, z: Math.min(90000, (w - 160)/dl, (h - 120)/(da/K))}, 900);
+}
+
+new ResizeObserver(() => { cv.width = cv.clientWidth*devicePixelRatio; cv.height = cv.clientHeight*devicePixelRatio; dotKey = ''; draw(); }).observe(cv);
+let drag = null, pts = new Map();
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = {x: e.clientX, y: e.clientY, v: {...view}}; });
+cv.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2) { const [a, b] = [...pts.values()], [pa] = [prev]; const dNow = Math.hypot(a[0]-b[0], a[1]-b[1]); const other = [...pts.entries()].find(([id]) => id !== e.pointerId)[1]; const dPrev = Math.hypot(pa[0]-other[0], pa[1]-other[1]); if (dPrev > 0) { view.z = Math.min(200000, Math.max(800, view.z*dNow/dPrev)); draw(); } return; }
+  if (drag) { view.lon = drag.v.lon - (e.clientX - drag.x)/view.z; view.lat = drag.v.lat + (e.clientY - drag.y)/view.z*K; draw(); }
+});
+const up = e => { pts.delete(e.pointerId); drag = null; };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left - r.width/2, my = e.clientY - r.top - r.height/2;
+  const lon = view.lon + mx/view.z, lat = view.lat - my/view.z*K, f = Math.exp(-e.deltaY*.0015), z = Math.min(200000, Math.max(800, view.z*f));
+  view = {z, lon: lon - mx/z, lat: lat + my/z*K}; draw(); }, {passive: false});
+
+// Search over every Overture place: each query word must start a word in the name.
+const q = $('#q'), res = $('#res');
+let found = [];
+q.addEventListener('input', () => {
+  const t = norm(q.value).split(' ').filter(Boolean);
+  found = t.length && q.value.length > 1 ? P.filter((p, i) => t.every(w => words[i].some(x => x.startsWith(w)))).sort((a, b) => a.name.length - b.name.length).slice(0, 10) : [];
+  res.innerHTML = found.map((p, i) => `<li><button data-i="${i}">${esc(p.name)}<small>${esc(nice(p.cat))} · ${esc(p.addr)}</small></button></li>`).join('');
+});
+res.addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(found[+b.dataset.i]); });
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && found[0]) select(found[0]); if (e.key === 'Escape') res.innerHTML = ''; });
+
+function select(p) {
+  const t0 = performance.now();
+  res.innerHTML = ''; q.value = p.name; venue = p; pins = [];
+  // Phase 1: the pin, from the local Overture data, no network.
+  fly({lon: p.lon, lat: p.lat, z: Math.max(view.z, 30000)});
+  const pinMs = Math.max(1, Math.round(performance.now() - t0));
+  render(p, null, pinMs);
+  // Phase 2: the Tavily knowledge graph (captured from the live app; nearby Overture places otherwise).
+  setTimeout(() => {
+    const cap = G.graphs.find(g => g.mode !== 'offline' && g.venue && norm(g.venue.name) === norm(p.name) && km(g.venue, p) < .3);
+    const g = cap ?? offline(p);
+    pins = g.related.filter(r => r.place).map(r => ({...r.place, name: r.name}));
+    render(p, g, pinMs, cap ? g.ms : null);
+    if (pins.length) frame([p, ...pins]); else draw();
+  }, 650);
+}
+function offline(p) {
+  const seen = new Set([p.cat]), rel = [];
+  for (const o of P.filter(o => Math.abs(o.lon - p.lon) < .015 && Math.abs(o.lat - p.lat) < .015).sort((a, b) => km(p, a) - km(p, b))) {
+    if (seen.has(o.cat) || norm(o.name) === norm(p.name)) continue; seen.add(o.cat);
+    rel.push({name: o.name, relation: 'nearby', reason: nice(o.cat), sources: [], place: {...o, km: Math.round(km(p, o)*10)/10}});
+    if (rel.length >= 6) break;
+  }
+  return {mode: 'demo', summary: 'Live Tavily expansion runs in the local app. Here it shows nearby Overture places of different kinds.', facts: [], related: rel, sources: []};
+}
+function render(p, g, pinMs, graphMs) {
+  const st = (n, s, l, d) => `<div class="step" data-s="${s}"><b>${s === 'done' ? '✓' : n}</b><div><strong>${l}</strong><small>${esc(d)}</small></div></div>`;
+  let h = `<div class="steps">${st(1, 'done', 'Pin from Overture Maps', `${pinMs} ms · local data, no network`)}${
+    st(2, g ? 'done' : 'busy', 'Tavily knowledge graph', g ? (graphMs ? `${(graphMs/1000).toFixed(1)} s live · ${g.sources.length} sources · ${g.mode}` : 'demo data in this page') : 'searching the web…')}</div>`;
+  h += `<div class="card"><h2>${esc(p.name)}</h2><p class="mut">${esc(nice(p.cat))} · ${esc(p.addr)}</p>${g?.summary ? `<p>${esc(g.summary)}</p>` : ''}${
+    (g?.facts ?? []).map(f => `<p>${esc(f.text)} ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noreferrer">source</a>` : ''}</p>`).join('')}</div>`;
+  if (g && g.related.length) {
+    const n = g.related.slice(0, 8), W = 360, H = 260, c = [W/2, H/2];
+    h += `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Knowledge graph">${n.map((r, i) => { const a = i/n.length*Math.PI*2 - Math.PI/2, x = c[0] + Math.cos(a)*130, y = c[1] + Math.sin(a)*92;
+      return `<line x1="${c[0]}" y1="${c[1]}" x2="${x}" y2="${y}" stroke="#2a313d"/><text x="${(c[0]+x)/2}" y="${(c[1]+y)/2 - 3}" fill="#9aa6b4" font-size="9" text-anchor="middle">${esc(r.relation)}</text><circle cx="${x}" cy="${y}" r="7" fill="${r.place ? '#ffb400' : '#6b7685'}"/><text x="${x}" y="${y + (y > c[1] ? 20 : -12)}" fill="#eef2f6" font-size="10.5" text-anchor="middle">${esc(r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name)}</text>`; }).join('')}<circle cx="${c[0]}" cy="${c[1]}" r="12" fill="#00c2a8"/></svg>`;
+    h += `<h3>Suggested next stops</h3><div class="chips">${n.map((r, i) => `<button class="chip${r.place ? ' pin' : ''}" data-r="${i}" title="${esc(r.reason)}">${esc(r.name)}<em>${esc(r.relation)}${r.place ? ' · ' + r.place.km + ' km' : ''}</em></button>`).join('')}</div>`;
+  }
+  if (g?.sources.length) h += `<details><summary>${g.sources.length} sources from Tavily</summary><ol>${g.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title)}</a></li>`).join('')}</ol></details>`;
+  $('#out').innerHTML = h;
+  $('#out').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const pl = g.related[+b.dataset.r].place; if (pl) fly({lon: pl.lon, lat: pl.lat, z: 60000}); });
+}
+
+(async () => {
+  const [pr, gr] = await Promise.all([fetch('places.json'), fetch('graphs.json')]);
+  const d = await pr.json(); G = await gr.json();
+  const [ox, oy] = d.origin;
+  P = d.rows.map(([name, c, x, y, addr]) => { const cat = d.cats[c]; return {name, cat, addr, lon: ox + x/1e5, lat: oy + y/1e5, col: color(cat)}; });
+  words = P.map(p => norm(p.name).split(' '));
+  q.placeholder = `Search ${P.length.toLocaleString()} Miami places…`;
+  $('#quick').innerHTML = G.graphs.map((g, i) => `<button class="chip" data-g="${i}">${esc(g.venue.name)}</button>`).join('');
+  $('#quick').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; const v = G.graphs[+b.dataset.g].venue; select(P.find(p => p.name === v.name && km(p, v) < .3) ?? {...v, cat: v.category, addr: v.address}); };
+  if (G.graphs.some(g => g.mode !== 'offline')) $('#foot').textContent += ` Web results captured from Tavily on ${new Date(G.captured).toLocaleDateString()}.`;
+  dotKey = ''; draw();
+})();
+}
+</script>
+</body>
+</html>
