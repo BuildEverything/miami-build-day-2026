@@ -1,0 +1,6996 @@
+{
+  "manifest_version": "1.0.0",
+  "raw_size_px": [
+    1536,
+    1024
+  ],
+  "sheet_size_px": [
+    1536,
+    1280
+  ],
+  "summary": {
+    "cells": 120,
+    "raw_offset_exceeds_tolerance": 116,
+    "raw_would_cross_uniform_slice": 17,
+    "sheet_geometry_pass": 120,
+    "absent": 0,
+    "clipped": 0,
+    "centering_failures": 0,
+    "minimum_padding_px": 16,
+    "max_axis_offset_px": 2.5,
+    "max_axis_offset_at_24": 0.5,
+    "amber_missing": 1,
+    "recognition_cautions": 3,
+    "detail_differences": 13,
+    "without_flag": 103
+  },
+  "method": {
+    "source": "The single generated raster has 12 columns and 10 unevenly spaced rows. Compare raw positions against an equal 128 × 102.4 grid. The sheet uses measured whitespace and uniformly scaled SVG viewports, preserving the original aspect ratio of every glyph.",
+    "geometry": "A pixel is foreground if red or green exceeds 95 of 255. Offset is the signed difference between the bounding box midpoint and cell center, in pixels. Right and down are positive. A half pixel per axis at 24 px is the review tolerance. A pass also requires 16 px of clear space at 128 px, 3 px at 24 px, no edge contact and positive clearance inside the source viewport.",
+    "color": "An amber-like pixel has red above 150, green above 75 and red minus blue above 65. The raster contains hue and weight variation. The color counts test presence only, not exact hex matching.",
+    "appearance": "Visual review against the manifest at sheet and display size. Flags distinguish a missing accent, possible misreading at 24 px and differences in drawing details. Pass means no individual issue flagged. Global color variation applies throughout.",
+    "fields": "Box is [left, top, width, height]. Offset is [dx, dy]. Num counts foreground pixels. Raw offsets use native pixels. The file sheet is the 128 px cell test. Display uses a 288 × 240 rendering of the atlas."
+  },
+  "cells": [
+    {
+      "row": 1,
+      "column": 1,
+      "id": "place",
+      "label": "Place",
+      "description": "Hollow teardrop pin with an amber ring in its head.",
+      "group": "map",
+      "raw": {
+        "offset": [
+          10,
+          3.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1635,
+        "amber": 322,
+        "teal": 1191,
+        "edgePixels": 0,
+        "minPadding": 25,
+        "offset": [
+          0,
+          1.5
+        ],
+        "box": [
+          36,
+          28,
+          56,
+          75
+        ]
+      },
+      "display": {
+        "num": 66,
+        "amber": 8,
+        "teal": 46,
+        "edgePixels": 0,
+        "minPadding": 5,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          7,
+          5,
+          10,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "id": "my-location",
+      "label": "My location",
+      "description": "Circular target with four short outer ticks and a solid amber center dot.",
+      "group": "map",
+      "raw": {
+        "offset": [
+          7,
+          3.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1791,
+        "amber": 254,
+        "teal": 1521,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          23,
+          25,
+          82,
+          79
+        ]
+      },
+      "display": {
+        "num": 75,
+        "amber": 9,
+        "teal": 63,
+        "edgePixels": 0,
+        "minPadding": 5,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          5,
+          14,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "id": "restaurant",
+      "label": "Restaurant",
+      "description": "Upright three-tine fork beside an amber dinner knife.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          6.5,
+          1.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1991,
+        "amber": 892,
+        "teal": 1078,
+        "edgePixels": 0,
+        "minPadding": 25,
+        "offset": [
+          0.5,
+          1.5
+        ],
+        "box": [
+          33,
+          28,
+          63,
+          75
+        ]
+      },
+      "display": {
+        "num": 77,
+        "amber": 26,
+        "teal": 41,
+        "edgePixels": 0,
+        "minPadding": 5,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          6,
+          5,
+          12,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "id": "cafe",
+      "label": "Café and coffee",
+      "description": "Low cup with a loop handle and one amber curl of steam.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          9,
+          0.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1717,
+        "amber": 305,
+        "teal": 1388,
+        "edgePixels": 0,
+        "minPadding": 21,
+        "offset": [
+          0,
+          -1.5
+        ],
+        "box": [
+          25,
+          21,
+          78,
+          83
+        ]
+      },
+      "display": {
+        "num": 70,
+        "amber": 6,
+        "teal": 55,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          14,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "id": "bakery",
+      "label": "Bakery",
+      "description": "Domed bread loaf with two amber diagonal scores.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          1.5,
+          10.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1854,
+        "amber": 238,
+        "teal": 1583,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          17,
+          40,
+          95,
+          49
+        ]
+      },
+      "display": {
+        "num": 83,
+        "amber": 5,
+        "teal": 73,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          7,
+          18,
+          10
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "id": "pizza",
+      "label": "Pizza",
+      "description": "Point-down triangular slice with a curved crust and two amber toppings.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          1,
+          2.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2132,
+        "amber": 322,
+        "teal": 1788,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          2
+        ],
+        "box": [
+          27,
+          26,
+          74,
+          80
+        ]
+      },
+      "display": {
+        "num": 84,
+        "amber": 10,
+        "teal": 71,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          5,
+          5,
+          14,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "id": "burger",
+      "label": "Burgers and fast food",
+      "description": "Domed top bun over a thick amber patty and a flat bottom bun.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          0,
+          3.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3538,
+        "amber": 1265,
+        "teal": 2237,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          24,
+          26,
+          80,
+          75
+        ]
+      },
+      "display": {
+        "num": 126,
+        "amber": 44,
+        "teal": 78,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "id": "sandwich",
+      "label": "Sandwiches",
+      "description": "Long diagonal baguette split by an amber zigzag filling.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          -3,
+          0.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2063,
+        "amber": 491,
+        "teal": 1495,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          20,
+          27,
+          88,
+          74
+        ]
+      },
+      "display": {
+        "num": 80,
+        "amber": 14,
+        "teal": 59,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "recognition",
+      "note": "The long roll and zigzag filling look like a hot dog with mustard.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "id": "sushi",
+      "label": "Sushi",
+      "description": "Rounded rice block under an overhanging amber fish slice with a central teal band.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          -3.5,
+          4.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2832,
+        "amber": 931,
+        "teal": 1739,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          20,
+          36,
+          89,
+          56
+        ]
+      },
+      "display": {
+        "num": 102,
+        "amber": 27,
+        "teal": 60,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          7,
+          16,
+          10
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "id": "seafood",
+      "label": "Seafood",
+      "description": "Side-view fish with a forked tail and an amber eye.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          -4,
+          4.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1786,
+        "amber": 125,
+        "teal": 1644,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          17,
+          38,
+          95,
+          52
+        ]
+      },
+      "display": {
+        "num": 75,
+        "amber": 3,
+        "teal": 69,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          7,
+          18,
+          10
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 11,
+      "id": "ice-cream",
+      "label": "Ice cream and frozen desserts",
+      "description": "One round amber scoop on a pointed cone.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          -6,
+          1.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2201,
+        "amber": 1277,
+        "teal": 834,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0,
+          2.5
+        ],
+        "box": [
+          39,
+          24,
+          50,
+          85
+        ]
+      },
+      "display": {
+        "num": 84,
+        "amber": 41,
+        "teal": 31,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          7,
+          4,
+          10,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 1,
+      "column": 12,
+      "id": "juice-bar",
+      "label": "Juice and smoothies",
+      "description": "Tall tapered glass with a bent straw and an amber citrus wedge on the rim.",
+      "group": "food",
+      "raw": {
+        "offset": [
+          -1,
+          1.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2102,
+        "amber": 527,
+        "teal": 1552,
+        "edgePixels": 0,
+        "minPadding": 21,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          24,
+          22,
+          80,
+          85
+        ]
+      },
+      "display": {
+        "num": 88,
+        "amber": 15,
+        "teal": 65,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          15,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": true,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "id": "bar",
+      "label": "Bar and pub",
+      "description": "Straight-sided mug with a square handle and an amber foam crown.",
+      "group": "nightlife",
+      "raw": {
+        "offset": [
+          8.5,
+          -0.1
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2207,
+        "amber": 565,
+        "teal": 1604,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          25,
+          27,
+          79,
+          75
+        ]
+      },
+      "display": {
+        "num": 82,
+        "amber": 19,
+        "teal": 58,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          5,
+          5,
+          15,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "id": "cocktail-bar",
+      "label": "Cocktail bar and lounge",
+      "description": "Wide triangular stemmed glass with an amber olive on a pick.",
+      "group": "nightlife",
+      "raw": {
+        "offset": [
+          7,
+          2.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1957,
+        "amber": 283,
+        "teal": 1654,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          1
+        ],
+        "box": [
+          22,
+          25,
+          84,
+          80
+        ]
+      },
+      "display": {
+        "num": 92,
+        "amber": 9,
+        "teal": 80,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "id": "nightclub",
+      "label": "Nightclub and DJ",
+      "description": "Over-ear headphones with two block ear pads and an amber sound wave between them.",
+      "group": "nightlife",
+      "raw": {
+        "offset": [
+          6.5,
+          2.9
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2576,
+        "amber": 444,
+        "teal": 2076,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          0.5,
+          -0.5
+        ],
+        "box": [
+          18,
+          27,
+          93,
+          73
+        ]
+      },
+      "display": {
+        "num": 112,
+        "amber": 14,
+        "teal": 92,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "id": "arts",
+      "label": "Arts and culture",
+      "description": "Kidney-shaped artist palette with a thumb hole and two amber paint dots.",
+      "group": "arts",
+      "raw": {
+        "offset": [
+          3,
+          4.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2015,
+        "amber": 320,
+        "teal": 1655,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0,
+          1
+        ],
+        "box": [
+          20,
+          27,
+          88,
+          76
+        ]
+      },
+      "display": {
+        "num": 77,
+        "amber": 10,
+        "teal": 63,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "detail",
+      "note": "The palette has the two paint dots but no separate thumb hole.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "id": "art-gallery",
+      "label": "Art gallery",
+      "description": "Landscape frame with one angular mountain and an amber sun.",
+      "group": "arts",
+      "raw": {
+        "offset": [
+          1.5,
+          3.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2977,
+        "amber": 281,
+        "teal": 2686,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          20,
+          30,
+          89,
+          68
+        ]
+      },
+      "display": {
+        "num": 100,
+        "amber": 7,
+        "teal": 90,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          4,
+          6,
+          17,
+          13
+        ]
+      },
+      "status": "detail",
+      "note": "The frame contains two mountain peaks instead of one.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "id": "museum",
+      "label": "Museum",
+      "description": "Triangular pediment over three columns and a single amber base.",
+      "group": "arts",
+      "raw": {
+        "offset": [
+          0.5,
+          3.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2694,
+        "amber": 719,
+        "teal": 1933,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0.5,
+          -1
+        ],
+        "box": [
+          21,
+          23,
+          87,
+          80
+        ]
+      },
+      "display": {
+        "num": 108,
+        "amber": 16,
+        "teal": 83,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "id": "cinema",
+      "label": "Cinema",
+      "description": "Film clapperboard with a raised top bar and two amber diagonal stripes.",
+      "group": "arts",
+      "raw": {
+        "offset": [
+          -0.5,
+          2.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3034,
+        "amber": 332,
+        "teal": 2669,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          21,
+          24,
+          87,
+          80
+        ]
+      },
+      "display": {
+        "num": 126,
+        "amber": 9,
+        "teal": 114,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          16
+        ]
+      },
+      "status": "detail",
+      "note": "The clapperboard has three diagonal amber stripes instead of two.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "id": "live-music",
+      "label": "Live music",
+      "description": "Two joined musical notes with amber noteheads.",
+      "group": "arts",
+      "raw": {
+        "offset": [
+          -1.5,
+          3.9
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2160,
+        "amber": 819,
+        "teal": 1253,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          -0.5,
+          0.5
+        ],
+        "box": [
+          24,
+          27,
+          79,
+          75
+        ]
+      },
+      "display": {
+        "num": 72,
+        "amber": 26,
+        "teal": 36,
+        "edgePixels": 0,
+        "minPadding": 5,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          5,
+          14,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "id": "theater",
+      "label": "Theater and performing arts",
+      "description": "Single tapered theater mask with slanted eyes and an amber smile.",
+      "group": "arts",
+      "raw": {
+        "offset": [
+          -4.5,
+          5.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2128,
+        "amber": 216,
+        "teal": 1892,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0.5,
+          1
+        ],
+        "box": [
+          24,
+          26,
+          81,
+          78
+        ]
+      },
+      "display": {
+        "num": 82,
+        "amber": 8,
+        "teal": 74,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "id": "historic-site",
+      "label": "Historic site",
+      "description": "Single broken classical column with a slanted amber fracture at the top.",
+      "group": "arts",
+      "raw": {
+        "offset": [
+          -5.5,
+          2.9
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2510,
+        "amber": 252,
+        "teal": 2203,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          32,
+          25,
+          65,
+          79
+        ]
+      },
+      "display": {
+        "num": 97,
+        "amber": 7,
+        "teal": 85,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          6,
+          5,
+          12,
+          15
+        ]
+      },
+      "status": "detail",
+      "note": "The column has a tilted cap. The break in the stone is hard to see.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 11,
+      "id": "attraction",
+      "label": "Visitor attraction",
+      "description": "Ferris wheel on a triangular stand with four small gondolas and an amber hub.",
+      "group": "arts",
+      "raw": {
+        "offset": [
+          -5.5,
+          1.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3180,
+        "amber": 525,
+        "teal": 2497,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          21,
+          18,
+          87,
+          92
+        ]
+      },
+      "display": {
+        "num": 125,
+        "amber": 16,
+        "teal": 101,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          3,
+          16,
+          18
+        ]
+      },
+      "status": "detail",
+      "note": "Three gondolas are visible instead of four.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 2,
+      "column": 12,
+      "id": "events",
+      "label": "Events and party planning",
+      "description": "Two-tab calendar with a single amber star on the page.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          -5,
+          2.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3053,
+        "amber": 469,
+        "teal": 2560,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          22,
+          24,
+          84,
+          80
+        ]
+      },
+      "display": {
+        "num": 138,
+        "amber": 16,
+        "teal": 117,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "id": "shopping",
+      "label": "Shopping",
+      "description": "Shopping bag with a broad base and a single amber loop handle.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          8,
+          2
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2253,
+        "amber": 615,
+        "teal": 1582,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          25,
+          23,
+          78,
+          82
+        ]
+      },
+      "display": {
+        "num": 89,
+        "amber": 21,
+        "teal": 61,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          14,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "id": "grocery",
+      "label": "Groceries and markets",
+      "description": "Sloped shopping cart with a short handle and two amber wheels.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          5,
+          6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1943,
+        "amber": 398,
+        "teal": 1524,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          17,
+          26,
+          94,
+          76
+        ]
+      },
+      "display": {
+        "num": 75,
+        "amber": 13,
+        "teal": 58,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "id": "convenience-store",
+      "label": "Convenience store",
+      "description": "Small storefront with a scalloped amber awning and a doorway.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          7,
+          4.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3363,
+        "amber": 1009,
+        "teal": 2256,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          18,
+          26,
+          92,
+          77
+        ]
+      },
+      "display": {
+        "num": 127,
+        "amber": 31,
+        "teal": 79,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "id": "clothing",
+      "label": "Clothing and fashion",
+      "description": "Short-sleeved shirt with an amber curved neckline.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          5,
+          4.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1998,
+        "amber": 264,
+        "teal": 1695,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          17,
+          26,
+          94,
+          77
+        ]
+      },
+      "display": {
+        "num": 70,
+        "amber": 8,
+        "teal": 60,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "id": "shoes",
+      "label": "Shoes",
+      "description": "Side-view sneaker with a raised heel and an amber sole.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          1.5,
+          10.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2218,
+        "amber": 662,
+        "teal": 1539,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0.5,
+          -0.5
+        ],
+        "box": [
+          17,
+          37,
+          95,
+          53
+        ]
+      },
+      "display": {
+        "num": 108,
+        "amber": 18,
+        "teal": 73,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          7,
+          18,
+          10
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "id": "jewelry",
+      "label": "Jewelry",
+      "description": "Faceted gemstone with a flat crown and an amber inverted triangle at its center.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          1,
+          4.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2463,
+        "amber": 569,
+        "teal": 1861,
+        "edgePixels": 0,
+        "minPadding": 21,
+        "offset": [
+          0,
+          1.5
+        ],
+        "box": [
+          21,
+          27,
+          86,
+          77
+        ]
+      },
+      "display": {
+        "num": 95,
+        "amber": 18,
+        "teal": 72,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "id": "furniture",
+      "label": "Furniture and home décor",
+      "description": "Front-facing armchair with rolled arms and an amber seat cushion.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          0,
+          3.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2834,
+        "amber": 511,
+        "teal": 2273,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          16,
+          24,
+          96,
+          80
+        ]
+      },
+      "display": {
+        "num": 105,
+        "amber": 13,
+        "teal": 84,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          3,
+          4,
+          18,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "id": "electronics",
+      "label": "Electronics",
+      "description": "Wide monitor with a central stem and an amber foot.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          -0.5,
+          6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2566,
+        "amber": 332,
+        "teal": 2182,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          16,
+          27,
+          96,
+          74
+        ]
+      },
+      "display": {
+        "num": 95,
+        "amber": 8,
+        "teal": 77,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "id": "mobile-phone",
+      "label": "Mobile phones",
+      "description": "Upright rounded smartphone with an amber earpiece slot.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          -4.5,
+          5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2051,
+        "amber": 175,
+        "teal": 1869,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          36,
+          22,
+          57,
+          84
+        ]
+      },
+      "display": {
+        "num": 72,
+        "amber": 4,
+        "teal": 64,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          7,
+          4,
+          10,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "id": "florist",
+      "label": "Flowers and gifts",
+      "description": "Five-petal flower with an amber center, short stem and one leaf.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          -6.5,
+          4.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2155,
+        "amber": 226,
+        "teal": 1915,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          30,
+          21,
+          69,
+          87
+        ]
+      },
+      "display": {
+        "num": 82,
+        "amber": 7,
+        "teal": 73,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          6,
+          4,
+          13,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 11,
+      "id": "hardware",
+      "label": "Hardware and building supplies",
+      "description": "Claw hammer tilted diagonally with an amber grip.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          -6.5,
+          4.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2098,
+        "amber": 930,
+        "teal": 1139,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          24,
+          21,
+          81,
+          87
+        ]
+      },
+      "display": {
+        "num": 81,
+        "amber": 30,
+        "teal": 46,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 3,
+      "column": 12,
+      "id": "liquor-store",
+      "label": "Wine and spirits",
+      "description": "Tall narrow-neck bottle with a broad blank amber band.",
+      "group": "shopping",
+      "raw": {
+        "offset": [
+          -5,
+          4.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2668,
+        "amber": 1136,
+        "teal": 1370,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          37,
+          20,
+          54,
+          87
+        ]
+      },
+      "display": {
+        "num": 94,
+        "amber": 40,
+        "teal": 45,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          7,
+          4,
+          10,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "id": "health",
+      "label": "Health care",
+      "description": "Equal-armed medical cross with a small amber disc at its center.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          8,
+          7.6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2230,
+        "amber": 247,
+        "teal": 1969,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          24,
+          24,
+          80,
+          80
+        ]
+      },
+      "display": {
+        "num": 86,
+        "amber": 7,
+        "teal": 74,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "id": "hospital",
+      "label": "Hospital",
+      "description": "Tall hospital block with low side wings and an amber cross above the door.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          7,
+          7.6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3268,
+        "amber": 298,
+        "teal": 2946,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0,
+          -1
+        ],
+        "box": [
+          18,
+          23,
+          92,
+          80
+        ]
+      },
+      "display": {
+        "num": 121,
+        "amber": 9,
+        "teal": 108,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          3,
+          4,
+          18,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "id": "clinic",
+      "label": "Doctor and outpatient clinic",
+      "description": "U-shaped stethoscope with a curved tube and round amber chest piece.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          7.5,
+          7.6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1754,
+        "amber": 373,
+        "teal": 1365,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          28,
+          23,
+          73,
+          82
+        ]
+      },
+      "display": {
+        "num": 69,
+        "amber": 13,
+        "teal": 55,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          14,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "id": "dentist",
+      "label": "Dental care",
+      "description": "Single molar with two splayed roots and a short amber crown highlight.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          2,
+          7.6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2191,
+        "amber": 262,
+        "teal": 1903,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0,
+          1
+        ],
+        "box": [
+          25,
+          25,
+          78,
+          80
+        ]
+      },
+      "display": {
+        "num": 82,
+        "amber": 7,
+        "teal": 70,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          5,
+          5,
+          14,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "id": "pharmacy",
+      "label": "Pharmacy",
+      "description": "Large diagonal capsule divided across the middle with one amber half.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          2.5,
+          7.6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2863,
+        "amber": 1219,
+        "teal": 1600,
+        "edgePixels": 0,
+        "minPadding": 21,
+        "offset": [
+          1.5,
+          -1
+        ],
+        "box": [
+          24,
+          23,
+          83,
+          80
+        ]
+      },
+      "display": {
+        "num": 109,
+        "amber": 45,
+        "teal": 64,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          -0.5
+        ],
+        "box": [
+          5,
+          4,
+          15,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "id": "cardiology",
+      "label": "Cardiology",
+      "description": "Heart outline crossed by one amber heartbeat spike.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          1.5,
+          8.1
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2445,
+        "amber": 637,
+        "teal": 1736,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0.5,
+          1.5
+        ],
+        "box": [
+          19,
+          25,
+          91,
+          81
+        ]
+      },
+      "display": {
+        "num": 95,
+        "amber": 21,
+        "teal": 67,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "id": "mental-health",
+      "label": "Mental health and counseling",
+      "description": "Side profile of a head with a loose amber spiral inside.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          -3,
+          6.6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2683,
+        "amber": 960,
+        "teal": 1656,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0,
+          1
+        ],
+        "box": [
+          22,
+          20,
+          84,
+          90
+        ]
+      },
+      "display": {
+        "num": 101,
+        "amber": 33,
+        "teal": 60,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          17
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "id": "physical-therapy",
+      "label": "Physical therapy and rehabilitation",
+      "description": "Side-view bent knee with an amber joint and a short curved motion line.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          1.5,
+          7.6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 1965,
+        "amber": 477,
+        "teal": 1364,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          29,
+          20,
+          71,
+          88
+        ]
+      },
+      "display": {
+        "num": 80,
+        "amber": 15,
+        "teal": 55,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          14,
+          16
+        ]
+      },
+      "status": "detail",
+      "note": "The bent joint has two motion marks instead of one.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "id": "pediatrics",
+      "label": "Pediatrics",
+      "description": "Round baby face with dot eyes and a single amber curl above the forehead.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          -4.5,
+          7.1
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1965,
+        "amber": 310,
+        "teal": 1627,
+        "edgePixels": 0,
+        "minPadding": 21,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          22,
+          25,
+          85,
+          79
+        ]
+      },
+      "display": {
+        "num": 76,
+        "amber": 10,
+        "teal": 63,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "id": "eyecare",
+      "label": "Eye care and eyewear",
+      "description": "Two round eyeglass lenses linked by a short amber bridge.",
+      "group": "health",
+      "raw": {
+        "offset": [
+          -5.5,
+          7.1
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1629,
+        "amber": 155,
+        "teal": 1441,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          17,
+          44,
+          95,
+          40
+        ]
+      },
+      "display": {
+        "num": 74,
+        "amber": 4,
+        "teal": 68,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          8,
+          18,
+          8
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 11,
+      "id": "pet-care",
+      "label": "Pet care and supplies",
+      "description": "Large paw pad beneath four separate amber toe pads.",
+      "group": "pets",
+      "raw": {
+        "offset": [
+          -5,
+          9.6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2425,
+        "amber": 1247,
+        "teal": 1114,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          23,
+          25,
+          82,
+          78
+        ]
+      },
+      "display": {
+        "num": 92,
+        "amber": 43,
+        "teal": 44,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 4,
+      "column": 12,
+      "id": "veterinarian",
+      "label": "Veterinarian",
+      "description": "Pointed-eared cat head outline enclosing an amber medical cross.",
+      "group": "pets",
+      "raw": {
+        "offset": [
+          -5.5,
+          8.6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2411,
+        "amber": 423,
+        "teal": 1939,
+        "edgePixels": 0,
+        "minPadding": 21,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          22,
+          23,
+          85,
+          82
+        ]
+      },
+      "display": {
+        "num": 98,
+        "amber": 14,
+        "teal": 81,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "id": "services",
+      "label": "Professional services",
+      "description": "Wide briefcase with a raised handle, horizontal seam and amber clasp.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          7.5,
+          7.7
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2942,
+        "amber": 178,
+        "teal": 2699,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          19,
+          26,
+          91,
+          77
+        ]
+      },
+      "display": {
+        "num": 120,
+        "amber": 6,
+        "teal": 108,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "id": "legal",
+      "label": "Legal services",
+      "description": "Balanced scales with a central post and two amber hanging pans.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          7.5,
+          8.7
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2856,
+        "amber": 788,
+        "teal": 1987,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          18,
+          24,
+          93,
+          81
+        ]
+      },
+      "display": {
+        "num": 113,
+        "amber": 24,
+        "teal": 80,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          4,
+          18,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "id": "office",
+      "label": "Business office",
+      "description": "Swivel office chair in profile with a raised back, amber seat and splayed base.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          8,
+          8.7
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2168,
+        "amber": 295,
+        "teal": 1802,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          31,
+          23,
+          66,
+          83
+        ]
+      },
+      "display": {
+        "num": 87,
+        "amber": 13,
+        "teal": 69,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          6,
+          4,
+          12,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "id": "consulting",
+      "label": "Business consulting",
+      "description": "Two offset speech bubbles with opposing tails, the smaller one amber.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          2,
+          10.7
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2129,
+        "amber": 862,
+        "teal": 1173,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          19,
+          28,
+          90,
+          73
+        ]
+      },
+      "display": {
+        "num": 89,
+        "amber": 28,
+        "teal": 54,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "id": "technology",
+      "label": "Software and IT",
+      "description": "Square microchip with two short pins on each side and an amber center square.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          0.5,
+          8.2
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3007,
+        "amber": 593,
+        "teal": 2374,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          21,
+          24,
+          87,
+          80
+        ]
+      },
+      "display": {
+        "num": 116,
+        "amber": 16,
+        "teal": 96,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          15
+        ]
+      },
+      "status": "detail",
+      "note": "The chip has three pins per side instead of two.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "id": "computer-repair",
+      "label": "Computer and IT repair",
+      "description": "Open laptop with a diagonal amber wrench on the screen.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          1,
+          9.7
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2856,
+        "amber": 493,
+        "teal": 2325,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          16,
+          31,
+          96,
+          66
+        ]
+      },
+      "display": {
+        "num": 105,
+        "amber": 17,
+        "teal": 85,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          6,
+          18,
+          12
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "id": "marketing",
+      "label": "Marketing and advertising",
+      "description": "Side-view megaphone with a handle and two amber sound rays.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          3,
+          11.7
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2094,
+        "amber": 383,
+        "teal": 1665,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          -0.5,
+          0
+        ],
+        "box": [
+          16,
+          32,
+          95,
+          64
+        ]
+      },
+      "display": {
+        "num": 84,
+        "amber": 11,
+        "teal": 70,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          6,
+          18,
+          12
+        ]
+      },
+      "status": "detail",
+      "note": "The megaphone has three sound rays instead of two.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "id": "printing",
+      "label": "Printing and copying",
+      "description": "Desktop printer with an upper paper feed and blank amber output sheet.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          -0.5,
+          8.2
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3209,
+        "amber": 342,
+        "teal": 2861,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          19,
+          23,
+          91,
+          82
+        ]
+      },
+      "display": {
+        "num": 152,
+        "amber": 9,
+        "teal": 131,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          4,
+          18,
+          16
+        ]
+      },
+      "status": "detail",
+      "note": "The output page has two amber lines instead of a blank amber face.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "id": "real-estate",
+      "label": "Real estate",
+      "description": "Simple pitched-roof house with a chimney and an amber front door.",
+      "group": "real-estate",
+      "raw": {
+        "offset": [
+          -4.5,
+          7.7
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2774,
+        "amber": 372,
+        "teal": 2380,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0.5,
+          -0.5
+        ],
+        "box": [
+          20,
+          25,
+          89,
+          77
+        ]
+      },
+      "display": {
+        "num": 107,
+        "amber": 12,
+        "teal": 91,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          17,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "id": "property-management",
+      "label": "Property management",
+      "description": "Two staggered residential towers with a shared base and an amber balcony.",
+      "group": "real-estate",
+      "raw": {
+        "offset": [
+          -3,
+          8.2
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3269,
+        "amber": 521,
+        "teal": 2720,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          0,
+          -1
+        ],
+        "box": [
+          17,
+          25,
+          94,
+          76
+        ]
+      },
+      "display": {
+        "num": 129,
+        "amber": 14,
+        "teal": 107,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 11,
+      "id": "architecture",
+      "label": "Architecture and design",
+      "description": "Open drafting compass with an amber pivot and a short arc below.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          -5,
+          3.7
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1740,
+        "amber": 400,
+        "teal": 1271,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          26,
+          22,
+          76,
+          83
+        ]
+      },
+      "display": {
+        "num": 70,
+        "amber": 8,
+        "teal": 50,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          14,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 5,
+      "column": 12,
+      "id": "engineering",
+      "label": "Engineering",
+      "description": "Six-tooth gear around an amber circular hub.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          -4,
+          8.2
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2514,
+        "amber": 509,
+        "teal": 1969,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          23,
+          23,
+          82,
+          82
+        ]
+      },
+      "display": {
+        "num": 100,
+        "amber": 20,
+        "teal": 76,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "id": "finance",
+      "label": "Financial services",
+      "description": "Folded wallet with an amber side tab and round snap.",
+      "group": "finance",
+      "raw": {
+        "offset": [
+          10,
+          5.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2770,
+        "amber": 549,
+        "teal": 2181,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          19,
+          29,
+          90,
+          71
+        ]
+      },
+      "display": {
+        "num": 116,
+        "amber": 12,
+        "teal": 91,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "id": "bank",
+      "label": "Bank and credit union",
+      "description": "Square vault door with a circular dial and amber three-spoke handle.",
+      "group": "finance",
+      "raw": {
+        "offset": [
+          7,
+          6.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3484,
+        "amber": 196,
+        "teal": 3220,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          22,
+          23,
+          84,
+          83
+        ]
+      },
+      "display": {
+        "num": 150,
+        "amber": 5,
+        "teal": 140,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "id": "atm",
+      "label": "ATM",
+      "description": "Horizontal machine slot dispensing a vertical banknote with an amber oval.",
+      "group": "finance",
+      "raw": {
+        "offset": [
+          7,
+          11.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2878,
+        "amber": 360,
+        "teal": 2494,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          0,
+          1
+        ],
+        "box": [
+          17,
+          29,
+          94,
+          72
+        ]
+      },
+      "display": {
+        "num": 124,
+        "amber": 11,
+        "teal": 108,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "id": "money-transfer",
+      "label": "Money transfer",
+      "description": "Two broad horizontal arrows pointing in opposite directions, lower arrow amber.",
+      "group": "finance",
+      "raw": {
+        "offset": [
+          4,
+          7.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1877,
+        "amber": 946,
+        "teal": 884,
+        "edgePixels": 0,
+        "minPadding": 25,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          25,
+          28,
+          78,
+          73
+        ]
+      },
+      "display": {
+        "num": 68,
+        "amber": 28,
+        "teal": 29,
+        "edgePixels": 0,
+        "minPadding": 5,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          5,
+          14,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "id": "insurance",
+      "label": "Insurance",
+      "description": "Pointed shield with one amber check mark.",
+      "group": "finance",
+      "raw": {
+        "offset": [
+          0.5,
+          6.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2026,
+        "amber": 354,
+        "teal": 1643,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          25,
+          22,
+          79,
+          84
+        ]
+      },
+      "display": {
+        "num": 80,
+        "amber": 11,
+        "teal": 67,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          15,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "id": "accounting",
+      "label": "Accounting and tax",
+      "description": "Upright calculator with a blank amber display and four round keys.",
+      "group": "finance",
+      "raw": {
+        "offset": [
+          1,
+          6.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3310,
+        "amber": 705,
+        "teal": 2556,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          27,
+          23,
+          74,
+          83
+        ]
+      },
+      "display": {
+        "num": 135,
+        "amber": 16,
+        "teal": 107,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          14,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "id": "mortgage",
+      "label": "Mortgages and home loans",
+      "description": "An amber coin with a cutout center under a wide roof peak with no walls.",
+      "group": "finance",
+      "raw": {
+        "offset": [
+          -1,
+          5.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1817,
+        "amber": 884,
+        "teal": 849,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          16,
+          24,
+          96,
+          79
+        ]
+      },
+      "display": {
+        "num": 64,
+        "amber": 27,
+        "teal": 29,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "id": "beauty",
+      "label": "Beauty and personal care",
+      "description": "Tilted oval hand mirror with a short handle and an amber reflection stroke.",
+      "group": "beauty",
+      "raw": {
+        "offset": [
+          -0.5,
+          7.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2021,
+        "amber": 324,
+        "teal": 1664,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          0.5,
+          1
+        ],
+        "box": [
+          32,
+          19,
+          65,
+          92
+        ]
+      },
+      "display": {
+        "num": 81,
+        "amber": 9,
+        "teal": 66,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          6,
+          4,
+          12,
+          17
+        ]
+      },
+      "status": "detail",
+      "note": "The hand mirror has two reflection strokes instead of one.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "id": "hair-salon",
+      "label": "Hair salon",
+      "description": "Open scissors with two loop handles and an amber pivot.",
+      "group": "beauty",
+      "raw": {
+        "offset": [
+          -4,
+          6.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2121,
+        "amber": 0,
+        "teal": 2121,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          24,
+          26,
+          80,
+          75
+        ]
+      },
+      "display": {
+        "num": 83,
+        "amber": 0,
+        "teal": 83,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "accent",
+      "note": "The scissors lack the amber pivot. No amber pixels were detected at either size.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "id": "barber",
+      "label": "Barber",
+      "description": "Capped cylindrical barber pole with two amber diagonal bands.",
+      "group": "beauty",
+      "raw": {
+        "offset": [
+          -3,
+          7.8
+        ],
+        "sourceViewportClearance": 4,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2771,
+        "amber": 783,
+        "teal": 1956,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          40,
+          17,
+          48,
+          94
+        ]
+      },
+      "display": {
+        "num": 106,
+        "amber": 24,
+        "teal": 71,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          8,
+          3,
+          9,
+          18
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 11,
+      "id": "nail-salon",
+      "label": "Nail salon",
+      "description": "Squat rounded polish bottle with a tall narrow amber cap.",
+      "group": "beauty",
+      "raw": {
+        "offset": [
+          -4,
+          6.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1996,
+        "amber": 942,
+        "teal": 1048,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          37,
+          22,
+          54,
+          84
+        ]
+      },
+      "display": {
+        "num": 72,
+        "amber": 32,
+        "teal": 39,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          7,
+          4,
+          10,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 6,
+      "column": 12,
+      "id": "spa",
+      "label": "Spa and massage",
+      "description": "Symmetric lotus with two outer petals and an upright amber center petal.",
+      "group": "beauty",
+      "raw": {
+        "offset": [
+          -7,
+          3.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2199,
+        "amber": 847,
+        "teal": 1294,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0,
+          -1
+        ],
+        "box": [
+          20,
+          29,
+          88,
+          68
+        ]
+      },
+      "display": {
+        "num": 81,
+        "amber": 24,
+        "teal": 45,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          6,
+          16,
+          12
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "id": "tattoo",
+      "label": "Tattoo and piercing",
+      "description": "Diagonal tattoo machine with a rectangular coil and a short amber tip.",
+      "group": "beauty",
+      "raw": {
+        "offset": [
+          12,
+          -0.1
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1823,
+        "amber": 303,
+        "teal": 1458,
+        "edgePixels": 0,
+        "minPadding": 21,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          21,
+          26,
+          86,
+          77
+        ]
+      },
+      "display": {
+        "num": 72,
+        "amber": 8,
+        "teal": 56,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "recognition",
+      "note": "The diagonal device can read as a syringe at 24 px.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "id": "laundry",
+      "label": "Laundry and dry cleaning",
+      "description": "Front-loading washing machine with an amber water wave inside a circular door.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          7.5,
+          0.4
+        ],
+        "sourceViewportClearance": 4,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3419,
+        "amber": 226,
+        "teal": 3166,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          27,
+          24,
+          75,
+          80
+        ]
+      },
+      "display": {
+        "num": 147,
+        "amber": 7,
+        "teal": 138,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          14,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "id": "employment",
+      "label": "Employment and recruiting",
+      "description": "Magnifying glass enclosing a head and shoulders with an amber head.",
+      "group": "services",
+      "raw": {
+        "offset": [
+          7.5,
+          -0.1
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2321,
+        "amber": 422,
+        "teal": 1877,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          25,
+          26,
+          79,
+          77
+        ]
+      },
+      "display": {
+        "num": 86,
+        "amber": 13,
+        "teal": 70,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          5,
+          5,
+          15,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "id": "home-services",
+      "label": "Home services and trades",
+      "description": "Open-ended wrench beneath an amber roof peak.",
+      "group": "trades",
+      "raw": {
+        "offset": [
+          1.5,
+          3.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2022,
+        "amber": 649,
+        "teal": 1328,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          24,
+          23,
+          81,
+          82
+        ]
+      },
+      "display": {
+        "num": 80,
+        "amber": 19,
+        "teal": 52,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          15,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "id": "construction",
+      "label": "Construction and contracting",
+      "description": "Domed hard hat with a central ridge and wide amber brim.",
+      "group": "trades",
+      "raw": {
+        "offset": [
+          1,
+          0.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2877,
+        "amber": 1326,
+        "teal": 1464,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0.5,
+          -2
+        ],
+        "box": [
+          17,
+          28,
+          95,
+          68
+        ]
+      },
+      "display": {
+        "num": 113,
+        "amber": 51,
+        "teal": 59,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          13
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": true,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "id": "hvac",
+      "label": "Heating and cooling",
+      "description": "Three curved fan blades around a solid amber hub.",
+      "group": "trades",
+      "raw": {
+        "offset": [
+          -1,
+          -1.1
+        ],
+        "sourceViewportClearance": 4,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2351,
+        "amber": 458,
+        "teal": 1870,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          22,
+          26,
+          84,
+          77
+        ]
+      },
+      "display": {
+        "num": 93,
+        "amber": 13,
+        "teal": 75,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": true,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "id": "locksmith",
+      "label": "Locksmith",
+      "description": "Closed padlock with a rounded shackle and an amber keyhole.",
+      "group": "trades",
+      "raw": {
+        "offset": [
+          -1,
+          -0.1
+        ],
+        "sourceViewportClearance": 4,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2350,
+        "amber": 271,
+        "teal": 2053,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          30,
+          25,
+          68,
+          79
+        ]
+      },
+      "display": {
+        "num": 82,
+        "amber": 8,
+        "teal": 70,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          6,
+          5,
+          12,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": true,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "id": "industry",
+      "label": "Industry and manufacturing",
+      "description": "Sawtooth factory roof with one tall chimney and an amber loading bay.",
+      "group": "industry",
+      "raw": {
+        "offset": [
+          -4.5,
+          0.4
+        ],
+        "sourceViewportClearance": 4,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2993,
+        "amber": 533,
+        "teal": 2407,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          -0.5,
+          -2
+        ],
+        "box": [
+          19,
+          22,
+          89,
+          80
+        ]
+      },
+      "display": {
+        "num": 104,
+        "amber": 14,
+        "teal": 79,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 9,
+      "id": "storage",
+      "label": "Storage",
+      "description": "Square storage bay with a roll-up door and two amber horizontal slats.",
+      "group": "logistics",
+      "raw": {
+        "offset": [
+          -5,
+          0.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2890,
+        "amber": 1010,
+        "teal": 1759,
+        "edgePixels": 0,
+        "minPadding": 21,
+        "offset": [
+          0,
+          -1
+        ],
+        "box": [
+          21,
+          25,
+          86,
+          76
+        ]
+      },
+      "display": {
+        "num": 128,
+        "amber": 28,
+        "teal": 76,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 10,
+      "id": "shipping",
+      "label": "Shipping and delivery",
+      "description": "Isometric parcel with a central vertical edge and an amber tape strip across the top.",
+      "group": "logistics",
+      "raw": {
+        "offset": [
+          -4,
+          1.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2730,
+        "amber": 405,
+        "teal": 2290,
+        "edgePixels": 0,
+        "minPadding": 24,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          24,
+          24,
+          80,
+          80
+        ]
+      },
+      "display": {
+        "num": 113,
+        "amber": 12,
+        "teal": 95,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 11,
+      "id": "freight",
+      "label": "Freight and cargo",
+      "description": "Side-view box truck with a short cab and two amber wheels.",
+      "group": "logistics",
+      "raw": {
+        "offset": [
+          -4.5,
+          2.9
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2321,
+        "amber": 564,
+        "teal": 1709,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0.5,
+          -0.5
+        ],
+        "box": [
+          17,
+          35,
+          95,
+          57
+        ]
+      },
+      "display": {
+        "num": 86,
+        "amber": 19,
+        "teal": 62,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          3,
+          6,
+          18,
+          11
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 7,
+      "column": 12,
+      "id": "post-office",
+      "label": "Postal services",
+      "description": "Closed envelope with an amber folded flap seam.",
+      "group": "logistics",
+      "raw": {
+        "offset": [
+          -5.5,
+          2.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2244,
+        "amber": 562,
+        "teal": 1636,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          23,
+          36,
+          83,
+          56
+        ]
+      },
+      "display": {
+        "num": 84,
+        "amber": 18,
+        "teal": 58,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          7,
+          16,
+          10
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "id": "auto",
+      "label": "Automotive",
+      "description": "Front-facing car with a sloped windshield and two amber headlights.",
+      "group": "auto",
+      "raw": {
+        "offset": [
+          8,
+          -1.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2633,
+        "amber": 310,
+        "teal": 2306,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          18,
+          30,
+          92,
+          69
+        ]
+      },
+      "display": {
+        "num": 105,
+        "amber": 8,
+        "teal": 91,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          3,
+          6,
+          18,
+          13
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "id": "auto-repair",
+      "label": "Auto repair",
+      "description": "Large diagonal wrench with an amber wheel nested in its open jaw.",
+      "group": "auto",
+      "raw": {
+        "offset": [
+          9,
+          -4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2429,
+        "amber": 568,
+        "teal": 1831,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          -1,
+          0
+        ],
+        "box": [
+          16,
+          25,
+          94,
+          78
+        ]
+      },
+      "display": {
+        "num": 94,
+        "amber": 18,
+        "teal": 70,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          -0.5,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          17,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "id": "tires",
+      "label": "Tires and auto parts",
+      "description": "Thick tire ring enclosing a wheel with three amber spokes.",
+      "group": "auto",
+      "raw": {
+        "offset": [
+          6,
+          -5.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3033,
+        "amber": 549,
+        "teal": 2276,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          23,
+          25,
+          82,
+          79
+        ]
+      },
+      "display": {
+        "num": 117,
+        "amber": 18,
+        "teal": 88,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          15
+        ]
+      },
+      "status": "recognition",
+      "note": "The three spokes make the wheel resemble a steering wheel.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 4,
+      "id": "car-dealer",
+      "label": "Car dealership",
+      "description": "Large hanging price tag enclosing a small amber car silhouette.",
+      "group": "auto",
+      "raw": {
+        "offset": [
+          1,
+          -5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3042,
+        "amber": 999,
+        "teal": 1938,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          -1
+        ],
+        "box": [
+          24,
+          22,
+          80,
+          82
+        ]
+      },
+      "display": {
+        "num": 117,
+        "amber": 34,
+        "teal": 75,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "id": "car-rental",
+      "label": "Car rental",
+      "description": "Diagonal car key with a chunky rectangular fob, amber button and short toothed blade.",
+      "group": "auto",
+      "raw": {
+        "offset": [
+          2.5,
+          -6.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1831,
+        "amber": 169,
+        "teal": 1652,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          23,
+          26,
+          83,
+          77
+        ]
+      },
+      "display": {
+        "num": 72,
+        "amber": 6,
+        "teal": 65,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 6,
+      "id": "fuel",
+      "label": "Gas station",
+      "description": "Upright fuel pump with an amber display and a looping side hose.",
+      "group": "auto",
+      "raw": {
+        "offset": [
+          5.5,
+          -7.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2920,
+        "amber": 484,
+        "teal": 2421,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          21,
+          25,
+          87,
+          79
+        ]
+      },
+      "display": {
+        "num": 97,
+        "amber": 17,
+        "teal": 79,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 7,
+      "id": "ev-charging",
+      "label": "EV charging",
+      "description": "Two-prong plug with a trailing cord and an amber lightning bolt.",
+      "group": "auto",
+      "raw": {
+        "offset": [
+          6.5,
+          -6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2201,
+        "amber": 243,
+        "teal": 1938,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          1.5,
+          0
+        ],
+        "box": [
+          25,
+          23,
+          81,
+          82
+        ]
+      },
+      "display": {
+        "num": 87,
+        "amber": 7,
+        "teal": 76,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          15,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 8,
+      "id": "parking",
+      "label": "Parking",
+      "description": "Flat garage canopy on two posts sheltering a small amber car.",
+      "group": "auto",
+      "raw": {
+        "offset": [
+          -3,
+          -6
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3087,
+        "amber": 1143,
+        "teal": 1874,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          17,
+          30,
+          94,
+          68
+        ]
+      },
+      "display": {
+        "num": 116,
+        "amber": 39,
+        "teal": 71,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          6,
+          18,
+          12
+        ]
+      },
+      "status": "detail",
+      "note": "The garage has a pitched roof instead of a flat canopy.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 9,
+      "id": "transit",
+      "label": "Transportation",
+      "description": "Two diverging routes from a shared stem with amber circular endpoints.",
+      "group": "transit",
+      "raw": {
+        "offset": [
+          -5,
+          -4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1230,
+        "amber": 585,
+        "teal": 616,
+        "edgePixels": 0,
+        "minPadding": 25,
+        "offset": [
+          0,
+          2
+        ],
+        "box": [
+          25,
+          34,
+          78,
+          64
+        ]
+      },
+      "display": {
+        "num": 48,
+        "amber": 17,
+        "teal": 25,
+        "edgePixels": 0,
+        "minPadding": 5,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          6,
+          14,
+          12
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 10,
+      "id": "bus",
+      "label": "Bus stop and station",
+      "description": "Wide front-facing bus with side mirrors and a blank amber destination panel.",
+      "group": "transit",
+      "raw": {
+        "offset": [
+          -5,
+          -5.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 3210,
+        "amber": 659,
+        "teal": 2399,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          16,
+          25,
+          96,
+          79
+        ]
+      },
+      "display": {
+        "num": 123,
+        "amber": 24,
+        "teal": 90,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0.5
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 11,
+      "id": "rail",
+      "label": "Train and metro",
+      "description": "Rounded train front above two diverging rails with one amber headlight.",
+      "group": "transit",
+      "raw": {
+        "offset": [
+          -5.5,
+          -5
+        ],
+        "sourceViewportClearance": 4,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2906,
+        "amber": 172,
+        "teal": 2703,
+        "edgePixels": 0,
+        "minPadding": 21,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          23,
+          21,
+          83,
+          86
+        ]
+      },
+      "display": {
+        "num": 112,
+        "amber": 7,
+        "teal": 103,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          16
+        ]
+      },
+      "status": "detail",
+      "note": "The train has two amber headlights instead of one.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 8,
+      "column": 12,
+      "id": "bicycle",
+      "label": "Bicycles and bike share",
+      "description": "Two open wheels linked by a triangular frame with a short amber handlebar.",
+      "group": "transit",
+      "raw": {
+        "offset": [
+          -7,
+          -3.5
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2237,
+        "amber": 159,
+        "teal": 2056,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          16,
+          33,
+          96,
+          61
+        ]
+      },
+      "display": {
+        "num": 90,
+        "amber": 5,
+        "teal": 81,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          6,
+          18,
+          12
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 1,
+      "id": "airport",
+      "label": "Airport and air travel",
+      "description": "Top-down airplane pointing diagonally upward with amber tail fins.",
+      "group": "transit",
+      "raw": {
+        "offset": [
+          8,
+          -10.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2359,
+        "amber": 498,
+        "teal": 1829,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          19,
+          25,
+          90,
+          78
+        ]
+      },
+      "display": {
+        "num": 95,
+        "amber": 16,
+        "teal": 72,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          -0.5,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          17,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 2,
+      "id": "ferry",
+      "label": "Ferry and water transit",
+      "description": "Head-on ferry with a pointed bow and an amber wave underneath.",
+      "group": "transit",
+      "raw": {
+        "offset": [
+          8,
+          -11.9
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2323,
+        "amber": 628,
+        "teal": 1621,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          -1
+        ],
+        "box": [
+          16,
+          25,
+          96,
+          76
+        ]
+      },
+      "display": {
+        "num": 102,
+        "amber": 16,
+        "teal": 70,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 3,
+      "id": "travel",
+      "label": "Travel services and luggage",
+      "description": "Upright rolling suitcase with an extended handle and an amber side tag.",
+      "group": "transit",
+      "raw": {
+        "offset": [
+          9.5,
+          -10.4
+        ],
+        "sourceViewportClearance": 4,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2412,
+        "amber": 349,
+        "teal": 2010,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          31,
+          19,
+          67,
+          90
+        ]
+      },
+      "display": {
+        "num": 92,
+        "amber": 13,
+        "teal": 76,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          6,
+          4,
+          13,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 4,
+      "id": "lodging",
+      "label": "Hotels and lodging",
+      "description": "Side-view bed with a tall headboard and an amber pillow.",
+      "group": "lodging",
+      "raw": {
+        "offset": [
+          4.5,
+          -8.9
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2173,
+        "amber": 346,
+        "teal": 1812,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          2.5,
+          -0.5
+        ],
+        "box": [
+          22,
+          30,
+          89,
+          67
+        ]
+      },
+      "display": {
+        "num": 90,
+        "amber": 13,
+        "teal": 76,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          4,
+          6,
+          17,
+          12
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 5,
+      "id": "outdoors",
+      "label": "Outdoors and nature",
+      "description": "Two overlapping mountain peaks with an amber sun in the gap.",
+      "group": "outdoors",
+      "raw": {
+        "offset": [
+          3.5,
+          -13.9
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2056,
+        "amber": 440,
+        "teal": 1586,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          -2
+        ],
+        "box": [
+          16,
+          29,
+          96,
+          66
+        ]
+      },
+      "display": {
+        "num": 87,
+        "amber": 14,
+        "teal": 70,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          13
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 6,
+      "id": "park",
+      "label": "Park and garden",
+      "description": "Round-canopy tree with a forked trunk and a short amber ground line.",
+      "group": "outdoors",
+      "raw": {
+        "offset": [
+          1,
+          -14.4
+        ],
+        "sourceViewportClearance": 4,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2176,
+        "amber": 740,
+        "teal": 1304,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          25,
+          22,
+          78,
+          84
+        ]
+      },
+      "display": {
+        "num": 86,
+        "amber": 23,
+        "teal": 47,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          14,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 7,
+      "id": "beach",
+      "label": "Beach",
+      "description": "Tilted beach umbrella with a scalloped canopy above an amber wave.",
+      "group": "outdoors",
+      "raw": {
+        "offset": [
+          -1,
+          -11.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2649,
+        "amber": 504,
+        "teal": 2106,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          1
+        ],
+        "box": [
+          16,
+          26,
+          96,
+          78
+        ]
+      },
+      "display": {
+        "num": 106,
+        "amber": 16,
+        "teal": 85,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 8,
+      "id": "marina",
+      "label": "Marina and boating",
+      "description": "Anchor with a round eye, short amber crossbar and two upturned flukes.",
+      "group": "outdoors",
+      "raw": {
+        "offset": [
+          -2,
+          -13.9
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2063,
+        "amber": 266,
+        "teal": 1739,
+        "edgePixels": 0,
+        "minPadding": 22,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          25,
+          22,
+          78,
+          83
+        ]
+      },
+      "display": {
+        "num": 82,
+        "amber": 8,
+        "teal": 66,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          14,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 9,
+      "id": "playground",
+      "label": "Playground",
+      "description": "A-frame swing set with two hanging ropes and an amber seat.",
+      "group": "outdoors",
+      "raw": {
+        "offset": [
+          -5,
+          -10.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2550,
+        "amber": 506,
+        "teal": 1986,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          16,
+          27,
+          96,
+          74
+        ]
+      },
+      "display": {
+        "num": 97,
+        "amber": 16,
+        "teal": 74,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 10,
+      "id": "sports",
+      "label": "Sports and recreation",
+      "description": "Round ball with a diagonal seam and two curved amber side seams.",
+      "group": "sports",
+      "raw": {
+        "offset": [
+          -9,
+          -11.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2417,
+        "amber": 749,
+        "teal": 1614,
+        "edgePixels": 0,
+        "minPadding": 23,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          23,
+          25,
+          82,
+          78
+        ]
+      },
+      "display": {
+        "num": 98,
+        "amber": 24,
+        "teal": 62,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          5,
+          16,
+          14
+        ]
+      },
+      "status": "detail",
+      "note": "The ball has two curved side seams but lacks the diagonal seam.",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 11,
+      "id": "gym",
+      "label": "Gym and fitness",
+      "description": "Horizontal dumbbell with paired end plates and an amber center grip.",
+      "group": "sports",
+      "raw": {
+        "offset": [
+          -5,
+          -11.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 1948,
+        "amber": 390,
+        "teal": 1506,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          16,
+          42,
+          96,
+          44
+        ]
+      },
+      "display": {
+        "num": 64,
+        "amber": 12,
+        "teal": 51,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          8,
+          18,
+          8
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 9,
+      "column": 12,
+      "id": "yoga",
+      "label": "Yoga and Pilates",
+      "description": "Cross-legged figure with arms raised in an oval and a round amber head.",
+      "group": "sports",
+      "raw": {
+        "offset": [
+          -6.5,
+          -12.4
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2285,
+        "amber": 328,
+        "teal": 1917,
+        "edgePixels": 0,
+        "minPadding": 25,
+        "offset": [
+          0.5,
+          -1
+        ],
+        "box": [
+          26,
+          25,
+          77,
+          76
+        ]
+      },
+      "display": {
+        "num": 88,
+        "amber": 9,
+        "teal": 76,
+        "edgePixels": 0,
+        "minPadding": 5,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          5,
+          5,
+          14,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 1,
+      "id": "civic",
+      "label": "Civic and public services",
+      "description": "Flagpole on a short base with a single waving amber flag.",
+      "group": "civic",
+      "raw": {
+        "offset": [
+          6,
+          -13.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2660,
+        "amber": 1745,
+        "teal": 856,
+        "edgePixels": 0,
+        "minPadding": 20,
+        "offset": [
+          0,
+          2
+        ],
+        "box": [
+          24,
+          24,
+          80,
+          84
+        ]
+      },
+      "display": {
+        "num": 104,
+        "amber": 55,
+        "teal": 34,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          5,
+          5,
+          15,
+          15
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 2,
+      "id": "government",
+      "label": "Government office",
+      "description": "Domed civic building with a short spire, straight base and amber arched entrance.",
+      "group": "civic",
+      "raw": {
+        "offset": [
+          8,
+          -13.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 3067,
+        "amber": 446,
+        "teal": 2585,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          -0.5,
+          -2.5
+        ],
+        "box": [
+          16,
+          19,
+          95,
+          85
+        ]
+      },
+      "display": {
+        "num": 136,
+        "amber": 14,
+        "teal": 122,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          4,
+          18,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 3,
+      "id": "community",
+      "label": "Community and social services",
+      "description": "Two cupped hands supporting a small amber heart.",
+      "group": "civic",
+      "raw": {
+        "offset": [
+          8,
+          -8.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2934,
+        "amber": 872,
+        "teal": 2033,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          19,
+          27,
+          90,
+          74
+        ]
+      },
+      "display": {
+        "num": 116,
+        "amber": 29,
+        "teal": 84,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 4,
+      "id": "emergency",
+      "label": "Emergency services",
+      "description": "Domed warning beacon on a low base with three amber rays.",
+      "group": "civic",
+      "raw": {
+        "offset": [
+          2.5,
+          -15.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2379,
+        "amber": 483,
+        "teal": 1855,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0.5,
+          -1.5
+        ],
+        "box": [
+          25,
+          19,
+          79,
+          87
+        ]
+      },
+      "display": {
+        "num": 104,
+        "amber": 14,
+        "teal": 81,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0.5,
+          0
+        ],
+        "box": [
+          5,
+          4,
+          15,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 5,
+      "id": "restroom",
+      "label": "Public restroom",
+      "description": "Two simplified standing figures with round heads separated by an amber divider.",
+      "group": "civic",
+      "raw": {
+        "offset": [
+          1,
+          -13.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2570,
+        "amber": 602,
+        "teal": 1890,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          18,
+          25,
+          92,
+          78
+        ]
+      },
+      "display": {
+        "num": 111,
+        "amber": 28,
+        "teal": 83,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 6,
+      "id": "school",
+      "label": "School and education",
+      "description": "Front-facing school backpack with a top loop and an amber front pocket.",
+      "group": "education",
+      "raw": {
+        "offset": [
+          -1,
+          -14.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 3350,
+        "amber": 922,
+        "teal": 2311,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0,
+          -1.5
+        ],
+        "box": [
+          26,
+          18,
+          76,
+          89
+        ]
+      },
+      "display": {
+        "num": 127,
+        "amber": 32,
+        "teal": 84,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          5,
+          3,
+          14,
+          17
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 7,
+      "id": "university",
+      "label": "College and university",
+      "description": "Diamond-shaped graduation cap with a hanging amber tassel.",
+      "group": "education",
+      "raw": {
+        "offset": [
+          -1,
+          -10.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2284,
+        "amber": 426,
+        "teal": 1823,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          16,
+          27,
+          96,
+          74
+        ]
+      },
+      "display": {
+        "num": 92,
+        "amber": 14,
+        "teal": 74,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          5,
+          18,
+          14
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 8,
+      "id": "library",
+      "label": "Library",
+      "description": "Open book with curved pages and an amber center ribbon.",
+      "group": "education",
+      "raw": {
+        "offset": [
+          0,
+          -10.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": true
+      },
+      "sheet": {
+        "num": 2857,
+        "amber": 439,
+        "teal": 2377,
+        "edgePixels": 0,
+        "minPadding": 16,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          16,
+          31,
+          96,
+          66
+        ]
+      },
+      "display": {
+        "num": 105,
+        "amber": 15,
+        "teal": 89,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          3,
+          6,
+          18,
+          12
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 9,
+      "id": "worship",
+      "label": "Place of worship",
+      "description": "Single upright candle with an amber teardrop flame.",
+      "group": "religion",
+      "raw": {
+        "offset": [
+          -3.5,
+          -14.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 1451,
+        "amber": 522,
+        "teal": 899,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          50,
+          20,
+          29,
+          89
+        ]
+      },
+      "display": {
+        "num": 61,
+        "amber": 15,
+        "teal": 40,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          9,
+          4,
+          6,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 10,
+      "id": "church",
+      "label": "Church",
+      "description": "Narrow chapel with a tall steeple topped by an amber cross.",
+      "group": "religion",
+      "raw": {
+        "offset": [
+          -7,
+          -15.8
+        ],
+        "sourceViewportClearance": 4,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2337,
+        "amber": 752,
+        "teal": 1562,
+        "edgePixels": 0,
+        "minPadding": 18,
+        "offset": [
+          0,
+          -2
+        ],
+        "box": [
+          25,
+          18,
+          78,
+          88
+        ]
+      },
+      "display": {
+        "num": 97,
+        "amber": 22,
+        "teal": 65,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          0,
+          -0.5
+        ],
+        "box": [
+          5,
+          3,
+          14,
+          17
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 11,
+      "id": "synagogue",
+      "label": "Synagogue",
+      "description": "Six-pointed star formed by two overlapping triangles, one teal and one amber.",
+      "group": "religion",
+      "raw": {
+        "offset": [
+          -6.5,
+          -14.3
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2705,
+        "amber": 1113,
+        "teal": 1418,
+        "edgePixels": 0,
+        "minPadding": 19,
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "box": [
+          24,
+          20,
+          81,
+          89
+        ]
+      },
+      "display": {
+        "num": 108,
+        "amber": 31,
+        "teal": 52,
+        "edgePixels": 0,
+        "minPadding": 4,
+        "offset": [
+          0,
+          0
+        ],
+        "box": [
+          4,
+          4,
+          16,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    },
+    {
+      "row": 10,
+      "column": 12,
+      "id": "mosque",
+      "label": "Mosque",
+      "description": "Onion dome beside a slender minaret with an amber crescent above the dome.",
+      "group": "religion",
+      "raw": {
+        "offset": [
+          -9,
+          -15.8
+        ],
+        "sourceViewportClearance": 5,
+        "inside_nominal_cell": false
+      },
+      "sheet": {
+        "num": 2715,
+        "amber": 256,
+        "teal": 2438,
+        "edgePixels": 0,
+        "minPadding": 17,
+        "offset": [
+          -2,
+          -1
+        ],
+        "box": [
+          17,
+          22,
+          90,
+          82
+        ]
+      },
+      "display": {
+        "num": 119,
+        "amber": 7,
+        "teal": 108,
+        "edgePixels": 0,
+        "minPadding": 3,
+        "offset": [
+          -0.5,
+          0
+        ],
+        "box": [
+          3,
+          4,
+          17,
+          16
+        ]
+      },
+      "status": "pass",
+      "note": "",
+      "rawCentered": false,
+      "finalCentered": true,
+      "clipped": false,
+      "present": true,
+      "padding": true,
+      "geometry_ok": true
+    }
+  ]
+}

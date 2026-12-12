@@ -2,6 +2,7 @@ import type { ChatEvent, Message } from './contracts.ts';
 import type { Config } from './config.ts';
 import { lineSplitter, parseUnique } from './ndjson.ts';
 import { wordCount } from './tools.ts';
+import { anthropicProvider } from './anthropic-provider.ts';
 
 type Output = Extract<ChatEvent, { type: 'delta' | 'tool' }>;
 export interface Provider {
@@ -21,6 +22,7 @@ const mock: Provider = {
 
 export function selectProvider(config: Config, fetchImpl = fetch): Provider {
   if (config.provider === 'mock') return mock;
+  if (config.provider === 'anthropic') return anthropicProvider(config);
   return {
     async *stream(messages, signal) {
       const response = await fetchImpl(config.url, {

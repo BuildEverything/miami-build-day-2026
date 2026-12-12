@@ -59,3 +59,38 @@ test('provider selection requires explicit opt-in and streams through an injecte
   const events = await Array.fromAsync(provider.stream([{ role: 'user', text: 'hello' }], new AbortController().signal));
   assert.deepEqual(events, [{ type: 'delta', text: 'fixture' }]);
 });
+
+test('Anthropic is selected when its key is present, with Tavily search only when that key is too', () => {
+  assert.deepEqual(readConfig({ ANTHROPIC_API_KEY: 'fixture' }),
+    { provider: 'anthropic', model: 'claude-opus-5-5', effort: 'medium', webSearch: false,
+      locale: 'Miami-Dade County, Florida (Miami, Miami Beach, Hialeah and nearby)' });
+  assert.equal(readConfig({ ANTHROPIC_API_KEY: 'fixture', APP_LOCALE: 'Tampa, FL' }).locale, 'Tampa, FL');
+  assert.equal(readConfig({ ANTHROPIC_API_KEY: 'fixture', TAVILY_API_KEY: 'fixture' }).webSearch, true);
+  assert.equal(readConfig({ ANTHROPIC_API_KEY: 'fixture', ASSISTANT_PROVIDER: 'mock' }).provider, 'mock');
+  assert.throws(() => readConfig({ ASSISTANT_PROVIDER: 'anthropic' }));
+  assert.throws(() => readConfig({ ANTHROPIC_API_KEY: 'fixture', ANTHROPIC_EFFORT: 'turbo' }));
+});
+
+test('Tavily search sends local filters and extract retries failures with advanced depth', async () => {
+  const { tavilySearch, tavilyExtract } = await import('../src/lib/tavily.ts');
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    const body = JSON.parse(init.body);
+    calls.push({ url, body });
+    if (url.endsWith('/search')) return Response.json({ results: [
+      { title: 'Outage map', url: 'https://www.fpl.com/outages', content: 'x' }, { title: 'bad', url: 'javascript:1' }] });
+    return Response.json(body.extract_depth === 'basic'
+      ? { results: [{ url: 'https://a.test/', raw_content: 'A' }], failed_results: [{ url: 'https://b.test/' }] }
+      : { results: [{ url: 'https://b.test/', raw_content: 'B' }] });
+  };
+  const search = await tavilySearch('power outages Miami', { timeRange: 'day', includeDomains: ['fpl.com'] },
+    { key: 'fixture', fetchImpl });
+  assert.equal(calls[0].body.country, 'united states');
+  assert.equal(calls[0].body.time_range, 'day');
+  assert.deepEqual(calls[0].body.include_domains, ['fpl.com']);
+  assert.deepEqual(search.result.results.map(r => r.url), ['https://www.fpl.com/outages']);
+  const { tool, pages } = await tavilyExtract(['https://a.test/', 'https://b.test/'], undefined, { key: 'fixture', fetchImpl });
+  assert.deepEqual(calls.slice(1).map(c => c.body.extract_depth), ['basic', 'advanced']);
+  assert.deepEqual(pages.map(p => p.content), ['A', 'B']);
+  assert.deepEqual(tool.result, { read: ['https://a.test/', 'https://b.test/'], failed: [] });
+});
